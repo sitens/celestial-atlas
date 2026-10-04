@@ -50,3 +50,19 @@ function bbColor(T) {
   const r = t <= 66 ? 255 : 329.698727446 * Math.pow(t - 60, -0.1332047592), g = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * Math.pow(t - 60, -0.0755148492), b = t >= 66 ? 255 : t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
   return [c(r), c(g), c(b)];
 }
+// ---- planet temperatures and Earth's ocean loss (simple energy-balance estimates; no dynamics)
+const LIFE_ALBEDO = { Mercury: 0.088, Venus: 0.76, Earth: 0.30, Mars: 0.25, Jupiter: 0.50, Saturn: 0.34, Uranus: 0.30, Neptune: 0.29 };
+const LIFE_GREENHOUSE = { Mercury: 0, Venus: 505, Mars: 0 };     // K added to the equilibrium temperature for the rocky worlds with an atmosphere today
+// equilibrium temperature of a planet at a AU from a star of luminosity L (Lsun): T = 278.5 K (1-A)^1/4 L^1/4 / sqrt(a)
+function lifeTeq(id, a, L) { return 278.5 * Math.pow(1 - LIFE_ALBEDO[id], 0.25) * Math.pow(Math.max(L, 1e-6), 0.25) / Math.sqrt(a); }
+// Earth: incident flux S relative to today's (S = L / a^2). Moist greenhouse / runaway threshold at S = 1.107 (Kopparapu+ 2013): oceans are lost
+// over the next ~0.13 S; the steam greenhouse then heats the surface to several hundred kelvin.
+function lifeEarth(L, a) {
+  const S = L / (a * a), Teq = lifeTeq('Earth', a, L), f = Math.max(0, Math.min(1, 1 - (S - 1.107) / 0.13));
+  let dT = 33; if (S > 1) dT = 33 + 27 * Math.min(1, (S - 1) / 0.107); if (S > 1.107) dT = 60 + 300 * (1 - f);
+  if (S < 0.9) dT = 33 * Math.max(0, Math.min(1, (S - 0.3) / 0.6)) + 0;   // thin greenhouse in the faint-young-Sun / dim eras (ice if too cold)
+  const T = Teq + dT;
+  const state = S > 1.107 && f <= 0 ? 'scorched' : S > 1.107 ? 'oceans boiling away' : S > 1 ? 'moist greenhouse' : T < 250 ? 'frozen' : 'temperate';
+  return { S, Teq, T, ocean: f, state };
+}
+function lifePlanetT(id, a, L) { if (id === 'Earth') return lifeEarth(L, a).T; return lifeTeq(id, a, L) + (LIFE_GREENHOUSE[id] || 0); }

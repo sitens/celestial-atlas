@@ -11,7 +11,7 @@
     <div id="sugg" role="listbox"></div>
   </div>
   <button class="pill" id="clockPill" data-tip="clock"><span id="badge" class="badge live">LIVE</span><b id="clkLocal"><span class="cd">—</span> <span class="ct"></span></b><i>▾</i></button>
-  <button class="ibtn" id="btnGuide" data-tip="guide" aria-pressed="true">💬<span class="d-only"> Guide</span></button>
+  <button class="ibtn" id="btnGuide" data-tip="guide" aria-pressed="true">💬<span class="d-only" data-i18n="Guide"> Guide</span></button>
   <button class="ibtn" id="btnMenu" data-tip="menu" aria-label="Menu">☰</button>
 </header>
 
@@ -32,14 +32,16 @@
 </div>
 
 <div id="mainMenu" class="pop">
-  <button id="mmTime">🕒 Time travel…</button>
-  <button id="mnL">📍 Place &amp; weather</button>
-  <button id="mnR">🌙 Sky &amp; eclipses</button>
-  <button id="mmEcl">🌑 Eclipse finder…</button>
-  <button id="mmPanels">▢ Hide / show side panels</button>
-  <button id="btnCopy">⧉ Copy link to this exact view</button>
+  <button id="mmTime" data-i18n="🕒 Time travel…">🕒 Time travel…</button>
+  <button id="mnL" data-i18n="📍 Place & weather">📍 Place &amp; weather</button>
+  <button id="mnR" data-i18n="🌙 Sky & eclipses">🌙 Sky &amp; eclipses</button>
+  <button id="mmEcl" data-i18n="🌑 Eclipse finder…">🌑 Eclipse finder…</button>
+  <button id="mmPanels" data-i18n="▢ Hide / show side panels">▢ Hide / show side panels</button>
+  <button id="btnCopy" data-i18n="⧉ Copy link to this exact view">⧉ Copy link to this exact view</button>
   <button id="mmVoice">🔊 Read narration aloud: <b id="mmVoiceState">off</b></button>
-  <button id="btnAbout">ⓘ About, sources &amp; self-test</button>
+  <button id="mmLang">🌐 Language: <b>English</b></button>
+  <button id="mmStory" data-i18n="▶ Narrated story (hands-free)">▶ Narrated story (hands-free)</button>
+  <button id="btnAbout" data-i18n="ⓘ About, sources & self-test">ⓘ About, sources &amp; self-test</button>
 </div>
 
 <div id="optSheet" class="pop" aria-label="Options">
@@ -50,7 +52,7 @@
     <div class="optrow"><span>Stretch</span><input type="range" id="hxK" min="4" max="60" value="18" aria-label="Helix stretch"><span id="hxKV">18</span></div>
   </div>
   <div class="optSec galo"><h4>Galaxy</h4>
-    <div class="chipset wrapchips"><button class="chip on" id="gArt" data-tip="gArt">NASA art</button><button class="chip on" id="gGaia" data-tip="gGaia">Gaia stars</button><button class="chip" id="gDrift" data-tip="gDrift">Helix through space</button><button class="chip" id="gFollow" data-tip="gFollow">Follow Sun</button><button class="chip" id="gTop" data-tip="gTop">Top view</button><button class="chip" id="gEdge" data-tip="gEdge">Edge-on view</button><button class="chip" id="gCmp" data-tip="gCmp">⇄ Compare flat vs helix</button></div>
+    <div class="chipset wrapchips"><button class="chip on" id="gArt" data-tip="gArt" data-i18n="NASA art">NASA art</button><button class="chip on" id="gGaia" data-tip="gGaia" data-i18n="Gaia stars">Gaia stars</button><button class="chip on" id="gOb" data-tip="gOb" data-i18n="Young stars">Young stars</button><button class="chip" id="gDrift" data-tip="gDrift" data-i18n="Helix through space">Helix through space</button><button class="chip" id="gFollow" data-tip="gFollow" data-i18n="Follow Sun">Follow Sun</button><button class="chip" id="gTop" data-tip="gTop" data-i18n="Top view">Top view</button><button class="chip" id="gEdge" data-tip="gEdge" data-i18n="Edge-on view">Edge-on view</button><button class="chip" id="gCmp" data-tip="gCmp">⇄ Compare flat vs helix</button></div>
     <div class="optrow"><span>Drift speed</span><input type="range" id="gDs" min="5" max="100" value="20" aria-label="Drift speed scale"><span id="gDsv">20%</span></div>
     <div class="optrow"><span>Vertical ×</span><input type="range" id="gVex" min="1" max="60" value="25" aria-label="Vertical exaggeration"><span id="gVexv">25</span></div>
     <div class="optrow"><span>Arm pattern speed Ωp</span><select class="fld" id="gOmega" aria-label="Spiral pattern speed"><option value="20">20 km/s/kpc (Dias &amp; Lépine 2005)</option><option value="25">25 km/s/kpc</option><option value="28.2" selected>28.2 km/s/kpc (Dias+ 2019)</option><option value="32">32 km/s/kpc</option></select></div>
@@ -85,18 +87,18 @@
 
 <div id="hxBar">
   <div class="hxrow"><b>Helical motion</b><span class="note" id="hxNote" style="margin:0"></span></div>
-  <div class="hxrow"><button class="chip" id="hxCmp" data-tip="hxCmp">⇄ Compare with flat view</button><button class="chip" id="hxGal" data-tip="hxGal">Zoom out to the Galaxy ↗</button><button class="chip" id="hxOff">✕</button></div>
+  <div class="hxrow"><button class="chip" id="hxCmp" data-tip="hxCmp">⇄ Compare with flat view</button><button class="chip" id="hxGal" data-tip="hxGal" data-i18n="Zoom out to the Galaxy ↗">Zoom out to the Galaxy ↗</button><button class="chip" id="hxOff">✕</button></div>
 </div>
 <div id="cmpCap"><span id="cmpL">Flat view · the Sun stands still (the textbook picture)</span><span id="cmpR">Real motion · the Sun carries the system at 246 km/s</span></div>
 <div id="galInfo"><div class="a" id="galA"></div><div class="b" id="galB"></div></div>
 <div id="galBar"><span class="seg scroll" id="gScales">
-  <button data-s="sun" data-tip="sc-sun">Planets</button><button data-s="near" data-tip="sc-near">Stars</button><button data-s="mw" class="on" data-tip="sc-mw">Milky Way</button><button data-s="sat" data-tip="sc-sat">Neighbours</button><button data-s="lg" data-tip="sc-lg">Local Group</button><button data-s="hub" data-tip="sc-hub">Galaxies</button><button data-s="lan" data-tip="sc-lan">Laniakea</button><button data-s="merge" data-tip="sc-merge">💥 Collision</button></span></div>
+  <button data-s="sun" data-tip="sc-sun" data-i18n="Planets">Planets</button><button data-s="near" data-tip="sc-near" data-i18n="Stars">Stars</button><button data-s="mw" class="on" data-tip="sc-mw" data-i18n="Milky Way">Milky Way</button><button data-s="sat" data-tip="sc-sat" data-i18n="Neighbours">Neighbours</button><button data-s="lg" data-tip="sc-lg" data-i18n="Local Group">Local Group</button><button data-s="hub" data-tip="sc-hub" data-i18n="Galaxies">Galaxies</button><button data-s="lan" data-tip="sc-lan" data-i18n="Laniakea">Laniakea</button><button data-s="merge" data-tip="sc-merge" data-i18n="💥 Collision">💥 Collision</button></span></div>
 
-<div id="mgBar"><button class="chip" id="mgToday" data-t="0">⟲ Today</button><button class="chip" id="mgFirst">1st pass</button><button class="chip" id="mgSecond">2nd pass</button><button class="chip" id="mgMerged">Merged</button><button class="chip" id="mgFinal">Final state</button><button class="chip on" id="mgAuto" data-tip="mgAuto">⌖ Auto-frame</button></div>
+<div id="mgBar"><button class="chip" id="mgToday" data-t="0" data-i18n="⟲ Today">⟲ Today</button><button class="chip" id="mgFirst" data-i18n="1st pass">1st pass</button><button class="chip" id="mgSecond" data-i18n="2nd pass">2nd pass</button><button class="chip" id="mgMerged" data-i18n="Merged">Merged</button><button class="chip" id="mgFinal" data-i18n="Final state">Final state</button><button class="chip on" id="mgAuto" data-tip="mgAuto" data-i18n="⌖ Auto-frame">⌖ Auto-frame</button><select class="fld" id="mgOrient" data-tip="mgOrient" aria-label="Andromeda disc orientation"></select></div>
 <div id="mgProg"><div class="bar"><i id="mgProgBar"></i></div><small id="mgProgTxt">Simulating…</small></div>
 <div id="lifeInfo"><div class="a" id="lifeA"></div><div class="b" id="lifeB"></div></div>
-<div id="lifeBar"><span class="seg scroll" id="lifeSteps"></span><button class="chip" id="lifeExit" data-tip="lifeExit">✕ Exit</button></div>
-<div id="navTools"><button class="ibtn" id="btnPan" data-tip="pan" aria-pressed="false">✥<span class="d-only"> Move</span></button><button class="ibtn" id="btnRecenter" data-tip="recenter">⌖<span class="d-only"> Recenter</span></button><button class="ibtn" id="btnLife" data-tip="life">☀<span class="d-only"> Sun’s life</span></button></div>
+<div id="lifeBar"><span class="seg scroll" id="lifeSteps"></span><button class="chip" id="lifeExit" data-tip="lifeExit" data-i18n="✕ Exit">✕ Exit</button></div>
+<div id="navTools"><button class="ibtn" id="btnPan" data-tip="pan" aria-pressed="false">✥<span class="d-only" data-i18n="Move"> Move</span></button><button class="ibtn" id="btnRecenter" data-tip="recenter">⌖<span class="d-only" data-i18n="Recenter"> Recenter</span></button><button class="ibtn" id="btnLife" data-tip="life">☀<span class="d-only" data-i18n="Sun’s life"> Sun’s life</span></button></div>
 <div id="cmpDiv" data-tip="cmpDiv"><i>⇆</i></div>
 <aside id="guide" aria-live="polite">
   <div class="gHead"><b id="gdTitle">Guide</b><span class="grow"></span><button class="ibtn sm" id="gdVoice" data-tip="voice" aria-label="Read aloud">🔊</button><button class="ibtn sm" id="gdMin" data-tip="gdMin" aria-label="Collapse">▾</button></div>
@@ -109,11 +111,11 @@
   <div id="tlwrap" data-tip="timeline"><canvas id="tl"></canvas></div>
   <div class="dockrow">
     <nav id="viewbar" aria-label="Views">
-      <button class="vbtn on" data-v="system" data-tip="v-system"><i>☀</i><span>System</span></button>
-      <button class="vbtn" data-v="earthmoon" data-tip="v-earthmoon"><i>🌍</i><span>Earth–Moon</span></button>
-      <button class="vbtn" data-v="planet" data-tip="v-planet"><i>🪐</i><span>Planet</span></button>
-      <button class="vbtn" data-v="sky" data-tip="v-sky"><i>🌌</i><span>Sky</span></button>
-      <button class="vbtn" data-v="galaxy" data-tip="v-galaxy"><i>✺</i><span>Galaxy</span></button>
+      <button class="vbtn on" data-v="system" data-tip="v-system"><i>☀</i><span data-i18n="System">System</span></button>
+      <button class="vbtn" data-v="earthmoon" data-tip="v-earthmoon"><i>🌍</i><span data-i18n="Earth–Moon">Earth–Moon</span></button>
+      <button class="vbtn" data-v="planet" data-tip="v-planet"><i>🪐</i><span data-i18n="Planet">Planet</span></button>
+      <button class="vbtn" data-v="sky" data-tip="v-sky"><i>🌌</i><span data-i18n="Sky">Sky</span></button>
+      <button class="vbtn" data-v="galaxy" data-tip="v-galaxy"><i>✺</i><span data-i18n="Galaxy">Galaxy</span></button>
     </nav>
     <span class="grow"></span>
     <div class="transport">
@@ -122,8 +124,8 @@
       <select class="fld" id="spdSel" aria-label="Playback speed" data-tip="speed"></select>
       <button class="chip" id="btnNow" data-tip="now">⟲ Now</button>
     </div>
-    <button class="chip" id="btnOpt" data-tip="opt">⚙<span class="d-only"> Options</span></button>
-    <button class="chip" id="btnTour" data-tip="tour">🎬<span class="d-only"> Tour</span></button>
+    <button class="chip" id="btnOpt" data-tip="opt">⚙<span class="d-only" data-i18n="Options"> Options</span></button>
+    <button class="chip" id="btnTour" data-tip="tour">🎬<span class="d-only" data-i18n="Tour"> Tour</span></button>
   </div>
 </footer>
 
@@ -140,9 +142,10 @@
   <p><b>Beyond the Milky Way.</b> The NASA/JPL-Caltech/R. Hurt (SSC-Caltech) artist's concept of the Milky Way (public domain, via Wikimedia Commons) is shown beneath the model stars (toggle “NASA art”); it is an illustration, not a photograph — nobody has seen our Galaxy from outside. Spiral arms rotate rigidly at an adjustable pattern speed Ωp (20–32 km/s/kpc; the literature spans this range), and the strip shows when the Sun would be inside an arm (half-width 0.5 kpc, model-dependent). Any link between arm passages and mass extinctions or ice ages is a hypothesis, not a settled result. Neighbour and Local Group positions are catalogue values (McConnachie 2012; NED); the Laniakea view is schematic: cluster positions are catalogue values, the filaments and streamlines are illustrative of the flow toward the Great Attractor (Tully et al. 2014).</p>
   <p><b>Galaxy view.</b> A schematic Milky Way: 110,000 procedural stars on four logarithmic spiral arms (13° pitch, crossing the Sun line near Reid+2019 positions), a 27° bar and a bulge. The Sun's orbit is integrated in a flat-rotation-curve potential (R₀ 8.18 kpc, v<sub>c</sub> 233 km/s, solar motion U,V,W = 11.1, 12.24, 7.25 km/s): one galactic year ≈ 223 Myr, radial swing 8.1–9.2 kpc, vertical oscillation ±85 pc every ≈ 70 Myr. The Sun's vertical wobble is multiplied (slider) so it is visible; the disc itself is drawn at its true thickness (a ~0.3 kpc scale height — about 1:50 against its 16 kpc radius), with a flared outer disc, a thick disc, a boxy/peanut bulge, an outer warp, a stellar halo and dust lanes, so edge-on it is the thin, bulging, warped disc astronomers see in other galaxies. “Helix through space” adds the Galaxy's ≈ 560 km/s motion relative to the CMB (Sun’s 370 km/s dipole minus its orbital velocity; toward l ≈ 266°, b ≈ 29°) — the path then winds with a pitch of ≈ 125 kpc per galactic year (drawn at 20% by default so the coils show; the Drift slider goes to the real 100%).</p>
   <p><b>Real stars and real galaxy shapes.</b> Around the Sun, “Stars” shows 50,146 real stars from <b>ESA Gaia DR3</b> (a 1-in-12 random sample of the 600,000 stars brighter than G = 10.5 within 1 kpc; CC BY-SA 3.0 IGO) at their measured 3-D positions, with the nearest named stars from the Hipparcos-derived HYG database. The neighbouring galaxies are 3-D point clouds, tilted to their catalogue inclinations and position angles (Andromeda 77.5° / 37.7°, Triangulum 56°, the Large Magellanic Cloud 35°, the Small Cloud stretched along our line of sight, dwarf spheroidals as ellipsoids); stars within them are procedural — only the shapes and orientations are data-driven. “Planets” zooms through to the Solar System, where the helix lives.</p>
-  <p><b>Milky Way – Andromeda collision.</b> The <b>Collision</b> scale runs a restricted N-body simulation in your browser: 13,000 stars (Milky Way and Andromeda discs, bulges and haloes) move as test particles in two softened, truncated isothermal dark-matter haloes whose centres follow a two-body orbit with Chandrasekhar dynamical friction. Andromeda starts at its observed position and approach speed (≈ 110 km/s radial, 28 km/s tangential). The orbit is tuned to published timelines (first pericentre ≈ 3.6 Gyr from now at ≈ 30 kpc, second ≈ 5.6 Gyr, merged ≈ 6.4 Gyr; Cox &amp; Loeb 2008, van der Marel et al. 2012, Sohn et al. 2012). It is illustrative: gas, star formation, M33 and the true halo masses are not modelled. The yellow ring is a test star started on the Sun’s orbit.</p>
-  <p><b>The Sun’s life.</b> “Sun’s life” (Solar System view) shows luminosity, radius, mass and temperature from birth (−4.57 Gyr) to the white dwarf stage, using the published tracks of Sackmann, Boothroyd &amp; Kraemer (1993) and Schröder &amp; Smith (2008: red-giant tip at +7.59 Gyr, 256 R☉, 2,730 L☉, 0.67 M☉; final white dwarf 0.54 M☉). The habitable zone uses the simple flux limits 1.107 and 0.356 S⊕; orbits widen as the Sun loses mass. Distances are square-root scaled and planets enlarged. Earth’s fate (swallowed through tidal drag) is debated.</p>
-  <p><b>Moving around.</b> Drag to orbit, scroll or pinch to zoom. To pan: ✥ Move (one-finger/left drag), right-drag, Shift-drag, two-finger drag, or W A S D; ⌖ Recenter (C) flies back. The Gaia “1-in-4” sample inside 100 pc (92,000 stars) fades in when you zoom close to the Sun; the Gould Belt is a schematic ellipse after Pöppel (1997).</p>
+  <p><b>Milky Way – Andromeda collision.</b> The <b>Collision</b> scale runs a restricted N-body simulation in your browser: ~17,000 stars and gas tracers (Milky Way, Andromeda and Triangulum discs, bulges and haloes) move as test particles in three softened, truncated isothermal dark-matter haloes; the Milky Way and Andromeda centres follow a two-body orbit with Chandrasekhar dynamical friction and M33 orbits Andromeda in their combined field. Andromeda starts at its observed position and approach speed (≈ 110 km/s radial, 28 km/s tangential). The orbit is tuned to published timelines (first pericentre ≈ 3.6 Gyr from now at ≈ 30 kpc, second ≈ 5.6 Gyr, merged ≈ 6.4 Gyr; Cox &amp; Loeb 2008, van der Marel et al. 2012, Sohn et al. 2012). It is illustrative: gas is represented by collisionless tracers (a tracer counts as shocked when it passes within 30 kpc of another galaxy’s centre; the star-formation rate is a proxy, ×(1 + 12 × shocked fraction) × the gas still available, with a 6 Gyr depletion time), and the true halo masses are uncertain. The disc orientation of Andromeda can be changed (the spin direction of M31 is not observable); the result is cached in your browser’s IndexedDB. The yellow ring is a test star started on the Sun’s orbit.</p>
+  <p><b>The Sun’s life.</b> “Sun’s life” (Solar System view) shows luminosity, radius, mass and temperature from birth (−4.57 Gyr) to the white dwarf stage, using the published tracks of Sackmann, Boothroyd &amp; Kraemer (1993) and Schröder &amp; Smith (2008: red-giant tip at +7.59 Gyr, 256 R☉, 2,730 L☉, 0.67 M☉; final white dwarf 0.54 M☉). The habitable zone uses the simple flux limits 1.107 and 0.356 S⊕; orbits widen as the Sun loses mass. Planet temperatures are equilibrium estimates (T = 278.5 K (1−A)¼ L¼ / √a, plus a fixed greenhouse offset for Venus and a simple moist-greenhouse model for Earth: oceans are lost as the flux rises from 1.107 to ≈ 1.24 S⊕). Distances are square-root scaled and planets enlarged. Earth’s fate (swallowed through tidal drag) is debated.</p>
+  <p><b>Moving around.</b> Drag to orbit, scroll or pinch to zoom. To pan: ✥ Move (one-finger/left drag), right-drag, Shift-drag, two-finger drag, or W A S D; ⌖ Recenter (C) flies back. The Gaia “1-in-4” sample inside 100 pc (92,000 stars) fades in when you zoom close to the Sun; the Gould Belt is drawn from 5,321 real young hot stars (Gaia DR3, M<sub>G</sub> &lt; 0, 100–650 pc).</p>
+  <p><b>Languages.</b> Menu ▸ Language cycles English → Español → हिन्दी. Translations of the narration were written for this atlas; please report mistakes. Read-aloud uses the voice your browser provides for that language.</p>
   <p><b>Guide, narration and tips.</b> The Guide describes what is on screen right now (from the live ephemeris), suggests what to try, and can read aloud (your browser's speech synthesis; off by default). Hover or long-press any button for a tooltip that shows its live effect.</p>
   <p>Built by <a href="https://siten.ai/" target="_blank" rel="noopener">Siten Sanghvi</a> · open source (MIT) at <a href="https://github.com/sitens/celestial-atlas" target="_blank" rel="noopener">github.com/sitens/celestial-atlas</a>. Star positions include proper motion from the Hipparcos-derived <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">HYG database</a> (CC BY-SA 4.0); the 1000–3000 CE eclipse timeline table is precomputed with Astronomy Engine. Earth cloud cover is a live 20° Open-Meteo grid draped over a static cloud texture.</p>
   <div class="mrow"><button class="btn pri" id="btnTests">Run self-tests</button><span class="note" id="testSum"></span></div>

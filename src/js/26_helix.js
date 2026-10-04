@@ -93,8 +93,8 @@ function hxUpdate(st, origin) {
 }
 function hxPitchNote() { // honest scale statement for the UI
   const earthR = S.trueScale ? 1 : EXPL.dist(1), pitch = S.trueScale ? HX.auPerYr : hxK(), real = HX.auPerYr / 1.0;
-  return S.trueScale ? 'True scale: Earth’s corkscrew is ' + HX.auPerYr.toFixed(0) + ' AU long per turn but only 1 AU wide — so it looks like a nearly straight line with a tiny wiggle.'
-    : `Stretch is exaggerated for visibility: here one turn is ${(pitch / earthR).toFixed(1)}× the orbit’s radius; in reality it is ${real.toFixed(0)}× (${HX.auPerYr.toFixed(0)} AU long, 1 AU wide).`;
+  return S.trueScale ? tr('True scale: Earth’s corkscrew is {0} AU long per turn but only 1 AU wide — so it looks like a nearly straight line with a tiny wiggle.', HX.auPerYr.toFixed(0))
+    : tr('Stretch is exaggerated for visibility: here one turn is {0}× the orbit’s radius; in reality it is {1}× ({2} AU long, 1 AU wide).', (pitch / earthR).toFixed(1), real.toFixed(0), HX.auPerYr.toFixed(0));
 }
 function hxFrame() { // camera that sees the corkscrews side-on, Sun leading to the right
   hxInit();
@@ -106,11 +106,11 @@ function setCompare(on) {
   const okSys = S.view === 'system' && HX.on && !LIFE.on, okGal = S.view === 'galaxy' && !GV.merge;
   on = !!on && (okSys || okGal); S.cmp = on; S.cmpView = on ? S.view : null;
   document.body.classList.toggle('cmp', on); if (S.cmpX == null) S.cmpX = 0.5; $('cmpDiv').style.left = (S.cmpX * 100) + '%';
-  for (const id of ['hxCmp', 'gCmp']) { const b = $(id); if (b) { b.classList.toggle('on', on); b.textContent = on ? '✕ End comparison' : '⇄ Compare ' + (id === 'gCmp' ? 'flat vs helix' : 'with flat view'); } }
+  for (const id of ['hxCmp', 'gCmp']) { const b = $(id); if (b) { b.classList.toggle('on', on); b.textContent = on ? tr('✕ End comparison') : id === 'gCmp' ? tr('⇄ Compare flat vs helix') : tr('⇄ Compare with flat view'); } }
   if (on) {
     const gal = S.view === 'galaxy';
-    $('cmpL').textContent = gal ? 'Flat view · the Galaxy stands still; the Sun simply circles it' : 'Flat view · the Sun stands still (the textbook picture)';
-    $('cmpR').textContent = gal ? `Real motion · the Galaxy itself drifts ≈ ${galDrift ? galDrift.speed.toFixed(0) : 560} km/s, so the Sun’s path is a helix` : 'Real motion · the Sun carries the system at 246 km/s';
+    $('cmpL').textContent = gal ? tr('Flat view · the Galaxy stands still; the Sun simply circles it') : tr('Flat view · the Sun stands still (the textbook picture)');
+    $('cmpR').textContent = gal ? tr('Real motion · the Galaxy itself drifts ≈ {0} km/s, so the Sun’s path is a helix', galDrift ? galDrift.speed.toFixed(0) : 560) : tr('Real motion · the Sun carries the system at 246 km/s');
     if (gal) { GV.follow = false; GV.drift = false; galFly({ yaw: helixYaw(), pitch: 0.4, dist: 150, tx: 0, ty: 0, tz: 0, dur: 1600 }); if (!GV.playing) { GV.playing = true; GV.speed = Math.abs(GV.speed) || 60; } syncPlayUI(); }
   } else { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); galCam.aspect = innerWidth / innerHeight; galCam.updateProjectionMatrix(); if (S.view === 'galaxy' && GV.ready) galApplyPath(); }
   if (typeof setGuide === 'function' && document.body.classList.contains('guide')) { if (on) { setCompare.wasMin = document.body.classList.contains('min'); setGuide(true, true); } else if (setCompare.wasMin === false) { setGuide(true, false); setCompare.wasMin = null; } }

@@ -218,7 +218,7 @@ function syncPlayUI() {
   if (mode !== spdMode) { spdMode = mode; $('spdSel').innerHTML = (mode === 'm' ? MG_SPEEDS : mode === 'g' ? GAL_SPEEDS : mode === 'l' ? LIFE_SPEEDS : SPEEDS).map(s => `<option value="${s[1]}">${s[0]}</option>`).join(''); }
   $('btnPlay').textContent = playing ? '⏸' : '▶'; $('btnPlay').classList.toggle('on', playing);
   $('btnRev').classList.toggle('on', gal ? GV.speed < 0 : life ? LIFE.speed < 0 : S.dir < 0); $('spdSel').value = String(gal ? Math.abs(GV.speed) : life ? Math.abs(LIFE.speed) : S.speed);
-  $('btnNow').textContent = gal || life ? '⟲ Today' : '⟲ Now';
+  $('btnNow').textContent = gal || life ? tr('⟲ Today') : tr('⟲ Now');
 }
 
 // ---------- cinematic tour ----------
@@ -233,28 +233,28 @@ async function runTour() {
   const cap = t => { const c = $('cap'); c.style.opacity = 0; setTimeout(() => { c.textContent = t; c.style.opacity = 1; }, 300); GD.capText = t; if (GD.voice) speakText(t); };
   const when = fmtNice(S.t, S.loc.tz) + ' · ' + S.loc.name;
   const steps = [
-    () => { setScale(false); cap(`The Solar System · ${when}`); flyTo({ focus: 'Sun', dist: 190, pitch: 0.55, yaw: 0.4, dur: 2600 }); return 5200; },
-    () => { cap('Inner planets, exactly where they are'); flyTo({ focus: 'Sun', dist: 38, pitch: 0.9, yaw: 1.4, dur: 3600 }); return 5600; },
-    () => { cap('Earth — tilted, turning, and lit by the Sun'); flyTo({ focus: 'Earth', dist: rVis('Earth') * 7, pitch: 0.28, yaw: 0.7, dur: 3200 }); return 5400; },
-    () => { const up = OB.Earth.up || [0, 0, 1]; cap(`${S.loc.name} — your place under the sky`); flyTo({ focus: 'Earth', dist: rVis('Earth') * 2.6, pitch: Math.asin(clamp(up[1], -1, 1)), yaw: Math.atan2(up[0], up[2]), dur: 3600 }); return 6000; },
-    () => { setScale(true); cap('Earth and Moon at true scale — with the Moon’s shadow cones'); flyTo({ focus: 'Earth', dist: 1250, pitch: 0.3, yaw: 1.1, dur: 3800 }); return 6200; },
-    () => { cap('The Moon: tidally locked, wobbling with libration'); flyTo({ focus: 'Moon', dist: rVis('Moon') * 6, pitch: 0.2, yaw: 2.0, dur: 3200 }); return 5200; },
-    () => { setScale(false); cap('Jupiter and its Galilean moons'); flyTo({ focus: 'Jupiter', dist: rVis('Jupiter') * 12, pitch: 0.22, yaw: 0.6, dur: 3800 }); return 6400; },
-    () => { cap('Saturn — rings tilted toward the Sun'); flyTo({ focus: 'Saturn', dist: rVis('Saturn') * 11, pitch: 0.3, yaw: 0.9, dur: 3600 }); return 6000; },
-    () => { cap('Back to the big picture'); flyTo({ focus: 'Sun', dist: 175, pitch: 0.5, yaw: 0.55, dur: 3600 }); return 5000; },
-    () => { cap('Press on: the Sun carries the whole Solar System through the Galaxy at 245 km/s — every planet corkscrews behind it'); GV.playing = false; setHelix(true, { noPlay: true }); S.live = false; S.playing = true; S.speed = 2629800; syncPlayUI(); hxFrame(); return 7500; },
-    () => { cap('Zooming out ×10 billion — the Sun’s path becomes an orbit around the Milky Way: one lap every ~223 million years'); setHelix(false, { noFly: true }); S.playing = false; syncPlayUI(); enterGalaxy({ dur: 7000 }); GV.gt = 0; GV.playing = false; return 8500; },
-    () => { cap('…bobbing through the disc every ~70 Myr — and the Galaxy itself is moving, so the path is a helix'); GV.drift = true; syncGalUI(); galFly({ yaw: helixYaw(), pitch: 0.4, dist: 150, tx: 0, ty: 0, tz: 0, dur: 5000 }); GV.speed = 60; GV.playing = true; return 9000; },
-    () => { cap('Our neighbours: the Magellanic Clouds, dwarf galaxies — and Andromeda, falling toward us'); GV.drift = false; GV.playing = false; syncGalUI(); galScaleTo('sat', 3500); return 5500; },
-    () => { galScaleTo('lg', 4500); cap('The Local Group — Andromeda (M31) approaches at 110 km/s; merger in ~4–5 billion years'); return 7000; },
-    () => { galScaleTo('lan', 6000); cap('Laniakea — the whole Local Group flows at ~600 km/s toward the Great Attractor'); return 9000; },
-    () => { galScaleTo('hub', 5000); cap('Hubble’s famous galaxies — the Whirlpool, the Sombrero, the colliding Antennae — all inside our home supercluster'); return 8000; },
-    async () => { cap('And the Local Group has a future: Andromeda is falling toward us at 110 km/s'); galScaleTo('merge'); const t0 = performance.now(); while (!MG.ready && performance.now() - t0 < 30000 && tok === tourToken) await new Promise(r => setTimeout(r, 200)); GV.mt = 0; GV.speed = 450; GV.playing = true; syncPlayUI(); return 8500; },
-    () => { cap('First close pass, about 3.6 billion years from now — tidal tails of stars are flung across 100,000 light-years'); GV.speed = 250; return 7500; },
-    () => { cap('A second pass, and the two cores spiral together…'); GV.speed = 400; return 7500; },
-    () => { cap('By ~6 billion years from now: one giant elliptical galaxy — Milkomeda. The discs are gone and it fades to orange'); GV.speed = 500; return 9000; },
-    () => { GV.playing = false; exitMerge(); S.view = 'system'; markView(); setLife(true); LIFE.u = 0.17; LIFE.playing = true; LIFE.speed = 2; syncPlayUI(); cap('Meanwhile the Sun lives out its life: slowly brightening, then swelling into a red giant that swallows Mercury and Venus…'); return 11000; },
-    () => { LIFE.speed = 1; LIFE.u = Math.max(LIFE.u, 0.55); cap('…then shedding its outer layers as a planetary nebula, leaving a white dwarf the size of Earth'); return 12000; },
+    () => { setScale(false); cap(tr('The Solar System · {0}', when)); flyTo({ focus: 'Sun', dist: 190, pitch: 0.55, yaw: 0.4, dur: 2600 }); return 5200; },
+    () => { cap(tr('Inner planets, exactly where they are')); flyTo({ focus: 'Sun', dist: 38, pitch: 0.9, yaw: 1.4, dur: 3600 }); return 5600; },
+    () => { cap(tr('Earth — tilted, turning, and lit by the Sun')); flyTo({ focus: 'Earth', dist: rVis('Earth') * 7, pitch: 0.28, yaw: 0.7, dur: 3200 }); return 5400; },
+    () => { const up = OB.Earth.up || [0, 0, 1]; cap(tr('{0} — your place under the sky', S.loc.name)); flyTo({ focus: 'Earth', dist: rVis('Earth') * 2.6, pitch: Math.asin(clamp(up[1], -1, 1)), yaw: Math.atan2(up[0], up[2]), dur: 3600 }); return 6000; },
+    () => { setScale(true); cap(tr('Earth and Moon at true scale — with the Moon’s shadow cones')); flyTo({ focus: 'Earth', dist: 1250, pitch: 0.3, yaw: 1.1, dur: 3800 }); return 6200; },
+    () => { cap(tr('The Moon: tidally locked, wobbling with libration')); flyTo({ focus: 'Moon', dist: rVis('Moon') * 6, pitch: 0.2, yaw: 2.0, dur: 3200 }); return 5200; },
+    () => { setScale(false); cap(tr('Jupiter and its Galilean moons')); flyTo({ focus: 'Jupiter', dist: rVis('Jupiter') * 12, pitch: 0.22, yaw: 0.6, dur: 3800 }); return 6400; },
+    () => { cap(tr('Saturn — rings tilted toward the Sun')); flyTo({ focus: 'Saturn', dist: rVis('Saturn') * 11, pitch: 0.3, yaw: 0.9, dur: 3600 }); return 6000; },
+    () => { cap(tr('Back to the big picture')); flyTo({ focus: 'Sun', dist: 175, pitch: 0.5, yaw: 0.55, dur: 3600 }); return 5000; },
+    () => { cap(tr('Press on: the Sun carries the whole Solar System through the Galaxy at 245 km/s — every planet corkscrews behind it')); GV.playing = false; setHelix(true, { noPlay: true }); S.live = false; S.playing = true; S.speed = 2629800; syncPlayUI(); hxFrame(); return 7500; },
+    () => { cap(tr('Zooming out ×10 billion — the Sun’s path becomes an orbit around the Milky Way: one lap every ~223 million years')); setHelix(false, { noFly: true }); S.playing = false; syncPlayUI(); enterGalaxy({ dur: 7000 }); GV.gt = 0; GV.playing = false; return 8500; },
+    () => { cap(tr('…bobbing through the disc every ~70 Myr — and the Galaxy itself is moving, so the path is a helix')); GV.drift = true; syncGalUI(); galFly({ yaw: helixYaw(), pitch: 0.4, dist: 150, tx: 0, ty: 0, tz: 0, dur: 5000 }); GV.speed = 60; GV.playing = true; return 9000; },
+    () => { cap(tr('Our neighbours: the Magellanic Clouds, dwarf galaxies — and Andromeda, falling toward us')); GV.drift = false; GV.playing = false; syncGalUI(); galScaleTo('sat', 3500); return 5500; },
+    () => { galScaleTo('lg', 4500); cap(tr('The Local Group — Andromeda (M31) approaches at 110 km/s; merger in ~4–5 billion years')); return 7000; },
+    () => { galScaleTo('lan', 6000); cap(tr('Laniakea — the whole Local Group flows at ~600 km/s toward the Great Attractor')); return 9000; },
+    () => { galScaleTo('hub', 5000); cap(tr('Hubble’s famous galaxies — the Whirlpool, the Sombrero, the colliding Antennae — all inside our home supercluster')); return 8000; },
+    async () => { cap(tr('And the Local Group has a future: Andromeda is falling toward us at 110 km/s')); galScaleTo('merge'); const t0 = performance.now(); while (!MG.ready && performance.now() - t0 < 30000 && tok === tourToken) await new Promise(r => setTimeout(r, 200)); GV.mt = 0; GV.speed = 450; GV.playing = true; syncPlayUI(); return 8500; },
+    () => { cap(tr('First close pass, about 3.6 billion years from now — tidal tails of stars are flung across 100,000 light-years')); GV.speed = 250; return 7500; },
+    () => { cap(tr('A second pass, and the two cores spiral together…')); GV.speed = 400; return 7500; },
+    () => { cap(tr('By ~6 billion years from now: one giant elliptical galaxy — Milkomeda. The discs are gone and it fades to orange')); GV.speed = 500; return 9000; },
+    () => { GV.playing = false; exitMerge(); S.view = 'system'; markView(); setLife(true); LIFE.u = 0.17; LIFE.playing = true; LIFE.speed = 2; syncPlayUI(); cap(tr('Meanwhile the Sun lives out its life: slowly brightening, then swelling into a red giant that swallows Mercury and Venus…')); return 11000; },
+    () => { LIFE.speed = 1; LIFE.u = Math.max(LIFE.u, 0.55); cap(tr('…then shedding its outer layers as a planetary nebula, leaving a white dwarf the size of Earth')); return 12000; },
   ];
   for (const st of steps) { if (tok !== tourToken) return; let wait = await st(); if (GD.voice && GD.capText) wait = Math.max(wait, 1500 + GD.capText.split(/\s+/).length * 430); await sleep(wait, tok); }
   if (tok === tourToken) { GV.playing = false; GV.drift = false; GV.gt = 0; LIFE.playing = false; setLife(false); syncGalUI(); tourCancel(); S.view = 'system'; markView(); }

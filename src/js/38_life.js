@@ -44,6 +44,7 @@ void main(){
   }
   // planetary-nebula shell
   const nt = radialTex([[0, 'rgba(120,255,230,0)'], [0.55, 'rgba(120,255,230,0)'], [0.72, 'rgba(120,255,230,0.55)'], [0.82, 'rgba(255,140,200,0.35)'], [1, 'rgba(120,200,255,0)']], 256);
+  LIFE.whiteGlow = whiteGlow; LIFE.haze = new THREE.Sprite(new THREE.SpriteMaterial({ map: whiteGlow, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 })); LIFE.haze.renderOrder = 4; LIFE.haze.visible = false; lifeScene.add(LIFE.haze);
   LIFE.neb = new THREE.Sprite(new THREE.SpriteMaterial({ map: nt, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 })); LIFE.neb.renderOrder = 2; lifeScene.add(LIFE.neb);
   // background stars
   const n = 1600, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), size = new Float32Array(n); let s = 99;
@@ -58,7 +59,7 @@ function setLife(on) {
   if (on) {
     lifeBuild(); setHelix(false, { noFly: true }); if (S.cmp) setCompare(false); if (S.view !== 'system') setView('system', { noFly: true }); GV.merge && exitMerge();
     LIFE.on = true; document.body.classList.add('life'); LIFE.u = 0.17; LIFE.playing = false; LIFE.speed = 1; LIFE.yaw = 0.5; LIFE.pitch = 0.75; LIFE.dist = 7; LIFE.tx = LIFE.ty = LIFE.tz = 0; markView();
-    S.playing = false; syncPlayUI(); toast('The Sun’s life: drag the strip below (or press play). Distances are square-root scaled.', 5000);
+    S.playing = false; syncPlayUI(); toast(tr('The Sun’s life: drag the strip below (or press play). Distances are square-root scaled.'), 5000);
   } else {
     LIFE.on = false; LIFE.playing = false; document.body.classList.remove('life'); for (const k in LIFE.labels) { LIFE.labels[k].style.display = 'none'; LIFE.labels[k]._on = false; } markView(); syncPlayUI();
   }
@@ -66,11 +67,11 @@ function setLife(on) {
 }
 function lifeFrame() { LIFE.tween = { t0: performance.now(), dur: 900, from: { yaw: LIFE.yaw, pitch: LIFE.pitch, dist: LIFE.dist, tx: LIFE.tx, ty: LIFE.ty, tz: LIFE.tz }, to: { yaw: LIFE.yaw, pitch: 0.75, dist: LIFE.u > 0.5 && LIFE.u < 0.82 ? 9 : 7, tx: 0, ty: 0, tz: 0 } }; }
 function lifeGoto(u) { LIFE.u = Math.max(0, Math.min(1, u)); LIFE.playing = false; syncPlayUI(); }
-function lifeBarSetup() {
-  const box = $('lifeSteps'); if (!box || box.childElementCount) return;
+function lifeBarSetup(force) {
+  const box = $('lifeSteps'); if (!box || (box.childElementCount && !force)) return; box.innerHTML = '';
   const steps = [['Birth', 0], ['Today', 0.17], ['Earth leaves habitable zone · +1.1 Gyr', 0.217], ['Subgiant · +5.4 Gyr', 0.40], ['Red giant · +7.5 Gyr', 0.62], ['Planetary nebula', 0.82], ['White dwarf', 0.95]];
-  for (const [n, u] of steps) { const b = document.createElement('button'); b.textContent = n.split(' · ')[0]; b.title = n; b.dataset.u = u; b.addEventListener('click', () => { lifeGoto(+u); lifeFrame(); }); box.appendChild(b); }
-  $('lifeExit').addEventListener('click', () => setLife(false));
+  for (const [n, u] of steps) { const b = document.createElement('button'); b.textContent = tr(n.split(' · ')[0]); b.title = tr(n); b.dataset.u = u; b.addEventListener('click', () => { lifeGoto(+u); lifeFrame(); }); box.appendChild(b); }
+  if (!LIFE.exitWired) { LIFE.exitWired = true; $('lifeExit').addEventListener('click', () => setLife(false)); }
 }
 const lifeLab = (key, text, cls, pos, ox, oy, show) => placeLabelCam(lifeLabel(key, text, cls), pos, ox, oy, show, lifeCam);
 function lifeLabel(key, text, cls) { let el = LIFE.labels[key]; if (!el) { el = document.createElement('div'); el.className = 'lbl gal ' + (cls || ''); el.textContent = text; $('labels').appendChild(el); LIFE.labels[key] = el; } else if (text && el.textContent !== text) el.textContent = text; return el; }
@@ -96,13 +97,22 @@ function updateLife(dt, now) {
     o.th += omegaE * Math.sqrt(s.M / (a * a * a)) * dt * 0.35; const r = rd;
     o.mesh.position.set(Math.cos(o.th) * r, 0, Math.sin(o.th) * r); o.mesh.scale.setScalar(o.sz * (id === 'Earth' ? 1 : 1)); o.mesh.visible = !gone;
     o.line.scale.setScalar(r); o.line.material.opacity = gone ? 0.08 : 0.35;
-    const inHz = a >= s.hzIn && a <= s.hzOut;
-    if (id === 'Earth' && !gone) o.mesh.material.color.set(inHz ? 0x58c0ff : (a < s.hzIn ? 0xff8a5a : 0xcfe3ff));
-    lifeLab('lf' + id, id + (gone ? ' — swallowed' : id === 'Earth' && !inHz && s.t > 0 ? (a < s.hzIn ? ' — too hot' : ' — frozen') : ''), gone ? 'drift' : 'mk', o.mesh.position, 8, -6, !gone || LIFE.u - LIFE.engulf[id] < 0.2);
+    const Tk = lifePlanetT(id, a, s.L), Tc = Math.round(Tk - 273.15), tTxt = Tk > 1500 ? Math.round(Tk).toLocaleString('en-US') + ' K' : Tc + ' °C';
+    let txt = tr(id) + ' · ' + tTxt;
+    if (id === 'Earth') {
+      const e = lifeEarth(s.L, a); LIFE.earth = e;
+      if (!gone) { // ocean-loss animation: blue ocean world -> steaming -> scorched tan desert; frozen white if the Sun were too faint
+        const f = e.ocean, c = o.mesh.material.color; c.setRGB(0.30 + 0.5 * (1 - f), 0.70 - 0.08 * (1 - f), 1.0 - 0.6 * (1 - f)); if (e.T < 250) c.setRGB(0.85, 0.92, 1.0); else if (e.T > 420) c.lerp(new THREE.Color(1.0, 0.45, 0.25), Math.min(0.7, (e.T - 420) / 500));
+        LIFE.haze.visible = e.S > 1.0; LIFE.haze.position.copy(o.mesh.position); LIFE.haze.scale.setScalar(o.sz * (3.2 + 2.5 * Math.min(1, (e.S - 1) / 0.3)));
+        const steam = e.S > 1.107 && e.ocean > 0 ? 0.55 : e.S > 1.107 ? 0.38 : Math.max(0, (e.S - 1) / 0.107) * 0.3; LIFE.haze.material.opacity = steam; LIFE.haze.material.color.setRGB(1, e.ocean > 0 ? 1 : 0.85, e.ocean > 0 ? 1 : 0.55);
+        txt += e.S > 1 ? ' · ' + tr('oceans') + ' ' + Math.round(e.ocean * 100) + ' %' : '';
+      } else LIFE.haze.visible = false;
+    }
+    lifeLab('lf' + id, gone ? tr(id) + ' — ' + tr('swallowed') : txt, gone ? 'drift' : 'mk', o.mesh.position, 8, -6, !gone || LIFE.u - LIFE.engulf[id] < 0.2);
     if (gone) { const el = lifeLabel('lf' + id); el.style.opacity = 0.55; } else lifeLabel('lf' + id).style.opacity = 1;
   }
-  lifeLab('lfSun', s.phase[2] === 'White dwarf' ? 'White dwarf' : 'Sun', 'sun', new THREE.Vector3(0, rStar, 0), 10, -12, true);
-  lifeLab('lfHZ', 'habitable zone', 'ring', new THREE.Vector3(rout * 0.7071, 0, rout * 0.7071), 6, 0, s.L > 0.05 && LIFE.dist < 40);
+  lifeLab('lfSun', s.phase[2] === 'White dwarf' ? tr('White dwarf') : tr('Sun'), 'sun', new THREE.Vector3(0, rStar, 0), 10, -12, true);
+  lifeLab('lfHZ', tr('habitable zone'), 'ring', new THREE.Vector3(rout * 0.7071, 0, rout * 0.7071), 6, 0, s.L > 0.05 && LIFE.dist < 40);
   // planetary nebula shell (expanding while the star is a hot core)
   const pn = (LIFE.u - 0.80) / 0.11; LIFE.neb.material.opacity = pn > 0 && pn < 1 ? Math.sin(pn * Math.PI) * 0.55 : 0; LIFE.neb.scale.setScalar(0.8 + Math.max(0, Math.min(1, pn)) * 10);
   // camera
@@ -113,21 +123,22 @@ function updateLife(dt, now) {
   lifeCam.up.set(0, 1, 0); lifeCam.lookAt(LIFE.tx, LIFE.ty, LIFE.tz); lifeCam.near = Math.max(LIFE.dist * 0.001, 1e-4); lifeCam.far = 1e4; lifeCam.updateProjectionMatrix(); lifeCam.updateMatrixWorld(true);
   LIFE.bg.material.uniforms.uAlpha.value = 0.9;
 }
-function lifeFmtT(t) { return t < -0.005 ? (-t).toFixed(2) + ' Gyr ago' : Math.abs(t) < 0.005 ? 'today' : '+' + (t < 0.1 ? t.toFixed(3) : t < 8 ? t.toFixed(2) : t.toFixed(1)) + ' Gyr'; }
+function lifeFmtT(t) { return t < -0.005 ? tr('{0} Gyr ago', (-t).toFixed(2)) : Math.abs(t) < 0.005 ? tr('today') : '+' + (t < 0.1 ? t.toFixed(3) : t < 8 ? t.toFixed(2) : t.toFixed(1)) + ' Gyr'; }
 function lifeHud() {
   const s = LIFE.st; if (!s) return;
-  const Rtxt = s.R >= 0.1 ? `${s.R >= 10 ? Math.round(s.R) : s.R.toFixed(2)} R☉${s.RAU > 0.05 ? ` (${s.RAU.toFixed(2)} AU)` : ''}` : `${s.R.toFixed(3)} R☉ (about ${(s.R * 109).toFixed(1)}× Earth)`;
-  $('lifeA').textContent = `${s.phase[2]} · ${lifeFmtT(s.t)}`;
-  $('lifeB').innerHTML = `Luminosity <b>${s.L >= 10 ? Math.round(s.L).toLocaleString('en-US') : s.L >= 0.1 ? s.L.toFixed(2) : s.L.toFixed(3)} L☉</b> · radius <b>${Rtxt}</b> · surface <b>${Math.round(s.T).toLocaleString('en-US')} K</b> · mass <b>${s.M.toFixed(2)} M☉</b><br>${s.L > 0.05 ? `Habitable zone <b>${s.hzIn.toFixed(2)}–${s.hzOut.toFixed(2)} AU</b>` : 'No habitable zone any more'}`;
+  const Rtxt = s.R >= 0.1 ? `${s.R >= 10 ? Math.round(s.R) : s.R.toFixed(2)} R☉${s.RAU > 0.05 ? ` (${s.RAU.toFixed(2)} AU)` : ''}` : tr('{0} R☉ (about {1}× Earth)', s.R.toFixed(3), (s.R * 109).toFixed(1));
+  $('lifeA').textContent = `${tr(s.phase[2])} · ${lifeFmtT(s.t)}`;
+  const e = LIFE.earth, eTxt = e && LIFE.u < LIFE.engulf.Earth ? `<br>${tr('Earth')}: <b>${Math.round(e.T - 273.15)} °C</b> · ${tr('oceans')} <b>${Math.round(e.ocean * 100)} %</b> · ${tr(e.state)}` : (e ? `<br>${tr('Earth')}: ${tr('swallowed')}` : '');
+  $('lifeB').innerHTML = tr('Luminosity <b>{0} L☉</b> · radius <b>{1}</b> · surface <b>{2} K</b> · mass <b>{3} M☉</b>', s.L >= 10 ? Math.round(s.L).toLocaleString('en-US') : s.L >= 0.1 ? s.L.toFixed(2) : s.L.toFixed(3), Rtxt, Math.round(s.T).toLocaleString('en-US'), s.M.toFixed(2)) + '<br>' + (s.L > 0.05 ? tr('Habitable zone <b>{0}–{1} AU</b>', s.hzIn.toFixed(2), s.hzOut.toFixed(2)) : tr('No habitable zone any more')) + eTxt;
 }
 function drawLifeStrip() {
   const { w, h, dpr } = tlSizing(); if (!w) return; TL.lastKey = null; const g = TL.canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
   const X = u => u * w, by = h * 0.3, bh = Math.max(12, h * 0.3), cols = ['#ffd27a', '#ffb454', '#ff7a55', '#ffe9a8', '#e8a15a', '#ff9d6a', '#7fe3d6', '#9fc5ff'];
   g.font = '10px ui-monospace,Consolas,monospace'; g.textBaseline = 'alphabetic';
-  LIFE_PHASES.forEach((p, i) => { const u0 = lifeUofT(Math.max(p[0], -4.57)), u1 = lifeUofT(Math.min(p[1], 13)); g.fillStyle = cols[i] + (i === 0 ? 'cc' : 'dd'); g.fillRect(X(u0), by, Math.max(2, X(u1) - X(u0) - 1), bh); if (X(u1) - X(u0) > 62) { g.fillStyle = '#0b1020'; g.fillText(p[2], X(u0) + 4, by + bh * 0.68); } });
-  g.fillStyle = '#9fb0cf'; g.fillText('birth', 3, by - 4); g.fillText('today', X(0.17) + 3, by - 4); g.fillText('red giant', X(0.6) - 18, by - 4); g.fillText('white dwarf → cooling for trillions of years', Math.min(w - 230, X(0.87)), by - 4);
+  LIFE_PHASES.forEach((p, i) => { const u0 = lifeUofT(Math.max(p[0], -4.57)), u1 = lifeUofT(Math.min(p[1], 13)); g.fillStyle = cols[i] + (i === 0 ? 'cc' : 'dd'); g.fillRect(X(u0), by, Math.max(2, X(u1) - X(u0) - 1), bh); if (X(u1) - X(u0) > 62) { g.fillStyle = '#0b1020'; g.fillText(tr(p[2]), X(u0) + 4, by + bh * 0.68); } });
+  g.fillStyle = '#9fb0cf'; g.fillText(tr('birth'), 3, by - 4); g.fillText(tr('today'), X(0.17) + 3, by - 4); g.fillText(tr('red giant'), X(0.6) - 18, by - 4); g.fillText(tr('white dwarf → cooling for trillions of years'), Math.min(w - 230, X(0.87)), by - 4);
   g.fillStyle = '#7d89a3'; for (const t of [-4.57, 0, 5, 7.6, 10]) { const u = lifeUofT(t); g.fillRect(X(u), h - 14, 1, 4); g.fillText(t === -4.57 ? '−4.6 Gyr' : (t > 0 ? '+' : '') + t + ' Gyr', Math.min(w - 52, X(u) + 3), h - 3); }
   g.strokeStyle = '#ffb454'; g.lineWidth = 2; g.beginPath(); g.moveTo(X(LIFE.u), 0); g.lineTo(X(LIFE.u), h); g.stroke(); g.lineWidth = 1;
   if (TL.galHoverX != null && TL.galHover) { const tw = g.measureText(TL.galHover).width + 14, tx = Math.min(w - tw - 4, Math.max(4, TL.galHoverX - tw / 2)); g.fillStyle = 'rgba(8,12,22,.92)'; g.fillRect(tx, by + bh + 4, tw, 18); g.strokeStyle = '#fff3'; g.strokeRect(tx + .5, by + bh + 4.5, tw, 18); g.fillStyle = '#e9eef8'; g.fillText(TL.galHover, tx + 7, by + bh + 17); }
 }
-function lifeHoverText(u) { const s = lifeState(u); return `${s.phase[2]} · ${lifeFmtT(s.t)}`; }
+function lifeHoverText(u) { const s = lifeState(u); return `${tr(s.phase[2])} · ${lifeFmtT(s.t)}`; }

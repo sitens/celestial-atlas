@@ -134,6 +134,8 @@ gaia, gn = pack_gaia(f"{RAW}/gaia_nearby.csv")
 #   WHERE parallax > 10 AND parallax_over_error > 10 AND random_index < 450000000 AND phot_g_mean_mag IS NOT NULL
 # denser sample inside 100 pc (parallax > 10 mas, plx/err > 10, 1-in-4 random_index sample, any magnitude) for the closest zoom
 gaia100, gn100 = pack_gaia(f"{RAW}/gaia_100pc.csv")
+# young hot stars (OB/early-A, M_G < 0) at 100-650 pc for the Gould Belt layer (scripts/fetch_ob.py)
+gaiaob, gnob = pack_gaia(f"{RAW}/gaia_ob.csv") if os.path.exists(f"{RAW}/gaia_ob.csv") else (bytearray(), 0)
 # named nearby stars (HYG v4.0, Hipparcos-derived) within 60 pc, frame coords in pc
 M = [[-0.0548755604, -0.8734370902, -0.4838350155], [0.4941094279, -0.4448296300, 0.7469822445], [-0.8676661490, -0.1980763734, 0.4559837762]]
 near = []
@@ -157,6 +159,7 @@ with open(OUT, "w", encoding="utf-8") as f:
     f.write("const CONSTS=" + json.dumps(cons, separators=(",", ":"), ensure_ascii=False) + ";\n")
     f.write("const GAIA=" + json.dumps({"n": gn, "b64": base64.b64encode(bytes(gaia)).decode()}, separators=(",", ":")) + ";\n")
     f.write("const GAIA100=" + json.dumps({"n": gn100, "b64": base64.b64encode(bytes(gaia100)).decode()}, separators=(",", ":")) + ";\n")
+    if gnob: f.write("const GAIAOB=" + json.dumps({"n": gnob, "b64": base64.b64encode(bytes(gaiaob)).decode()}, separators=(",", ":")) + ";\n")
     f.write("const NEAR_STARS=" + json.dumps(near, separators=(",", ":"), ensure_ascii=False) + ";\n")
     f.write("const SATS=" + json.dumps(SATS, separators=(",", ":")) + ";\n")
 print(f"wrote {OUT}: {os.path.getsize(OUT)/1024:.0f} KB; stars={len(stars)} named={len(named)} cons={len(cons)}")

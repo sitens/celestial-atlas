@@ -653,7 +653,7 @@ function renderSkyInfo() {
 // ===== galaxy view controls =====
 function syncGalUI() {
   const t = (id, on) => $(id).classList.toggle('on', !!on);
-  t('gDrift', GV.drift); t('gFollow', GV.follow); t('gArt', GV.art); t('gGaia', GV.gaia);
+  t('gDrift', GV.drift); t('gFollow', GV.follow); t('gArt', GV.art); t('gGaia', GV.gaia); t('gOb', GV.ob);
   $('gVexv').textContent = GV.vex; $('gDsv').textContent = Math.round(GV.dscale * 100) + '%'; $('gDs').value = Math.round(GV.dscale * 100); $('gVex').value = GV.vex;
   const sc = scaleOfGalaxy(); document.querySelectorAll('#gScales button').forEach(b => b.classList.toggle('on', b.dataset.s === sc));
   syncPlayUI();
@@ -661,15 +661,16 @@ function syncGalUI() {
 function renderGalInfo() {
   const s = GV.sun; if (!s) return; syncGalUI();
   const sc = scaleOfGalaxy();
-  if (sc === 'merge') { const i = MG.info || {}; $('galA').textContent = 'Milky Way + Andromeda · ' + (GV.mt < 50 ? 'today' : '+' + (GV.mt / 1000).toFixed(2) + ' billion years'); $('galB').innerHTML = MG.ready ? `${i.phase || ''}<br>${(i.sep || 0) * LY_PER_KPC < 6000 ? 'Centres merged' : 'Centres ' + fmtBig((i.sep || 0) * LY_PER_KPC / 1000, 0) + 'k light-years apart'}${i.catching ? ' · catching up…' : ''}` : 'Simulating…'; return; }
-  if (sc !== 'mw') { $('galA').textContent = { sun: 'Zooming into the Sun…', near: 'Our stellar neighbourhood · real Gaia stars', sat: 'The Milky Way’s neighbours', lg: 'The Local Group', lan: 'Laniakea — our home supercluster' }[sc]; $('galB').textContent = ''; return; }
-  const dir = s.y >= 0 ? 'above' : 'below', gt = GV.gt, era = gt > -66 ? 'Cenozoic Era (the age of mammals)' : gt > -252 ? 'Mesozoic Era (dinosaurs)' : gt > -541 ? 'Paleozoic Era' : 'Precambrian';
-  $('galA').textContent = gt === 0 ? 'Our place in the Milky Way — right now' : `The Sun ${gt < 0 ? Math.abs(gt).toFixed(0) + ' million years ago' : gt.toFixed(0) + ' million years from now'}`;
-  $('galB').innerHTML = `${(s.R * LY_PER_KPC).toLocaleString('en-US', { maximumFractionDigits: 0 })} light-years (${s.R.toFixed(2)} kpc) from the Galactic Centre · moving <b>${s.speed.toFixed(0)} km/s</b> · radial speed ${s.vR >= 0 ? '+' : '−'}${Math.abs(s.vR).toFixed(0)} km/s<br>`
-    + `<b>${Math.abs(s.y * 1000).toFixed(0)} pc ${dir}</b> the galactic plane (oscillates ±85 pc every ≈70 Myr — drawn ×${GV.vex}) · ${era}<br>`
-    + `${(() => { const n = nearestArm(gt, GV.omega); return n.inside ? `<b>Inside the ${ARMS[n.arm].name}</b> (model, Ωp ${GV.omega})` : `Between arms — nearest: ${ARMS[n.arm].name}, ${Math.abs(n.dist).toFixed(1)} kpc away (model, Ωp ${GV.omega})`; })()}<br>`
-    + `One galactic year ≈ 223 Myr · this view: ${(gt / 223.5 >= 0 ? '+' : '−')}${Math.abs(gt / 223.5).toFixed(2)} galactic years`
-    + (GV.drift ? `<br><span style="color:#9cffd0">Helix: the Galaxy also drifts ≈ ${galDrift.speed.toFixed(0)} km/s toward the Great Attractor (drawn at ${(GV.dscale * 100).toFixed(0)}% so the coils show).</span>` : '');
+  if (sc === 'merge') { const i = MG.info || {}; $('galA').textContent = tr('Milky Way + Andromeda') + ' · ' + (GV.mt < 50 ? tr('today') : '+' + (GV.mt / 1000).toFixed(2) + ' ' + tr('billion years')); $('galB').innerHTML = MG.ready ? `${i.phase || ''}<br>${(i.sep || 0) * LY_PER_KPC < 6000 ? tr('Centres merged') : tr('Centres {0}k light-years apart', fmtBig((i.sep || 0) * LY_PER_KPC / 1000, 0))}${i.catching ? ' · ' + tr('catching up…') : ''}` : tr('Simulating…'); return; }
+  if (sc !== 'mw') { $('galA').textContent = tr({ sun: 'Zooming into the Sun…', near: 'Our stellar neighbourhood · real Gaia stars', sat: 'The Milky Way’s neighbours', hub: 'Famous galaxies around us', lg: 'The Local Group', lan: 'Laniakea — our home supercluster' }[sc]); $('galB').textContent = ''; return; }
+  const dir = s.y >= 0 ? tr('above') : tr('below'), gt = GV.gt, era = gt > -66 ? tr('Cenozoic Era (the age of mammals)') : gt > -252 ? tr('Mesozoic Era (dinosaurs)') : gt > -541 ? tr('Paleozoic Era') : tr('Precambrian');
+  $('galA').textContent = gt === 0 ? tr('Our place in the Milky Way — right now') : (gt < 0 ? tr('The Sun {0} million years ago', Math.abs(gt).toFixed(0)) : tr('The Sun {0} million years from now', gt.toFixed(0)));
+  const n = nearestArm(gt, GV.omega);
+  $('galB').innerHTML = tr('{0} light-years ({1} kpc) from the Galactic Centre · moving <b>{2} km/s</b> · radial speed {3} km/s', (s.R * LY_PER_KPC).toLocaleString('en-US', { maximumFractionDigits: 0 }), s.R.toFixed(2), s.speed.toFixed(0), (s.vR >= 0 ? '+' : '−') + Math.abs(s.vR).toFixed(0)) + '<br>'
+    + tr('<b>{0} pc {1}</b> the galactic plane (oscillates ±85 pc every ≈70 Myr — drawn ×{2}) · {3}', Math.abs(s.y * 1000).toFixed(0), dir, GV.vex, era) + '<br>'
+    + (n.inside ? tr('<b>Inside the {0}</b> (model, Ωp {1})', tr(ARMS[n.arm].name), GV.omega) : tr('Between arms — nearest: {0}, {1} kpc away (model, Ωp {2})', tr(ARMS[n.arm].name), Math.abs(n.dist).toFixed(1), GV.omega)) + '<br>'
+    + tr('One galactic year ≈ 223 Myr · this view: {0} galactic years', (gt / 223.5 >= 0 ? '+' : '−') + Math.abs(gt / 223.5).toFixed(2))
+    + (GV.drift ? `<br><span style="color:#9cffd0">${tr('Helix: the Galaxy also drifts ≈ {0} km/s toward the Great Attractor (drawn at {1}% so the coils show).', galDrift.speed.toFixed(0), (GV.dscale * 100).toFixed(0))}</span>` : '');
 }
 function helixYaw() { const D = galDrift.v, c = [D[1] * 0 - D[2] * 1, 0, D[0] * 1 - 0]; /* d x up */ return Math.atan2(c[0], c[2]); }
 function hxNote() { if ($('hxNote') && HX.u) $('hxNote').textContent = hxPitchNote(); }
@@ -707,6 +708,7 @@ function wire_galaxy() {
   $('gScales').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { galScaleTo(b.dataset.s); }));
   $('gArt').addEventListener('click', () => { GV.art = !GV.art; syncGalUI(); });
   $('gGaia').addEventListener('click', () => { GV.gaia = !GV.gaia; syncGalUI(); });
+  $('gOb').addEventListener('click', () => { GV.ob = !GV.ob; syncGalUI(); });
   $('gOmega').addEventListener('change', e => { GV.omega = +e.target.value; });
   $('gDrift').addEventListener('click', () => { GV.drift = !GV.drift; syncGalUI(); galFly({ yaw: GV.drift ? helixYaw() : GV.yaw, pitch: GV.drift ? 0.4 : 0.95, dist: GV.drift ? 150 : 38, tx: 0, ty: 0, tz: 0, dur: 1800 }); if (GV.drift && !GV.playing) { GV.playing = true; GV.speed = Math.abs(GV.speed) || 20; syncGalUI(); } });
   $('gFollow').addEventListener('click', () => { GV.follow = !GV.follow; syncGalUI(); if (GV.follow) { const sp = galSunPos(GV.gt); galFly({ yaw: GV.yaw, pitch: GV.pitch, dist: 3, tx: sp.x, ty: sp.y, tz: sp.z, dur: 1800 }); } else galFly({ yaw: GV.yaw, pitch: 0.95, dist: 38, tx: 0, ty: 0, tz: 0, dur: 1800 }); });

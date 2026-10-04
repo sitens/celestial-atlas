@@ -1,0 +1,20 @@
+[
+ "Sun", "Mercury", "Venus", "Earth", "Moon", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto",
+ "New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous", "Full Moon", "Waning Gibbous", "Last Quarter", "Waning Crescent",
+ "1× real-time", "60× (1 min/s)", "1 hour / s", "1 day / s", "10 days / s", "1 month / s", "1 year / s",
+ "Perseus Arm", "Sagittarius–Carina Arm", "Scutum–Centaurus Arm", "Norma–Outer Arm",
+ "partial", "annular", "total", "hybrid", "penumbral", "solar", "lunar",
+ "scorched", "oceans boiling away", "moist greenhouse", "frozen", "temperate",
+ "Main sequence", "Subgiant", "Red giant branch", "Helium flash", "Horizontal branch", "Asymptotic giant branch", "Planetary nebula", "White dwarf",
+ "Hydrogen fuses to helium in the core; the Sun slowly brightens (≈ +1 % per 100 million years).",
+ "Core hydrogen is gone; hydrogen burns in a shell and the Sun swells and brightens.",
+ "The envelope balloons while the core shrinks; mass loss strips ~⅓ of the Sun.",
+ "Helium ignites explosively in the degenerate core and the Sun shrinks within minutes.",
+ "Quiet helium burning in the core (about 100 million years).",
+ "Helium shell flashes make the Sun swell again and blow off its outer layers.",
+ "The ejected shell glows in the light of the exposed hot core for ≈ 20,000 years.",
+ "An Earth-sized ember of carbon and oxygen, cooling for trillions of years.",
+ "Birth", "Today", "Earth leaves habitable zone", "Red giant", "Earth leaves habitable zone · +1.1 Gyr", "Subgiant · +5.4 Gyr", "Red giant · +7.5 Gyr",
+ "As observed (77.5° tilt)", "Prograde — spin along the orbit", "Retrograde — spin against the orbit", "Edge-on to the orbit",
+ "birth", "today", "red giant", "Language"
+]

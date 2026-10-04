@@ -1,7 +1,7 @@
 // ===================== 35_galaxy.js — Milky Way view: the Sun's helical path around the Galactic Centre =====================
 const galScene = new THREE.Scene();
 const galCam = new THREE.PerspectiveCamera(45, 1, 1e-4, 1e6);
-const GV = { ready: false, gt: 0, playing: false, speed: 20, drift: false, vex: 25, dscale: 0.2, art: true, gaia: true, scaleName: 'mw', omega: 28.2, cross: null, crossOmega: null, follow: false, yaw: 0.6, pitch: 0.95, dist: 38, tx: 0, ty: 0, tz: 0, tween: null, labels: {}, pathKey: '', info: {}, sun: null };
+const GV = { ready: false, gt: 0, playing: false, speed: 20, drift: false, vex: 25, dscale: 0.2, art: true, gaia: true, ob: true, scaleName: 'mw', omega: 28.2, cross: null, crossOmega: null, follow: false, yaw: 0.6, pitch: 0.95, dist: 38, tx: 0, ty: 0, tz: 0, tween: null, labels: {}, pathKey: '', info: {}, sun: null };
 const GT_MAX = 650, BEADS = 90;
 const LY_PER_KPC = 3261.56;
 let galDots, galPoints, galPath, galBeads, galSun, galSunRing, galDrop, galGhost = [], galMarkers = [], galDrift = null;

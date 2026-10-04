@@ -1,0 +1,130 @@
+0	 (Andrómeda está en realidad a 2,5 millones de años luz; esta escena se dibuja a escala 1 : 1, centrada en el par)
+1	 y a <b>{0}</b> de la Tierra: la luz tarda <b>{1}</b> en llegar hasta nosotros
+2	 — <b>totalidad</b>: se ve la corona y el cielo se ha oscurecido como en el crepúsculo
+3	 — totalidad, y el resplandor rojo es luz solar desviada por la atmósfera terrestre
+4	, y la Tierra probablemente es arrastrada por las fuerzas de marea
+5	1 día / s
+6	1 hora / s
+7	1 mes / s
+8	1 año / s
+9	10 días / s
+10	1.º paso
+11	1× tiempo real
+12	2.º paso
+13	60× (1 min/s)
+14	<b>Dentro del {0}</b> (modelo, Ωp {1})
+15	<b>bajo el horizonte</b>
+16	<b>una sobre la otra</b>
+17	<b>{0} pc {1}</b> el plano galáctico (oscila ±85 pc cada ≈70 Myr — dibujado ×{2}) · {3}
+18	a <b>{0} mil años luz</b> de distancia
+19	<b>{0}° de altura</b>
+20	<p class="note" style="color:#8b97ae">Física ilustrativa: una simulación restringida (estrellas y gas son partículas de prueba en tres halos oscuros en movimiento con fricción dinámica), ajustada a las cronologías publicadas — primer paso ≈ 4 Gyr, segundo ≈ 6 Gyr, fusión ≈ 6,5–7 Gyr (Cox &amp; Loeb 2008; van der Marel et al. 2012). El gas real se disiparía y caería al centro; las masas reales de los halos son inciertas.</p>
+21	<p class="note" style="color:#8b97ae">Vista esquemática: las distancias usan una escala de raíz cuadrada y los planetas están agrandados. Luminosidad, tamaño y masa siguen modelos publicados (Sackmann+ 1993; Schröder &amp; Smith 2008). Las temperaturas son estimaciones sencillas de balance de energía (gigantes gaseosos: valores de equilibrio). El destino exacto de la Tierra aún se debate.</p>
+22	<p><b>Hay un eclipse lunar en curso:</b> la Luna está dentro de la {0} de la Tierra{1}.</p>
+23	<p><b>Aquí hay un eclipse solar:</b> la Luna cubre el <b>{0}%</b> del Sol{1}.</p>
+24	<p><b>Andrómeda (M31)</b> está a ~<b>{0} millones de años luz</b> y se precipita hacia nosotros a <b>110 km/s</b>; dentro de unos 4–5 mil millones de años las dos espirales comenzarán a fusionarse. M31 está inclinada 77,5° respecto a nuestra visual, así que desde aquí parece casi de canto; <b>Triángulo (M33)</b> es la tercera gran espiral. Decenas de galaxias enanas orbitan a estos gigantes.</p>
+25	<p><b>Izquierda:</b> la imagen de los libros de texto — la Galaxia está quieta y el Sol solo la rodea en un bucle cerrado. <b>Derecha:</b> el movimiento real — toda la Galaxia también se desplaza ≈ <b>{0} km/s</b> por el Universo (hacia el Gran Atractor), así que la trayectoria del Sol nunca se cierra: avanza en espiral como un sacacorchos.</p>
+26	<p><b>Izquierda:</b> la imagen de los libros de texto — el Sol está quieto y los planetas lo rodean en un plano. <b>Derecha:</b> el movimiento real — todo el sistema avanza a <b>{0} km/s</b>, de modo que cada órbita se estira en un sacacorchos.</p>
+27	<p><b>{0}</b> — {1} de diámetro, {2}. Un día dura <b>{3}</b> y su año es de <b>{4}</b>. El {5} está a <b>{6} UA</b> del Sol{7}.</p>
+28	<p>Un Sol joven es ~30 % más tenue que hoy (el «joven Sol débil»), y aun así la Tierra primitiva se mantuvo cálida gracias a una atmósfera con más efecto invernadero.</p>
+29	<p>Todas están dentro de nuestro supercúmulo. Nuestra Vía Láctea es el punto brillante del lado cercano. Las posiciones son reales; los brillos son marcadores, no fotografías. <b>Haz clic en una etiqueta morada</b> para abrir su foto del Hubble.</p>
+30	<p>Un rescoldo estelar del tamaño de la Tierra (unas {0}× el ancho de la Tierra), más tenue que la milésima parte del Sol de hoy. Las órbitas de Marte a Neptuno se han ensanchado a {1}–{2} UA; Júpiter y los planetas más lejanos sobreviven. La enana blanca se enfría durante billones de años hacia una enana negra.</p>
+31	<p>Andrómeda cae hacia nosotros a <b>~110 km/s</b>. La gravedad — sobre todo la de los halos de materia oscura que se extienden ~100 kpc alrededor de cada galaxia — arrastra poco a poco ambos discos hacia un encuentro frontal dentro de unos <b>4 mil millones de años</b>. La pequeña <b>Triángulo (M33)</b> gira alrededor de Andrómeda y será arrastrada con ella.</p>
+32	<p>El disco de Andrómeda se muestra <b>{0}</b>. Cámbialo para ver cómo el encuentro depende del giro: los discos prógrados lanzan las colas más largas.</p>
+33	<p>Al hincharse la envoltura, Mercurio y Venus son engullidos{0}. Las órbitas de los planetas se ensanchan al perder masa el Sol (la de la Tierra llegaría a {1} UA), pero el Sol hinchado (hasta {2} UA) se extiende para alcanzarlos.</p>
+34	<p>Cada punto es una <b>estrella real</b> de la misión Gaia de la ESA, en su posición 3D medida (<b>{0}</b> en la vista amplia — una muestra de 1 de cada 12 de las estrellas brillantes a menos de 1.000 pc — más <b>{1}</b> dentro de 100 pc al acercarte). Los colores son los verdaderos de las estrellas. El Sol está en el centro; los anillos marcan 10, 50 y 250 pársecs (33, 163 y 815 años luz).</p>
+35	<p>La Tierra ahora: unos <b>{0} °C</b>, quedan <b>{1} %</b> de océanos — {2}.</p>
+36	<p>Cada espiral de color es una <b>trayectoria real de un planeta</b> por el espacio. El Sol viaja a <b>{0} km/s</b> alrededor de la Vía Láctea ({1} UA cada año), hacia Cisne. En los {2} años dibujados, el sistema se movió <b>{3} mil millones de km</b>. La Tierra (azul brillante) da una vuelta por año; la espiral de Júpiter tarda 12 años; Neptuno apenas ha empezado la primera.</p>
+37	<p>Cayendo hacia el Sol… el Sistema Solar es unas <b>10 mil millones de veces</b> más pequeño que la Vía Láctea. A continuación verás la hélice de los planetas.</p>
+38	<p>Para mayor claridad, la deriva se dibuja al <b>{0}%</b> de su velocidad real para que se vean las espirales (Opciones ▸ Galaxia ▸ Velocidad de deriva). Las espirales de los planetas, mucho más apretadas, son las que viste detrás del Sol a la escala más pequeña.</p>
+39	<p>Desde <b>{0}</b> esta noche, los planetas visibles a simple vista sobre el horizonte son <b>{1}</b>.</p>
+40	<p>Combustión de helio y luego una fase final y violenta de pulsos térmicos que arroja las capas externas al espacio. El Sol termina como un núcleo denso con cerca del 54 % de su masa actual.</p>
+41	<p>Laniakea (en hawaiano, «cielo inmenso») es una región de ~<b>{0} Mpc (520 millones de años luz)</b> con ~100.000 galaxias. Todo lo que hay dentro fluye hacia el <b>Gran Atractor</b> (la región del cúmulo de Norma, a ~220 millones de años luz): las líneas azules. El Grupo Local se mueve ~<b>{1} km/s</b> en esa dirección respecto al fondo cósmico de microondas. Esta vista es esquemática: las posiciones de los cúmulos son valores de catálogo; los filamentos son ilustrativos.</p>
+42	<p>Eclipse más cercano: un eclipse <b>{0} {1}</b> {2}.</p>
+43	<p>Ahora el Sol brilla <b>{0}</b> veces la luminosidad actual, mide <b>{1}</b> radios solares y tiene <b>{2} K</b> en la superficie ({3}), con {4} de su masa actual.</p>
+44	<p>En la segunda aproximación los núcleos se atraviesan de nuevo y se hunden juntos. Las estrellas casi nunca chocan — están a años luz unas de otras — así que las galaxias se atraviesan como dos enjambres de abejas.</p>
+45	<p>Los tamaños de los planetas están agrandados para que se vean (activa la <b>Escala real</b> en Opciones para ver lo vacío que es el espacio). La órbita de la Luna se abre a medida que te acercas.</p>
+46	<p>Las etiquetas moradas marcan galaxias que conoces por las imágenes del <b>Telescopio Espacial Hubble</b>, colocadas según su dirección y distancia de catálogo: la <b>Remolino</b> (M51, 28 millones de años luz), el <b>Sombrero</b> (M104, 31 Mal), <b>NGC 4414</b> (58 Mal), la espiral barrada <b>NGC 1300</b> (61 Mal) y las <b>Antenas</b> en colisión (72 Mal).</p>
+47	<p>Ejecutando la simulación: 17.000 estrellas y nubes de gas en tres galaxias, con sus halos de materia oscura, durante 10 mil millones de años…</p>
+48	<p>Formación estelar ahora: <b>×{0}</b> la tasa actual, con <b>{1} %</b> del gas aún sin usar. Alcanza su máximo (<b>×{2}</b>) dentro de unos {3} mil millones de años y después el gas se agota. <span style="color:#8b97ae">(Ilustrativo: el gas se modela con partículas trazadoras; una nube cuenta como chocada cuando pasa a menos de 30 kpc del centro de otra galaxia.)</span></p>
+49	<p>El <span style="color:#ffe9a8">anillo amarillo</span> es nuestro Sol (una estrella de prueba lanzada en su órbita actual): ahora está a <b>{0} mil años luz</b> del centro. Los planetas no se alteran — lo más probable es que el Sol sea lanzado a las afueras, no destruido. Para entonces el propio Sol estará agonizando: <b>mira «Vida del Sol»</b>.</p>
+50	<p>La Luna está en <b>{0}</b> ({1}% iluminada) y {2}.{3}</p>
+51	<p>La órbita de la Luna está inclinada 5° respecto a la de la Tierra, así que ahora está <b>{0}° al {1}</b> del plano de la línea Sol–Tierra. {2}</p>
+52	<p>El Sol gira alrededor del centro de la Galaxia — pero la Galaxia entera también se desplaza a ~<b>{0} km/s</b> hacia el Gran Atractor. Suma los dos movimientos y la trayectoria del Sol deja de ser un anillo cerrado: avanza como un <b>sacacorchos</b>, subiendo y bajando por el disco. Las cuentas brillantes son el pasado reciente y el futuro cercano del Sol.</p>
+53	<p>El Sol está más o menos a mitad de su vida quemando hidrógeno: tiene 4.570 millones de años y le quedan ~5.400 millones en la secuencia principal. Aumenta su brillo ≈ 1 % cada 100 millones de años.</p>
+54	<p>La cáscara azul es la <b>Burbuja Local</b>, una cavidad de ~100 pc de gas caliente y tenue soplada por supernovas. Cerca puedes encontrar las Híades, las Pléyades, Sco–Cen y la nebulosa de Orión. Todo esto viaja con el Sol alrededor de la Galaxia a ~220 km/s.</p>
+55	<p>Las estrellas cian son <b>{0} estrellas jóvenes y calientes (O/B/A tempranas)</b> de Gaia entre 100 y 650 pc. No están repartidas al azar: trazan el <b>Cinturón de Gould</b>, inclinado y de ~2.300 años luz de ancho — un anillo de formación estelar reciente que incluye Orión y Sco–Cen. Nuestro Sol está cerca de su centro.</p>
+56	<p>Los débiles compañeros que orbitan nuestra Galaxia: las <b>Nubes de Magallanes Grande</b> y <b>Pequeña</b> (a 160.000 y 200.000 años luz), la <b>enana de Sagitario</b> estirada y desgarrada, y diminutas galaxias esferoidales enanas como Draco, Sculptor y Fornax. Cada una se dibuja como una nube 3D inclinada según su inclinación medida: la Nube Grande es un disco barrado visto casi de frente; la Pequeña está alargada a lo largo de nuestra línea de visión.</p>
+57	<p>El primer paso cercano ocurrió dentro de {0} mil millones de años, a ~{1} kpc. Las fuerzas de marea lanzan estrellas en <b>largas colas</b> y un <b>puente</b>. Las nubes de gas que atraviesan la otra galaxia sufren choques y encienden <span style="color:#a8d4ff">nudos azul-blanquecinos de formación estelar</span>; la fricción dinámica frena las galaxias, que vuelven a caer.</p>
+58	<p>El anillo verde es la <b>zona habitable</b> ({0}–{1} UA). A medida que el Sol brilla más, su borde interior se desplaza hacia fuera pasando la órbita de la Tierra dentro de unos <b>1.100 millones de años</b>: los océanos se evaporan (un «invernadero húmedo») y la Tierra se vuelve <span style="color:#ff8a5a">muy caliente</span>. La vida compleja en la Tierra habría desaparecido mucho antes de +1,5 Gyr.</p>
+59	<p>El anillo naranja marca <b>{0}</b>; el globo está girado al ángulo sidéreo real de este momento, así que la línea día/noche está exactamente donde está en la realidad.</p>
+60	<p>El resultado es una <b>galaxia elíptica</b> lisa y rojiza que algunos llaman <b>Lactómeda</b>. Estado final en este modelo: la mitad de las estrellas está a menos de <b>{0} mil años luz</b> del centro, con forma ≈ {1} : {2} (cocientes de ejes) — {3}. Los discos han desaparecido; la formación estelar se ha detenido, así que se apaga hacia el naranja.</p>
+61	<p>Los anillos están inclinados hacia el Sol y proyectan una sombra real sobre el globo; el globo proyecta sombra sobre los anillos en el lado lejano.</p>
+62	<p>Esta es nuestra Galaxia: <b>100.000 años luz</b> de ancho pero solo unos <b>1.000 de grosor</b> (prueba <b>Vista de canto</b>). El Sol (anillo amarillo) está a <b>{0} años luz</b> del centro y gira a <b>{1} km/s</b>. Una vuelta dura ~<b>223 millones de años</b>. En la Tierra esto corresponde a {2}.</p>
+63	<p>Observa las cuatro lunas galileanas: las sombras de Ío, Europa, Ganímedes y Calisto pueden cruzar la cara de Júpiter, y las lunas entran en la sombra de Júpiter.</p>
+64	<p>Con la <b>Hélice a través del espacio</b> activada, la propia Galaxia se mueve ~{0} km/s hacia el Gran Atractor, así que la trayectoria del Sol se convierte en una verdadera hélice.</p>
+65	<p>{0} También sube y baja por el disco cada ~70 millones de años — ahora está a <b>{1} pc {2}</b> del plano medio.</p>
+66	<p>{0} en <b>{1}</b> — <b>{2}</b>: el Sol está {3} {4} el horizonte, y las estrellas más débiles que podrías ver tienen magnitud <b>{5}</b>.</p>
+67	<p>{0} lunas mostradas: <b>{1}</b>. Se mueven en las órbitas dibujadas a su alrededor; haz clic en una para seguirla.</p>
+68	<p>{0} — {1}. Los dos centros están {2}{3}.</p>
+69	<p>{0}. La Luna está a <b>{1} km</b> (la luz tarda <b>{2}</b>) — unos 30 diámetros terrestres. Está en <b>{3}</b>, {4}% iluminada, porque la luz del Sol le llega desde la dirección que indica el sombreado.</p>
+70	<p>{0}. Miras desde arriba el plano de la órbita terrestre. La <b>Tierra</b> está a <b>{1} UA</b> del Sol ({2} su promedio de 1,000 UA) y se mueve a <b>{3} km/s</b>. La Luna está en <b>{4}</b> ({5}% iluminada).</p>
+71	Un vuelo guiado desde el Sistema Solar, a través de la hélice, hasta la Vía Láctea y más allá.
+72	Un segundo paso, y los dos núcleos se hunden en espiral…
+73	Añade el movimiento propio de la Galaxia, de 560 km/s, para que la trayectoria del Sol se enrolle en una hélice.
+74	Apuntar a la Luna
+75	Apuntar al Sol
+76	Un rescoldo del tamaño de la Tierra de carbono y oxígeno, que se enfría durante billones de años.
+77	Y el Grupo Local tiene futuro: Andrómeda cae hacia nosotros a 110 km/s
+78	Andrómeda (M31)
+79	Andrómeda y la Vía Láctea caen una hacia la otra y se fusionan en una galaxia elíptica durante los próximos ~7 mil millones de años.
+80	Orientación del disco de Andrómeda
+81	Andrómeda, el Triángulo y compañía.
+82	Aproximación: las dos galaxias caen una hacia la otra a ~110 km/s
+83	Como se observa (inclinación de 77,5°)
+84	Rama gigante asintótica
+85	Encuadre automático
+86	Volver a ahora
+87	De vuelta al panorama general
+88	Volver a los planetas
+89	Volver al Sistema Solar de hoy.
+90	Entre brazos — el más cercano: {0}, a {1} kpc (modelo, Ωp {2})
+91	Nacimiento
+92	Resplandor
+93	Dentro de ~6 mil millones de años: una gran galaxia elíptica — Lactómeda. Los discos han desaparecido y se apaga hacia el naranja
+94	Distancia de la cámara {0}
+95	Atlas Celeste
+96	Era Cenozoica (la edad de los mamíferos)
+97	Centros fusionados
+98	Centros a {0}k años luz
+99	Cambia la orientación del disco de Andrómeda en la barra de arriba (prógrado, retrógrado, de canto).
+100	Recorrido cinematográfico
+101	Haz clic en un planeta para saber más; doble clic para volar hasta él. Arrastra para girar, rueda o pellizca para acercar.
+102	Nubes
+103	Fusionándose: los dos núcleos se hunden en espiral
+104	Contraer la guía
+105	Colisión
+106	Comparar
+107	Comparar plana vs hélice
+108	Compara la imagen plana con el movimiento real, lado a lado.
+109	Líneas y nombres de las constelaciones (vistas del espacio y del cielo).
+110	Constelaciones
+111	El hidrógeno del núcleo se ha agotado; arde en una capa y el Sol se hincha y brilla más.
+112	Actualmente: {0}
+113	Dirección: {0}
+114	Divisor
+115	Arrastra a izquierda o derecha para comparar más de un lado u otro.
+116	Arrastra la franja inferior para recorrer ±650 millones de años; las barras de colores muestran cuándo el Sol cruza un brazo espiral.
+117	Arrastra el divisor para comparar más de un lado u otro.
+118	Arrastra la franja de abajo para saltar a cualquier punto, o pulsa un hito.
+119	Arrastra para moverte ±650 millones de años. Barras de colores: el Sol dentro de un brazo espiral (modelo). Marcas rojas: extinciones masivas.
+120	Arrastra para orbitar, rueda para acercarte a la estrella, ✥ Mover o WASD para desplazar.
+121	Arrastra para orbitar, rueda para acercar, ✥ Mover (o arrastre con botón derecho / WASD) para desplazar. Desactiva el encuadre automático para manejar la cámara tú mismo.
+122	Arrastra para orbitar: las galaxias están repartidas en todas direcciones, no en un plano.
+123	Arrastra para recorrer el tiempo, rueda para ampliar de un día a 500 años. Puntos: eclipses (ámbar = solar, con anillo = lunar), fases de la Luna, equinoccios y solsticios.
+124	Superpone la nubosidad real de la hora elegida (Open-Meteo) sobre el globo.
+125	La trayectoria de cada planeta durante unos años a cada lado del momento actual.
+126	Tierra
+127	La Tierra y la Luna a escala real — con los conos de sombra de la Luna
+128	La Tierra y la Luna a escala real, con los conos de sombra de los eclipses.
+129	La Tierra y la Luna, a escala

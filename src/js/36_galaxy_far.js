@@ -44,6 +44,13 @@ function buildFar() {
       pos[i * 3] = dv.getInt16(o, true) * 1e-4; pos[i * 3 + 1] = dv.getInt16(o + 2, true) * 1e-4; pos[i * 3 + 2] = dv.getInt16(o + 4, true) * 1e-4;
       const br = Math.min(1, 0.35 + Math.max(0, 15 - g) * 0.07); col[i * 3] = rgb[0] * br; col[i * 3 + 1] = rgb[1] * br; col[i * 3 + 2] = rgb[2] * br; size[i] = 0.9 + Math.max(0, 12 - g) * 0.22; }
     FAR.gaia100 = cloudPoints({ pos, col, size, n }, 1.6, 0.8); FAR.gaia100.renderOrder = 5; FAR.near.add(FAR.gaia100); }
+  // young hot stars (O/B/early-A, Gaia DR3, 100-650 pc): they trace the Gould Belt, the tilted ring of recent star formation around the Sun
+  if (typeof GAIAOB !== 'undefined') { const bin = atob(GAIAOB.b64), n = GAIAOB.n, u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const dv = new DataView(u8.buffer), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), size = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const o = i * 8, g = u8[o + 6] / 10;
+      pos[i * 3] = dv.getInt16(o, true) * 1e-4; pos[i * 3 + 1] = dv.getInt16(o + 2, true) * 1e-4; pos[i * 3 + 2] = dv.getInt16(o + 4, true) * 1e-4;
+      const br = Math.min(1, 0.55 + Math.max(0, 11 - g) * 0.15); col[i * 3] = 0.45 * br; col[i * 3 + 1] = 0.9 * br; col[i * 3 + 2] = 1.0 * br; size[i] = 1.2 + Math.max(0, 9.5 - g) * 0.35; }
+    FAR.ob = cloudPoints({ pos, col, size, n }, 1.5, 0.9); FAR.ob.renderOrder = 6; FAR.near.add(FAR.ob); }
   // the Gould Belt: a tilted ring of young stars and star-forming clouds ~ 700 pc across (schematic ellipse after Poppel 1997)
   { const C = [0.104 * Math.cos(130 * DEG), 0.104 * Math.sin(130 * DEG), 0], a = 0.36, b = 0.22, node = 95 * DEG, tilt = 18 * DEG, e1 = [Math.cos(node), Math.sin(node), 0], e2 = [-Math.sin(node) * Math.cos(tilt), Math.cos(node) * Math.cos(tilt), Math.sin(tilt)], pts = [];
     for (let i = 0; i <= 160; i++) { const t = i / 160 * 6.2832, x = a * Math.cos(t), y = b * Math.sin(t), f = galToFrame(C[0] + e1[0] * x + e2[0] * y, C[1] + e1[1] * x + e2[1] * y, C[2] + e1[2] * x + e2[2] * y); pts.push(new THREE.Vector3(f[0], f[1], f[2])); }
@@ -124,8 +131,9 @@ function updateFar(dist, on, sunPos) {
   FAR.near.position.copy(sunPos);
   FAR.gaia.material.uniforms.uAlpha.value = (GV.gaia ? 0.95 : 0) * gaiaA; FAR.gaia.material.uniforms.uK.value = dist < 0.2 ? 2.4 : dist < 1.5 ? 1.8 : 1.3;
   FAR.gaia100.material.uniforms.uAlpha.value = (GV.gaia ? 0.85 : 0) * (1 - sm(0.10, 0.5, dist)); FAR.gaia100.material.uniforms.uK.value = dist < 0.08 ? 2.6 : dist < 0.3 ? 2.0 : 1.5; FAR.gaia100.visible = dist < 0.7;
-  FAR.gould.visible = dist > 0.12 && dist < 6; FAR.gould.material.opacity = 0.5 * (1 - sm(2, 6, dist)) * sm(0.12, 0.4, dist);
-  lab('gould', 'Gould Belt · a ring of young stars ~2,300 ly across (schematic)', 'arm', FAR.near.localToWorld(FAR.gouldLab.clone()), 6, -4, on && dist > 0.25 && dist < 4);
+  FAR.gould.visible = !FAR.ob && dist > 0.12 && dist < 6; FAR.gould.material.opacity = 0.5 * (1 - sm(2, 6, dist)) * sm(0.12, 0.4, dist);
+  if (FAR.ob) { FAR.ob.visible = GV.ob && dist > 0.06 && dist < 12; FAR.ob.material.uniforms.uAlpha.value = 0.95 * sm(0.06, 0.3, dist) * (1 - sm(4, 12, dist)); FAR.ob.material.uniforms.uK.value = dist < 0.5 ? 2.0 : 1.5; FAR.gaia.material.uniforms.uAlpha.value *= 1 - 0.55 * GV.ob * sm(0.4, 1.2, dist) * (1 - sm(3, 8, dist)); }
+  lab('gould', FAR.ob ? tr('Gould Belt · young blue stars from Gaia, ~2,300 ly across') : tr('Gould Belt · a ring of young stars ~2,300 ly across (schematic)'), 'arm', FAR.near.localToWorld(FAR.gouldLab.clone()), 6, -4, on && dist > 0.25 && dist < 4);
   for (const r of FAR.rings) r.ln.material.opacity = 0.4 * (dist < 4 ? 1 - sm(1.2, 4, dist) : 0);
   const showN = on && dist < 3;
   for (const s of FAR.nearLabels) { const show = showN && s.d < (dist < 0.05 ? 12 : dist < 0.15 ? 8 : 5); lab('ns' + s.n, `${s.n} · ${(s.d * 3.2616).toFixed(1)} ly`, 'star', FAR.near.localToWorld(s.p.clone()), 6, -4, show); }

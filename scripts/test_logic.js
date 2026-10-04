@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 global.Astronomy = require('astronomy-engine');
 const src = ['src/assets.js', 'src/eclipses.js', 'src/js/00_util.js', 'src/js/10_astro.js', 'src/js/15_galaxy_math.js', 'src/js/16_merger_math.js', 'src/js/17_sun_life.js'].map(f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8')).join('\n');
 const ctx = vm.createContext({ Astronomy: global.Astronomy, console, Date, Math, Intl, Set, Object, Array, JSON, Number, String, isFinite, parseInt, Float32Array, Uint8Array });
-vm.runInContext(src + '\n;this.__api={mergerOrbit,mergerInit,mergerAdvance,mergerRemnant,MG_P,lifeState,LIFE_PHASES,LIFE_KEYS,LIFE_PLANETS,lifeUofT,bbColor,R_SUN_AU,galaxyBasis,armCrossings,nearestArm,LOCAL_GROUP,LANIAKEA,lbToFrame,MASS_EXT,sunOrbit,sunAt,galaxyDrift,buildMilkyWay,ARMS,armXZ,spurXZ,GM,ECLIPSE_TABLE,STARS,runTimeSelfTests,computeState,solarEclipseNow,lunarEclipseNow,mkObs,timeOf,utcFromParts,localToUTC,partsInZone,eclipseList,findEvent,stepGlobal,localSolar,upTonight,skyBody,earthAxes,geoDir,BODY,v3,SATS,fmtUTC,fmtLocal,findMeteor,moonAxes,discCoverFrac,globalSolarAfter,lunarAfter,localLunar,AU_KM,J2000_MS,nightWindow};', ctx);
+vm.runInContext(src + '\n;this.__api={lifePlanetT,mergerM33Track,mergerMix,mergerSFH,lifeEarth,lifeTeq,mergerOrbit,mergerInit,mergerAdvance,mergerRemnant,MG_P,lifeState,LIFE_PHASES,LIFE_KEYS,LIFE_PLANETS,lifeUofT,bbColor,R_SUN_AU,galaxyBasis,armCrossings,nearestArm,LOCAL_GROUP,LANIAKEA,lbToFrame,MASS_EXT,sunOrbit,sunAt,galaxyDrift,buildMilkyWay,ARMS,armXZ,spurXZ,GM,ECLIPSE_TABLE,STARS,runTimeSelfTests,computeState,solarEclipseNow,lunarEclipseNow,mkObs,timeOf,utcFromParts,localToUTC,partsInZone,eclipseList,findEvent,stepGlobal,localSolar,upTonight,skyBody,earthAxes,geoDir,BODY,v3,SATS,fmtUTC,fmtLocal,findMeteor,moonAxes,discCoverFrac,globalSolarAfter,lunarAfter,localLunar,AU_KM,J2000_MS,nightWindow};', ctx);
 const X = ctx.__api;
 let fail = 0;
 const ok = (n, c, i = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n + (i ? '  — ' + i : '')); if (!c) fail++; };
@@ -112,7 +112,7 @@ const sunMad = X.v3.dot(X.geoDir(ax, 0, 90), sunDir); console.log('  lon 90E·su
   ok('merger: first pericentre distance 15-45 kpc', pr[0] && pr[0].r > 15 && pr[0].r < 45);
   ok('merger: second pass 5.0-6.4 Gyr (literature ~5.9)', pr[1] && pr[1].tMyr > 5000 && pr[1].tMyr < 6400, pr[1] && (pr[1].tMyr / 1000).toFixed(2));
   ok('merger: merged by 5.8-7.6 Gyr', o.mergedMyr > 5800 && o.mergedMyr < 7600, (o.mergedMyr / 1000).toFixed(2));
-  const nb = X.galaxyBasis(10.6847, 41.2687, 37.7, 77.5).y, st = X.mergerInit(500, 500, o, nb, P), p0 = st.pos.slice();
+  const nb = X.galaxyBasis(10.6847, 41.2687, 37.7, 77.5).y, st = X.mergerInit(500, 500, 0, o, { m31: nb }, P), p0 = st.pos.slice();
   X.mergerAdvance(st, o, 1500, 1, P);
   X.mergerAdvance(st, o, 1500, -1, P); let err = 0; for (let i = 0; i < p0.length; i++) err = Math.max(err, Math.abs(p0[i] - st.pos[i]));
   ok('merger: leapfrog is time-reversible (3 Gyr forth and back, max error < 0.1 kpc, float32)', err < 0.1 && st.k === 0, err.toExponential(2) + ' kpc');
@@ -129,5 +129,23 @@ const sunMad = X.v3.dot(X.geoDir(ax, 0, 90), sunDir); console.log('  lon 90E·su
   let mono = true; for (let t = -4.5; t < 12; t += 0.25) if (!(X.lifeUofT(t + 0.25) >= X.lifeUofT(t))) mono = false;
   ok('sun life: dock-strip axis is monotonic', mono);
   const c = X.bbColor(5772), cb = X.bbColor(100000); ok('sun life: blackbody colours (Sun warm-white, hot WD blue)', c[0] > 0.95 && c[2] > 0.8 && cb[2] > cb[0], c.map(v => v.toFixed(2)).join(','));
+}
+// ---- v1.6: Triangulum, gas / star-formation proxy, planet temperatures and Earth's ocean loss
+{
+  const m31 = X.lbToFrame(121.17, -21.57, 770), R0 = [m31[0] + X.GM.R0, m31[1], m31[2]], P = X.MG_P; P.dtMyr = 2;
+  const o = X.mergerOrbit(R0, P), m33 = X.lbToFrame(133.61, -31.33, 840); X.mergerM33Track(o, [m33[0] + X.GM.R0, m33[1], m33[2]], P);
+  let maxSep = 0, ok5 = true; for (let i = 0; i <= 2500; i++) { const d = Math.hypot(o.c3[i * 3] - o.c2[i * 3], o.c3[i * 3 + 1] - o.c2[i * 3 + 1], o.c3[i * 3 + 2] - o.c2[i * 3 + 2]); if (d > maxSep) maxSep = d; if (!isFinite(d)) ok5 = false; }
+  ok('M33: starts ~200-230 kpc from M31 and stays bound (< 350 kpc) for the first 5 Gyr', ok5 && o.m33.r0 > 190 && o.m33.r0 < 240 && maxSep < 350, `r0 ${o.m33.r0.toFixed(0)}, max ${maxSep.toFixed(0)} kpc`);
+  const st = X.mergerInit(700, 800, 200, o, { m31: X.galaxyBasis(10.6847, 41.2687, 37.7, 77.5).y, m33: X.galaxyBasis(23.4621, 30.6602, 22.5, 56).y }, P);
+  let ng = 0; for (let p = 0; p < st.N; p++) if (st.kind[p] === 3) ng++;
+  ok('collision particles: gas tracers are 15-30 % of the discs; M33 owns its own particles', ng > 150 && ng < 600 && st.nC === 200 && st.own[st.N - 1] === 2, `${ng} gas of ${st.N}`);
+  const f0 = X.mergerMix(st, o, null, 30); X.mergerAdvance(st, o, 2800, 1, P); const f1 = X.mergerMix(st, o, null, 30);
+  ok('gas proxy: no gas is shocked today; most is shocked once the galaxies have merged', f0 === 0 && f1 > 0.5, `${f0.toFixed(2)} -> ${f1.toFixed(2)}`);
+  const fm = [0, 0, 0, 0.3, 0.3, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8], h = X.mergerSFH(fm, 0.5, 12, 6);
+  ok('star-formation history: 1 today, bursts when galaxies interact, gas only ever decreases', h.sfr[0] === 1 && h.sfr[3] > 3 && h.gas.every((g, i) => i === 0 || g <= h.gas[i - 1]) && h.gas[11] < 0.3, `burst x${h.sfr[3].toFixed(1)}, gas left ${h.gas[11].toFixed(2)}`);
+  const T = (id, a) => X.lifePlanetT(id, a, 1) - 273.15;
+  ok('planet temperatures today: Mercury ~160 C, Venus ~465 C, Earth 15 C, Mars ~-63 C', Math.abs(T('Mercury', 0.387) - 164) < 15 && Math.abs(T('Venus', 0.723) - 465) < 20 && Math.abs(T('Earth', 1) - 15) < 2 && Math.abs(T('Mars', 1.524) + 63) < 6, ['Mercury', 'Venus', 'Earth', 'Mars'].map((n, i) => n + ' ' + T(n, [0.387, 0.723, 1, 1.524][i]).toFixed(0)).join(', '));
+  const e1 = X.lifeEarth(1.0, 1), e2 = X.lifeEarth(1.18, 1), e3 = X.lifeEarth(1.35, 1);
+  ok('Earth ocean loss: oceans intact today, boiling away near L=1.18, gone by L=1.35 (moist greenhouse at S=1.107)', e1.ocean === 1 && e2.ocean > 0 && e2.ocean < 1 && e3.ocean === 0 && e3.T > 500 && e1.state === 'temperate' && e3.state === 'scorched', `${e2.ocean.toFixed(2)} oceans, ${(e3.T - 273.15).toFixed(0)} C at L=1.35`);
 }
 console.log(fail ? `\n${fail} FAILED` : '\nALL PASSED'); process.exit(fail ? 1 : 0);
