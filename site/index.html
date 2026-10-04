@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Celestial Atlas</title>
-<meta name="description" content="Cinematic 3D Earth and Solar System for any place and any date: real planet and moon positions, eclipses, shadows, sky view and weather.">
+<title>Celestial Atlas — 3D Solar System, Milky Way &amp; Galaxy Collision Simulator</title>
+<meta name="description" content="Free interactive 3D solar system, Milky Way and Andromeda collision. Real planet positions for any date 1000–3000 CE, eclipses, Gaia stars, sky view. Open source.">
 <link rel="canonical" href="https://siten.ai/atlas/">
+<link rel="alternate" type="text/plain" href="https://siten.ai/atlas/learn/llms-full.txt" title="Full documentation for AI assistants">
 <meta name="author" content="Siten Sanghvi">
 <meta property="og:type" content="website"><meta property="og:site_name" content="siten.ai">
 <meta property="og:title" content="Celestial Atlas — Earth &amp; Solar System, any place, any date">
@@ -14,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://siten.ai/og/atlas.png">
 <meta name="twitter:title" content="Celestial Atlas — Earth &amp; Solar System, any place, any date">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","operatingSystem":"Any (WebGL2 browser)","description":"Cinematic interactive 3D Earth and Solar System for any location and any date from 1000 to 3000 CE: real planet and moon positions, exact solar and lunar eclipse shadows, sky view and time-aware weather.","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.7.0","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb454'/%3E%3Ccircle cx='22' cy='11' r='5' fill='%23101830'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -67,6 +68,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-acti
 #placeMenu{position:absolute;top:42px;right:0;left:auto;min-width:240px;padding:6px;gap:2px}
 #placeMenu button,#mainMenu button{background:none;border:0;text-align:left;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:13px;color:var(--txt)}
 #placeMenu button:hover,#mainMenu button:hover{background:rgba(255,255,255,.1)}#mainMenu button.on{color:#ffdba6}
+#mainMenu a.mmlink{display:block;text-align:left;padding:9px 12px;border-radius:9px;font-size:13px;color:var(--txt);text-decoration:none}#mainMenu a.mmlink:hover{background:rgba(255,255,255,.1)}
 #timePop{top:calc(var(--top) + 8px);right:14px;width:min(560px,calc(100vw - 20px))}
 #mainMenu{top:calc(var(--top) + 8px);right:12px;min-width:270px;padding:6px;gap:0}
 #optSheet{right:14px;bottom:calc(var(--dock) + 10px);width:min(430px,calc(100vw - 20px));max-height:calc(100vh - var(--top) - var(--dock) - 30px)}
@@ -228,6 +230,7 @@ body.life .panel{display:none}
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 </head>
 <body>
+<noscript><main style="font:16px/1.6 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em;color:#e8ecf5;background:#05070d"><h1>Celestial Atlas</h1><p>Celestial Atlas is a free, open-source, interactive 3D model of Earth, the solar system, the Milky Way and nearby galaxies. It needs JavaScript and WebGL2; the guides below work without them.</p><ul><li><a href="/atlas/learn/solar-system-3d/">3D solar system with real planet positions</a></li><li><a href="/atlas/learn/solar-and-lunar-eclipses/">Eclipse simulator, 1000–3000 CE</a></li><li><a href="/atlas/learn/sun-moves-in-a-helix/">Does the solar system move in a helix?</a></li><li><a href="/atlas/learn/milky-way-3d-model/">3D Milky Way model</a></li><li><a href="/atlas/learn/gaia-stars-near-the-sun/">Real Gaia stars near the Sun</a></li><li><a href="/atlas/learn/milky-way-andromeda-collision-simulation/">Milky Way–Andromeda collision</a></li><li><a href="/atlas/learn/laniakea-supercluster/">Laniakea supercluster</a></li><li><a href="/atlas/learn/life-cycle-of-the-sun/">Life cycle of the Sun</a></li><li><a href="/atlas/learn/faq/">Frequently asked questions</a> · <a href="/atlas/learn/glossary/">Glossary</a> · <a href="/atlas/learn/">All guides</a></li></ul></main></noscript>
 <canvas id="gl" tabindex="0" aria-label="3D solar system"></canvas>
 <div id="labels"></div>
 <div id="fade"></div>
@@ -271,6 +274,7 @@ body.life .panel{display:none}
   <button id="mmVoice">🔊 Read narration aloud: <b id="mmVoiceState">off</b></button>
   <button id="mmLang">🌐 Language: <b>English</b></button>
   <button id="mmStory" data-i18n="▶ Narrated story (hands-free)">▶ Narrated story (hands-free)</button>
+  <a id="mmLearn" class="mmlink" href="/atlas/learn/" target="_blank" rel="noopener" data-i18n="📖 Learn: every feature explained">📖 Learn: every feature explained</a>
   <button id="btnAbout" data-i18n="ⓘ About, sources & self-test">ⓘ About, sources &amp; self-test</button>
 </div>
 
@@ -377,6 +381,7 @@ body.life .panel{display:none}
   <p><b>Moving around.</b> Drag to orbit, scroll or pinch to zoom. To pan: ✥ Move (one-finger/left drag), right-drag, Shift-drag, two-finger drag, or W A S D; ⌖ Recenter (C) flies back. The Gaia “1-in-4” sample inside 100 pc (92,000 stars) fades in when you zoom close to the Sun; the Gould Belt is drawn from 5,321 real young hot stars (Gaia DR3, M<sub>G</sub> &lt; 0, 100–650 pc).</p>
   <p><b>Languages.</b> Menu ▸ Language cycles English → Español → हिन्दी. Translations of the narration were written for this atlas; please report mistakes. Read-aloud uses the voice your browser provides for that language.</p>
   <p><b>Guide, narration and tips.</b> The Guide describes what is on screen right now (from the live ephemeris), suggests what to try, and can read aloud (your browser's speech synthesis; off by default). Hover or long-press any button for a tooltip that shows its live effect.</p>
+  <p><b>Read more.</b> Plain-English guides, a glossary and an FAQ for every feature, with sources: <a href="/atlas/learn/" target="_blank" rel="noopener">siten.ai/atlas/learn</a>. Note: the collision shown here is one possible future; newer Gaia-based work (Salomon et al. 2021) puts the chance of an actual merger within 10 billion years at about 50%.</p>
   <p>Built by <a href="https://siten.ai/" target="_blank" rel="noopener">Siten Sanghvi</a> · open source (MIT) at <a href="https://github.com/sitens/celestial-atlas" target="_blank" rel="noopener">github.com/sitens/celestial-atlas</a>. Star positions include proper motion from the Hipparcos-derived <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">HYG database</a> (CC BY-SA 4.0); the 1000–3000 CE eclipse timeline table is precomputed with Astronomy Engine. Earth cloud cover is a live 20° Open-Meteo grid draped over a static cloud texture.</p>
   <div class="mrow"><button class="btn pri" id="btnTests">Run self-tests</button><span class="note" id="testSum"></span></div>
   <div id="testOut"></div>
@@ -1090,7 +1095,8 @@ i18nRegister("es", "Español", "es-ES", {
 "🌙 Sky & eclipses": "🌙 Cielo y eclipses",
 "💥 Collision": "💥 Colisión",
 "📍 Place & weather": "📍 Lugar y clima",
-"🕒 Time travel…": "🕒 Viaje en el tiempo…"
+"🕒 Time travel…": "🕒 Viaje en el tiempo…",
+"📖 Learn: every feature explained": "📖 Aprende: cada función explicada"
 });
 
 // Generated by scripts/i18n_build.py from scripts/i18n/hi_*.tsv - do not edit by hand.
@@ -1594,7 +1600,8 @@ i18nRegister("hi", "हिन्दी", "hi-IN", {
 "🌙 Sky & eclipses": "🌙 आकाश और ग्रहण",
 "💥 Collision": "💥 टक्कर",
 "📍 Place & weather": "📍 स्थान और मौसम",
-"🕒 Time travel…": "🕒 समय यात्रा…"
+"🕒 Time travel…": "🕒 समय यात्रा…",
+"📖 Learn: every feature explained": "📖 सीखें: हर सुविधा की व्याख्या"
 });
 
 // ===================== 10_astro.js — ephemeris, orientation, eclipses (no DOM, no THREE) =====================
@@ -5058,7 +5065,8 @@ function writeHash() {
   const L = S.loc, q = new URLSearchParams();
   q.set('loc', `${L.lat.toFixed(4)},${L.lon.toFixed(4)},${Math.round(L.elev || 0)}`); q.set('name', L.name); q.set('tz', tz());
   if (!S.live) q.set('t', new Date(S.t).toISOString().replace(/\.\d+Z$/, 'Z'));
-  q.set('view', S.view); if (S.trueScale) q.set('scale', '1'); if (HX.on) q.set('hx', '1'); if (S.view === 'galaxy') { q.set('gt', GV.gt.toFixed(1)); if (GV.drift) q.set('helix', '1'); }
+  q.set('view', S.view); if (S.trueScale) q.set('scale', '1'); if (HX.on) q.set('hx', '1'); if (S.view === 'galaxy') { q.set('gt', GV.gt.toFixed(1)); if (GV.drift) q.set('helix', '1'); const sc = scaleOfGalaxy(); if (sc !== 'mw') q.set('sc', sc); }
+  if (LIFE.on) q.set('life', '1'); if (I18N.lang !== 'en') q.set('lang', I18N.lang);
   if (S.view === 'sky') { q.set('az', SKY.az.toFixed(1)); q.set('alt', SKY.alt.toFixed(1)); q.set('fov', SKY.fov.toFixed(1)); }
   else q.set('cam', [CAM.yaw.toFixed(3), CAM.pitch.toFixed(3), CAM.dist.toPrecision(4), CAM.focus].join(','));
   history.replaceState(null, '', '#' + q.toString().replace(/%2C/g, ',').replace(/%3A/g, ':').replace(/%2F/g, '/'));
@@ -5069,7 +5077,7 @@ function readHash() {
   const q = new URLSearchParams(location.hash.slice(1)), o = {};
   const loc = (q.get('loc') || '').split(',').map(Number); if (loc.length >= 2 && isFinite(loc[0]) && isFinite(loc[1])) o.loc = { lat: loc[0], lon: loc[1], elev: loc[2] || 0, name: q.get('name') || `${loc[0]}°, ${loc[1]}°`, tz: q.get('tz') || null };
   if (q.get('t')) { const p = parseISO(q.get('t')); if (p) o.t = utcFromParts(p.y, p.mo, p.d, p.h, p.mi, p.s); }
-  o.hx = q.get('hx') === '1'; o.view = q.get('view'); o.scale = q.get('scale') === '1'; if (q.get('gt')) { o.gt = +q.get('gt'); o.helix = q.get('helix') === '1'; }
+  o.hx = q.get('hx') === '1'; o.view = q.get('view'); o.sc = q.get('sc'); o.life = q.get('life') === '1'; o.lang = q.get('lang'); o.scale = q.get('scale') === '1'; if (q.get('gt')) { o.gt = +q.get('gt'); o.helix = q.get('helix') === '1'; }
   if (q.get('az')) { o.az = +q.get('az'); o.alt = +q.get('alt'); o.fov = +q.get('fov'); }
   if (q.get('cam')) { const c = q.get('cam').split(','); o.cam = { yaw: +c[0], pitch: +c[1], dist: +c[2], focus: c[3] }; }
   return o;
@@ -5914,11 +5922,14 @@ function startRender() { resize(); requestAnimationFrame(frame); }
     if (h && h.cam) { CAM.yaw = h.cam.yaw; CAM.pitch = h.cam.pitch; CAM.dist = h.cam.dist; if (BODY[h.cam.focus]) CAM.focus = h.cam.focus; introFly = false; }
     if (h && (h.view === 'earthmoon' || h.view === 'planet')) { S.view = h.view; markView(); introFly = false; }
     if (h && h.view === 'galaxy') { if (h.gt != null) GV.gt = h.gt; GV.drift = !!h.helix; enterGalaxy({ intro: false }); GV.dist = GV.drift ? 150 : 38; GV.pitch = GV.drift ? 0.4 : 0.95; if (GV.drift) GV.yaw = helixYaw(); syncGalUI(); introFly = false; }
+    if (h && h.view === 'galaxy' && h.sc && ['sun', 'near', 'mw', 'sat', 'lg', 'hub', 'lan', 'merge'].includes(h.sc) && h.sc !== 'mw') setTimeout(() => galScaleTo(h.sc, 400), 300);
     if (h && h.view === 'sky') { SKY.aimed = true; if (h.az != null) { SKY.az = h.az; SKY.alt = h.alt; SKY.fov = h.fov; syncFov(); } else SKY.needAim = true; S.view = 'sky'; markView(); introFly = false; }
     if (h && h.hx) { setHelix(true, { noFly: !!h.cam, noPlay: true }); introFly = false; }
+    if (h && h.life) setTimeout(() => setLife(true), 900);
+    if (h && h.lang && I18N.langs[h.lang]) setLang(h.lang);
     startRender();
     window.__booted = true;
-    window.__app = { S, CAM, SKY, OB, TL, U, ST: () => ST, setTime, setView, setLocation, setScale, selectBody, focusBody, flyTo, goLive, setSpeed, togglePlay, stepTime, jumpEvent, applyPreset, runSelfTestsUI, computeState, A, v3, THREE, renderer, scene, camera, skyCam, aimSky, applyWall, syncPicker, ORB, findEvent, get skyDome() { return skyDome; }, azAltToDir, dirToAzAlt, buildSky, skyScene, POST, CLOUD, ECL_LIST, STARS, starDirAt, rVis, flyToLocation, GV, HX, FAR, galScaleTo, bridgeToSolar, setHelix, hxBuild, SPREAD, spreadFactor, moonSystem, sunAt, sunOrbit, galaxyDrift, enterGalaxy, buildMilkyWay, runTour, tourCancel, MG, LIFE, MG_P, lifeState, setLife, panBy, setPanMode, NAV, mergerOrbit, mergerInit, mergerAdvance, setCompare };
+    window.__app = { S, CAM, SKY, OB, TL, U, ST: () => ST, setTime, setView, setLocation, setScale, selectBody, focusBody, flyTo, goLive, setSpeed, togglePlay, stepTime, jumpEvent, applyPreset, runSelfTestsUI, computeState, A, v3, THREE, renderer, scene, camera, skyCam, aimSky, applyWall, syncPicker, ORB, findEvent, get skyDome() { return skyDome; }, azAltToDir, dirToAzAlt, buildSky, skyScene, POST, CLOUD, ECL_LIST, STARS, starDirAt, rVis, flyToLocation, GV, HX, FAR, galScaleTo, bridgeToSolar, setHelix, hxBuild, SPREAD, spreadFactor, moonSystem, sunAt, sunOrbit, galaxyDrift, enterGalaxy, buildMilkyWay, runTour, tourCancel, MG, LIFE, MG_P, lifeState, setLife, panBy, setPanMode, NAV, mergerOrbit, mergerInit, mergerAdvance, setCompare, scaleOfGalaxy, I18N };
     setTimeout(() => { const l = $('loading'); l.style.opacity = 0; setTimeout(() => l.remove(), 900); }, 500);
     if (introFly) setTimeout(() => { if (S.view === 'system' && !ptrs.size) flyToLocation(); }, 1700);
   } catch (e) {

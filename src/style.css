@@ -48,6 +48,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-acti
 #placeMenu{position:absolute;top:42px;right:0;left:auto;min-width:240px;padding:6px;gap:2px}
 #placeMenu button,#mainMenu button{background:none;border:0;text-align:left;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:13px;color:var(--txt)}
 #placeMenu button:hover,#mainMenu button:hover{background:rgba(255,255,255,.1)}#mainMenu button.on{color:#ffdba6}
+#mainMenu a.mmlink{display:block;text-align:left;padding:9px 12px;border-radius:9px;font-size:13px;color:var(--txt);text-decoration:none}#mainMenu a.mmlink:hover{background:rgba(255,255,255,.1)}
 #timePop{top:calc(var(--top) + 8px);right:14px;width:min(560px,calc(100vw - 20px))}
 #mainMenu{top:calc(var(--top) + 8px);right:12px;min-width:270px;padding:6px;gap:0}
 #optSheet{right:14px;bottom:calc(var(--dock) + 10px);width:min(430px,calc(100vw - 20px));max-height:calc(100vh - var(--top) - var(--dock) - 30px)}

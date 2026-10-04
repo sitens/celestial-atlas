@@ -499,5 +499,6 @@ i18nRegister("es", "Español", "es-ES", {
 "🌙 Sky & eclipses": "🌙 Cielo y eclipses",
 "💥 Collision": "💥 Colisión",
 "📍 Place & weather": "📍 Lugar y clima",
-"🕒 Time travel…": "🕒 Viaje en el tiempo…"
+"🕒 Time travel…": "🕒 Viaje en el tiempo…",
+"📖 Learn: every feature explained": "📖 Aprende: cada función explicada"
 });

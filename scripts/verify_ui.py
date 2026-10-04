@@ -242,6 +242,14 @@ with sync_playwright() as p:
     st2 = json.loads(p2.evaluate("JSON.stringify({t:window.__app.S.t,view:window.__app.S.view,live:window.__app.S.live,name:window.__app.S.loc.name})"))
     ok("J hash restores time, view and place in a fresh page", st2["t"] == utc(2024, 4, 8, 18, 42, 37) and st2["view"] == "sky" and not st2["live"], st2)
     p2.close()
+    # ---- J2 deep links: galaxy scale, Sun life, language; Learn menu link
+    for hashq, expr, nm in (("#view=galaxy&sc=lan", "window.__app.scaleOfGalaxy()==='lan'", "scale"), ("#view=system&life=1", "window.__app.LIFE.on===true", "Sun life"), ("#view=system&lang=es", "window.__app.I18N.lang==='es'", "language")):
+        p3 = ctx.new_page(); p3.goto(url.split('#')[0] + hashq); p3.wait_for_function("window.__booted===true", timeout=60000); time.sleep(3)
+        ok("J2 deep link restores " + nm, bool(p3.evaluate(expr)), hashq)
+        p3.close()
+    page.click("#btnMenu")
+    ok("J2 main menu has a Learn link to /atlas/learn/", S(page, "document.getElementById('mmLearn').getAttribute('href')") == "/atlas/learn/")
+    page.keyboard.press("Escape"); time.sleep(0.2)
     # ---- K return to now
     page.click("#btnNow")
     time.sleep(0.4)

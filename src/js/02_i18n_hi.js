@@ -499,5 +499,6 @@ i18nRegister("hi", "हिन्दी", "hi-IN", {
 "🌙 Sky & eclipses": "🌙 आकाश और ग्रहण",
 "💥 Collision": "💥 टक्कर",
 "📍 Place & weather": "📍 स्थान और मौसम",
-"🕒 Time travel…": "🕒 समय यात्रा…"
+"🕒 Time travel…": "🕒 समय यात्रा…",
+"📖 Learn: every feature explained": "📖 सीखें: हर सुविधा की व्याख्या"
 });

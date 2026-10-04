@@ -573,7 +573,8 @@ function writeHash() {
   const L = S.loc, q = new URLSearchParams();
   q.set('loc', `${L.lat.toFixed(4)},${L.lon.toFixed(4)},${Math.round(L.elev || 0)}`); q.set('name', L.name); q.set('tz', tz());
   if (!S.live) q.set('t', new Date(S.t).toISOString().replace(/\.\d+Z$/, 'Z'));
-  q.set('view', S.view); if (S.trueScale) q.set('scale', '1'); if (HX.on) q.set('hx', '1'); if (S.view === 'galaxy') { q.set('gt', GV.gt.toFixed(1)); if (GV.drift) q.set('helix', '1'); }
+  q.set('view', S.view); if (S.trueScale) q.set('scale', '1'); if (HX.on) q.set('hx', '1'); if (S.view === 'galaxy') { q.set('gt', GV.gt.toFixed(1)); if (GV.drift) q.set('helix', '1'); const sc = scaleOfGalaxy(); if (sc !== 'mw') q.set('sc', sc); }
+  if (LIFE.on) q.set('life', '1'); if (I18N.lang !== 'en') q.set('lang', I18N.lang);
   if (S.view === 'sky') { q.set('az', SKY.az.toFixed(1)); q.set('alt', SKY.alt.toFixed(1)); q.set('fov', SKY.fov.toFixed(1)); }
   else q.set('cam', [CAM.yaw.toFixed(3), CAM.pitch.toFixed(3), CAM.dist.toPrecision(4), CAM.focus].join(','));
   history.replaceState(null, '', '#' + q.toString().replace(/%2C/g, ',').replace(/%3A/g, ':').replace(/%2F/g, '/'));
@@ -584,7 +585,7 @@ function readHash() {
   const q = new URLSearchParams(location.hash.slice(1)), o = {};
   const loc = (q.get('loc') || '').split(',').map(Number); if (loc.length >= 2 && isFinite(loc[0]) && isFinite(loc[1])) o.loc = { lat: loc[0], lon: loc[1], elev: loc[2] || 0, name: q.get('name') || `${loc[0]}°, ${loc[1]}°`, tz: q.get('tz') || null };
   if (q.get('t')) { const p = parseISO(q.get('t')); if (p) o.t = utcFromParts(p.y, p.mo, p.d, p.h, p.mi, p.s); }
-  o.hx = q.get('hx') === '1'; o.view = q.get('view'); o.scale = q.get('scale') === '1'; if (q.get('gt')) { o.gt = +q.get('gt'); o.helix = q.get('helix') === '1'; }
+  o.hx = q.get('hx') === '1'; o.view = q.get('view'); o.sc = q.get('sc'); o.life = q.get('life') === '1'; o.lang = q.get('lang'); o.scale = q.get('scale') === '1'; if (q.get('gt')) { o.gt = +q.get('gt'); o.helix = q.get('helix') === '1'; }
   if (q.get('az')) { o.az = +q.get('az'); o.alt = +q.get('alt'); o.fov = +q.get('fov'); }
   if (q.get('cam')) { const c = q.get('cam').split(','); o.cam = { yaw: +c[0], pitch: +c[1], dist: +c[2], focus: c[3] }; }
   return o;
