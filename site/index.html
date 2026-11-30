@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://siten.ai/og/atlas.png">
 <meta name="twitter:title" content="Celestial Atlas — Earth &amp; Solar System, any place, any date">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.8.0","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.8.1","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb454'/%3E%3Ccircle cx='22' cy='11' r='5' fill='%23101830'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -244,6 +244,7 @@ body.life .panel{display:none}
 #tourActions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
 .tourPrimary,.tourSecondary{min-height:44px;border-radius:999px;padding:0 18px;cursor:pointer;font-weight:600;font-size:12px}.tourPrimary{border:1px solid #ffd397;background:#ffd397;color:#171006}.tourPrimary:hover{background:#ffe4b9}.tourSecondary{border:1px solid #ffffff44;background:#0b1322dd;color:#fff}.tourSecondary:hover{background:#1a2940}
 #tourHint{font-size:11px;color:#aebbd0;max-width:300px}
+#tourSceneActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}#tourSceneActions:empty{display:none}.tourSceneLink{min-height:36px;padding:0 12px;border:1px solid #6ad1ff66;border-radius:999px;background:#071525dd;color:#bfeaff;cursor:pointer;font-size:11px}.tourSceneLink:hover{background:#12304a}.tourSceneLink:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
 #tourControls{position:absolute;left:0;right:0;bottom:0;min-height:76px;padding:12px 22px;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto;background:#030711b8;border-top:1px solid #ffffff12;backdrop-filter:blur(16px)}
 .tourSep{height:24px;width:1px;background:#ffffff24;margin:0 4px}.tourVoice{max-width:0;width:0;padding:0;border:0;opacity:0;pointer-events:none}.tourVoice:focus,.tourVoice:hover{max-width:220px;width:220px;opacity:1;pointer-events:auto;height:36px;background:#0b1322;border:1px solid #ffffff33;border-radius:8px;padding:0 6px}
 #tourAudioStatus{font-size:10px;color:#9eacc2;min-width:0;max-width:160px}
@@ -257,7 +258,7 @@ body.no-captions #tourText{display:none}
 @media (max-width:700px){
   #tourTop{padding:8px 10px;gap:6px;min-height:56px}.tourBrand{font-size:8px;letter-spacing:.12em}.tourBrand i{margin-right:5px}#tourCount{font-size:10px}#tourTop .tourIcon{padding:0 9px}#tourTop .tourIcon span{display:none}
   #tourLegend{top:64px;right:12px;width:210px;padding:9px 11px}#tourLegend>b{margin-bottom:4px}#tourLegend>div{padding:4px 0}#tourLegend small{font-size:10px}#tourLegend strong{font-size:11px}
-  #tourCaption{left:18px;bottom:142px;width:calc(100vw - 36px)}#tourTitle{font-size:27px;max-width:14em}#tourText{font-size:13px;line-height:1.52;max-height:9.2em;overflow:auto}#tourEyebrow{font-size:9px}#tourActions{margin-top:12px;gap:8px}#tourHint{flex-basis:100%;font-size:10px}
+  #tourCaption{left:18px;bottom:142px;width:calc(100vw - 36px)}#tourTitle{font-size:25px;max-width:14em;margin-bottom:9px}#tourText{font-size:12px;line-height:1.42;max-height:none;overflow:visible}#tourEyebrow{font-size:9px}#tourActions{margin-top:10px;gap:8px}#tourHint{flex-basis:100%;font-size:10px}
   #tourControls{min-height:116px;padding:8px 10px;gap:5px;flex-wrap:wrap;align-content:center}#tourControls .tourIcon{padding:0 9px}#tourControls .tourIcon span{display:none}#tourAudioStatus{flex-basis:100%;text-align:center;max-width:none;min-height:12px}.tourSep{margin:0 2px}
   .tourSheet{top:56px;right:10px;width:calc(100vw - 20px);max-height:calc(100vh - 190px)}#tourChapterList{grid-template-columns:1fr}#tourChapterList button{min-height:58px}
   body.touring #dock{right:10px;bottom:122px}body.tour-explore #dock{padding:5px 8px 6px}body.tour-explore .dockrow{flex-wrap:wrap}
@@ -281,13 +282,14 @@ body.touring.tour-marksonly #labels .lbl{display:none!important}
   body.touring:not(.tour-explore) #gl,body.touring:not(.tour-explore) #labels{transform:translateY(-9vh)}
   #tourLegend{left:10px;right:10px;width:auto;top:58px;display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:7px 10px}
   #tourLegend>b{display:none}#tourLegend>div{border-top:0;padding:3px 0}
-  #tourText{max-height:6.1em}
   #tourStage{top:178px;font-size:12.5px;padding:6px 12px;width:calc(100vw - 32px);border-radius:12px}
   .tmark span{font-size:10.5px;padding:2px 7px}.tmark.bare span{white-space:normal;width:150px;text-align:center}
 }
 .tourSheet{z-index:3}
 body.tour-explore #tourStage{display:none!important}
 body.tour-explore #tourLegend{top:calc(var(--top) + 62px)}
+/* short phones: keep the scene visible above the caption */
+@media (max-width:700px) and (max-height:720px){#tourText{max-height:6em;overflow:auto}#tourLegend small{display:none}}
 
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
@@ -446,6 +448,7 @@ body.tour-explore #tourLegend{top:calc(var(--top) + 62px)}
     <h1 id="tourTitle"></h1>
     <p id="tourText"></p>
     <div id="tourActions"><button class="tourPrimary" id="tourExplore">Explore here</button><button class="tourSecondary" id="tourResume" style="display:none">▶ Resume tour</button><span id="tourHint"></span></div>
+  <div id="tourSceneActions" aria-label="Explore this chapter"></div>
   </div>
   <div id="tourControls" aria-label="Tour playback controls">
     <button class="tourIcon" id="tourPrev" aria-label="Previous chapter">← <span>Previous</span></button>
@@ -3623,6 +3626,28 @@ function placeSkyLabel(el, dir, dist, offX, offY, visible) {
   if (on !== el._on) { el.style.display = on ? 'block' : 'none'; el._on = on; }
   if (on && (Math.abs(x - (el._x || 0)) > 0.4 || Math.abs(y - (el._y || 0)) > 0.4)) { el._x = x; el._y = y; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }
 }
+function separateSkyBodyLabels(els) {
+  // Conjunctions are real: move only the labels, keeping each one beside its own body.
+  const placed = [], w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
+  for (const el of els) {
+    if (!el._on) continue;
+    const width = el.offsetWidth || el.textContent.length * 7 + 8, height = el.offsetHeight || 16;
+    const candidates = [[el._x, el._y]];
+    for (const dy of [22, -22, 44, -44, 66, -66]) candidates.push([el._x, el._y + dy]);
+    for (const dx of [-width - 24, width + 24]) for (const dy of [0, 22, -22, 44, -44]) candidates.push([el._x + dx, el._y + dy]);
+    let best = null;
+    for (const [x0, y0] of candidates) {
+      const x = Math.max(8, Math.min(w - width - 8, x0)), y = Math.max(58, Math.min(h - height - 12, y0));
+      let overlaps = 0;
+      for (const p of placed) if (x < p.x + p.w + 5 && x + width + 5 > p.x && y < p.y + p.h + 5 && y + height + 5 > p.y) overlaps++;
+      const cost = overlaps * 100000 + Math.hypot(x - el._x, y - el._y);
+      if (!best || cost < best.cost) best = { x, y, cost };
+      if (!overlaps && cost < 1) break;
+    }
+    el._x = best.x; el._y = best.y; el.style.transform = `translate(${best.x.toFixed(1)}px,${best.y.toFixed(1)}px)`;
+    placed.push({ x: best.x, y: best.y, w: width, h: height });
+  }
+}
 const _lv = new THREE.Vector3(), _lv2 = new THREE.Vector3();
 const CARD = [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]];
 
@@ -3707,6 +3732,7 @@ function updateSky(st) {
   placeSkyLabel(sunEl, sunDir, 100, 14, 6, S.view === 'sky' && labelsOn && sunAlt > -2);
   placeSkyLabel(moonEl, moonDir, 100, 14, 6, S.view === 'sky' && labelsOn && moon.alt > -1);
   for (const id in skyPlanets) { const el = skyLabel(id, id, 'body'); placeSkyLabel(el, SKY.info[id].dir, 100, 8, -6, S.view === 'sky' && labelsOn && SKY.info[id].vis && SKY.info[id].alt > -1); }
+  separateSkyBodyLabels([sunEl, moonEl, ...Object.keys(skyPlanets).map(id => SKY.labels[id])]);
   // star + constellation names
   const showNames = S.tg.constellations || (labelsOn && SKY.fov < 50);
   if (!SKY.sn) { SKY.sn = STAR_NAMES.filter(s => s[2] <= 1.6).map((s, i) => ({ el: null, i, s, dirE: starDirEqj(s[0], s[1]) })); SKY.snYrs = null; }
@@ -5778,8 +5804,8 @@ const TOUR_CHAPTERS = [
   { id: 'place-time', title: 'Your place. Your moment.', eyebrow: 'Every sky begins somewhere', text: 'Choose your town or any place on Earth. The orange marker shows where you are, and the clock tells the time there. You can travel to a birthday, a historic eclipse, or far into the future. Move the timeline slowly to see what changes, and share your exact view with a friend.', action: 'Explore time and place', legend: [['#ffb454', 'Orange marker', 'Your chosen place on Earth'], ['#6ad1ff', 'Blue edge', 'Daylight on our planet'], ['#ffffff', 'Tiny lights', 'City lights on the night side']], setup: () => { tourSystem(); selectBody('Earth'); updateScene(ST, worldPos('Earth', ST)); const up = OB.Earth.up || [0, 0, 1]; tourCam({ focus: 'Earth', yaw: Math.atan2(up[0], up[2]), pitch: Math.asin(clamp(up[1], -1, 1)) * 0.8, dist: rVis('Earth') * 4.2 * tourBack(0.8) }); tourPlayClock(600); }, tick: dt => { CAM.yaw += tourDrift(0.012) * dt; } },
   { id: 'solar-system', title: 'Meet our Solar System', eyebrow: 'A family of worlds, moving together', text: 'The Sun sits near the middle, and the planets travel around it. Their paths are tilted by small amounts, so this is a three-dimensional family—not a flat disk. The colored rings show where each planet travels. Choose any world to visit it, or play time slowly to watch the smaller worlds move around the Sun.', action: 'Explore the Solar System', legend: [['#ffb454', 'Sun', 'Our star and the center of this view'], ['#6ad1ff', 'Colored rings', 'Each planet’s path around the Sun'], ['#ffffff', 'Small worlds', 'Planets are enlarged so you can find them']], setup: () => { tourSystem(); S.tg.trails = false; S.tg.orbits = true; tourCam({ focus: 'Sun', yaw: 0.72, pitch: 0.22, dist: 120 * tourBack() }); tourPlayClock(172800); }, tick: (dt, t) => { CAM.yaw += tourDrift(0.07) * dt; if (!TOUR.reduced) CAM.pitch = 0.45 - 0.23 * Math.cos(t * 0.22); } },
   { id: 'earth-sky', title: 'Look up from your own backyard', eyebrow: 'Your place changes what you see', text: 'This is the sky above your chosen place, at the moment on the clock. The Sun and Moon move across the sky as Earth turns. Drag slowly to look around, or use the Sun and Moon buttons to find them. The stars are far beyond the planets, and the constellations help us remember their patterns.', action: 'Explore my sky', legend: [['#ffd27a', 'Sun and Moon', 'Use the aim buttons to find them'], ['#a9c4ff', 'Stars', 'Distant suns in the night sky'], ['#6fa8ff', 'Constellations', 'Patterns we use to remember the stars']], setup: () => { setHelix(false, { noFly: true }); S.t = tourEvening(S.t); ST = computeState(S.t); S.tg.constellations = true; S.tg.labels = true; SKY.aimed = true; setView('sky', { tour: true }); SKY.needAim = false; updateSky(ST); tourAimSky(); tourPlayClock(60); }, tick: dt => { SKY.az = (SKY.az + tourDrift(0.25) * dt) % 360; } },
-  { id: 'eclipses-weather', title: 'When shadows put on a show', eyebrow: 'Earth, Moon, and eclipses', text: 'The Moon travels around Earth, and sometimes their shadows line up. The Moon can shade part of Earth, or Earth can shade the Moon. Here, the two worlds are shown at their real distance. Use the eclipse finder to jump to an alignment, then watch the shadow move. Weather and clouds come from real data, not guesses.', action: 'Explore Earth and Moon', legend: [['#6ad1ff', 'Earth', 'Our home, with clouds and oceans'], ['#d8d8d8', 'Moon', 'Earth’s companion, about 30 Earth-widths away'], ['#ffb454', 'Orange marker', 'Your chosen place on Earth']], noPlanetOrbits: true, setup: () => { document.body.classList.add('tour-marksonly'); setHelix(false, { noFly: true }); setView('earthmoon', { noFly: true, tour: true }); setScale(true); S.tg.orbits = true; S.tg.moons = true; tourEarthMoon(); tourPlayClock(900); }, tick: () => { CAM.offset = v3.mul(tourMoonVec(), 0.5); }, marks: () => tourEarthMoonMarks() },
-  { id: 'worlds', title: 'Jupiter and its dancing moons', eyebrow: 'A small system inside a bigger one', text: 'Jupiter has a family of moons. The four bright ones are Io, Europa, Ganymede, and Callisto. Watch them travel slowly around the giant planet. Sometimes a moon blocks sunlight and makes a small shadow on Jupiter. Choose another world whenever you want to compare rings, moons, colors, and days.', action: 'Explore Jupiter', legend: [['#e8c79c', 'Jupiter', 'The largest planet in our Solar System'], ['#ffffff', 'Four bright moons', 'Io, Europa, Ganymede, and Callisto'], ['#8b97ae', 'Thin rings', 'The moons’ paths around Jupiter']], noPlanetOrbits: true, setup: () => { document.body.classList.add('tour-marksonly'); tourSystem(); setView('planet', { noFly: true, tour: true }); S.tg.orbits = true; S.tg.moons = true; selectBody('Jupiter'); tourJupiter(); tourPlayClock(15); }, marks: () => tourJupiterMarks() },
+  { id: 'eclipses-weather', title: 'When shadows put on a show', eyebrow: 'Earth, Moon, and eclipses', text: 'The Moon travels around Earth, and sometimes their shadows line up. The Moon can shade part of Earth, or Earth can shade the Moon. Here, the two worlds are shown at their real distance. Use the eclipse finder to jump to an alignment, then watch the shadow move. Weather and clouds come from real data, not guesses.', action: 'Explore Earth and Moon', closeups: [['Earth up close', 'Earth'], ['Moon up close', 'Moon']], legend: [['#6ad1ff', 'Earth', 'Our home, with clouds and oceans'], ['#d8d8d8', 'Moon', 'Earth’s companion, about 30 Earth-widths away'], ['#ffb454', 'Orange marker', 'Your chosen place on Earth']], noPlanetOrbits: true, setup: () => { document.body.classList.add('tour-marksonly'); setHelix(false, { noFly: true }); setView('earthmoon', { noFly: true, tour: true }); setScale(true); S.tg.orbits = true; S.tg.moons = true; tourEarthMoon(); tourPlayClock(900); }, tick: () => { CAM.offset = v3.mul(tourMoonVec(), 0.5); }, marks: () => tourEarthMoonMarks() },
+  { id: 'worlds', title: 'Jupiter and its dancing moons', eyebrow: 'A small system inside a bigger one', text: 'Jupiter has a family of moons. The four bright ones are Io, Europa, Ganymede, and Callisto. Watch them travel slowly around the giant planet. Sometimes a moon blocks sunlight and makes a small shadow on Jupiter. Choose another world whenever you want to compare rings, moons, colors, and days.', action: 'Explore Jupiter', closeups: [['Jupiter up close', 'Jupiter'], ['Io up close', 'Io'], ['Europa up close', 'Europa'], ['Ganymede up close', 'Ganymede'], ['Callisto up close', 'Callisto']], legend: [['#e8c79c', 'Jupiter', 'The largest planet in our Solar System'], ['#ffffff', 'Four bright moons', 'Io, Europa, Ganymede, and Callisto'], ['#8b97ae', 'Thin rings', 'The moons’ paths around Jupiter']], noPlanetOrbits: true, setup: () => { document.body.classList.add('tour-marksonly'); tourSystem(); setView('planet', { noFly: true, tour: true }); S.tg.orbits = true; S.tg.moons = true; selectBody('Jupiter'); tourJupiter(); tourPlayClock(15); }, marks: () => tourJupiterMarks() },
   { id: 'stars-galaxy', title: 'Our Sun’s path through the Milky Way', eyebrow: 'Read the lines, then follow the Sun', text: 'The Milky Way is our galaxy, and the yellow ring marks our Sun. Blue and gold curves show the Sun’s path before and after today. The thin circles are distance markers, like a map’s scale. The glowing arms contain many stars. Play slowly to follow the Sun, or turn on the galactic helix to see why its path never quite closes.', action: 'Explore the Milky Way', legend: [['#ffe9a8', 'Yellow ring', 'Our Sun right now', 'ring'], ['#6ad1ff', 'Blue path', 'The last 115 million years', 'line'], ['#ffb454', 'Gold path', 'The next 115 million years', 'line'], ['#6f8fc4', 'Thin circles', '16, 33 and 49 thousand light-years from the center', 'ring']], setup: () => { setHelix(false, { noFly: true }); setView('galaxy', { noIntro: true, tour: true }); S.tg.bloom = false; document.body.classList.add('tour-rings'); tourMilkyWay(); }, tick: dt => { GV.yaw += tourDrift(0.015) * dt; tourPathWindow(115); }, marks: () => tourSunMarks() },
   { id: 'neighbourhood', title: 'Meet our galaxy neighbours', eyebrow: 'The Local Group, with room to explore', text: 'Our Milky Way is one galaxy among many. Andromeda is the large neighbour moving slowly toward us, and Triangulum is another spiral nearby. Smaller dwarf galaxies travel with them. Drag to see that these are three-dimensional groups, not flat pictures. Purple labels elsewhere in the Atlas open real Hubble photographs.', action: 'Explore the Local Group', legend: [['#cfe0ff', 'Milky Way', 'Our home galaxy'], ['#ffe2b8', 'Andromeda', 'Our large neighbouring spiral'], ['#bfd6ff', 'Triangulum', 'The third large spiral in our group']], hideArrows: true, setup: () => { setView('galaxy', { noIntro: true, tour: true }); document.body.classList.add('tour-marksonly'); tourNeighbours(); }, tick: (dt, t) => { GV.yaw = TS.yaw0 + tourDrift(0.1) * Math.sin(t * 0.16); }, marks: () => tourNeighbourMarks() },
   { id: 'collision', title: 'When two galaxies dance', eyebrow: 'A slow encounter, billions of years ahead', text: 'Far in the future, the Milky Way and Andromeda may pass close and eventually join. Their stars rarely hit each other; gravity changes their paths instead. Watch the galaxies stretch into long tails, then settle into a new shape. Blue-white knots show where this simple model imagines new stars forming.', action: 'Explore the collision', legend: [['#cfe0ff', 'Two galaxies', 'The Milky Way and Andromeda'], ['#a8d4ff', 'Blue-white knots', 'Possible bursts of new stars'], ['#ffe9a8', 'Yellow ring', 'A test star on the Sun’s path']], hold: 37000, setup: () => { setView('galaxy', { noIntro: true, tour: true }); galScaleTo('merge'); GV.tween = null; TS.yaw0 = mgYaw(); GV.yaw = TS.yaw0; GV.playing = false; MG.auto = false; if (MG.ev) GV.mt = MG.ev.first - 1100; syncPlayUI(); }, tick: (dt, t) => tourCollisionTick(dt, t) },
@@ -5819,6 +5845,7 @@ function tourSetState(state) {
   $('tourResume').style.display = state === 'paused' || state === 'exploring' ? '' : 'none';
   $('tourResumeTop').style.display = state === 'exploring' ? '' : 'none';
   $('tourExplore').style.display = state === 'exploring' ? 'none' : '';
+  $('tourSceneActions').style.display = state === 'exploring' ? 'none' : '';
   $('tourHint').textContent = state === 'exploring' ? 'You have control. Resume when you are ready.' : state === 'paused' ? 'Paused. Explore this scene or resume the story.' : 'Drag the scene to pause and explore.';
 }
 function tourRender() {
@@ -5829,12 +5856,16 @@ function tourRender() {
   $('tourCount').textContent = `${TOUR.index + 1} / ${TOUR_CHAPTERS.length}`;
   $('tourProgress').style.width = `${(TOUR.index + 1) / TOUR_CHAPTERS.length * 100}%`;
   $('tourExplore').textContent = c.action; $('tourPrev').disabled = TOUR.index === 0; $('tourNext').textContent = TOUR.index === TOUR_CHAPTERS.length - 1 ? 'Finish' : 'Next';
+  const sceneActions = $('tourSceneActions'); sceneActions.innerHTML = '';
+  for (const [label, body] of c.closeups || []) { const b = document.createElement('button'); b.className = 'tourSceneLink'; b.textContent = label; b.addEventListener('click', () => { tourExplore(); focusBody(body); }); sceneActions.appendChild(b); }
+  sceneActions.style.display = TOUR.state === 'exploring' ? 'none' : '';
   document.body.classList.toggle('no-captions', !NARR.captions);
   document.querySelectorAll('#tourChapterList button').forEach((b, i) => { b.classList.toggle('on', i === TOUR.index); b.classList.toggle('visited', TOUR.visited.has(TOUR_CHAPTERS[i].id)); b.setAttribute('aria-current', i === TOUR.index ? 'step' : 'false'); });
 }
 async function tourGo(index) {
   if (!TOUR.active) return; const token = ++TOUR.token;
   narrationStop(); if (TOUR.wait) { TOUR.wait(); TOUR.wait = null; }
+  document.body.classList.remove('tour-explore'); // picking a chapter from explore view brings the tour controls back
   TOUR.index = clamp(index, 0, TOUR_CHAPTERS.length - 1); const c = TOUR_CHAPTERS[TOUR.index];
   tourSetState('entering'); tourRender(); closePops(); $('tourChapters').classList.remove('open');
   tourFade(true); await new Promise(r => setTimeout(r, TOUR.reduced ? 0 : 420)); if (token !== TOUR.token) return;

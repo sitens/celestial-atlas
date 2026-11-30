@@ -1,9 +1,9 @@
 """Publish the app + docs into the siten-ai repo: python scripts/publish_learn.py
 1. builds /atlas/learn into ../siten-ai/site/public/atlas/learn (build_learn.py)
-2. copies site/index.html -> public/atlas/index.html
+2. copies site/index.html and site/narration/ -> public/atlas/
 3. merges learn-sitemap.xml <url> entries (with image tags) into public/sitemap.xml and bumps the /atlas/ lastmod
 """
-import os, re, shutil, subprocess, sys, datetime
+import os, re, shutil, subprocess, sys, datetime, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -14,6 +14,17 @@ TODAY = datetime.date.today().isoformat()
 if os.path.isdir(LEARN): shutil.rmtree(LEARN)
 subprocess.check_call([sys.executable, os.path.join(HERE, "build_learn.py"), LEARN])
 shutil.copy(os.path.join(ROOT, "site", "index.html"), os.path.join(PUB, "atlas", "index.html"))
+NARRATION_SRC = os.path.join(ROOT, "site", "narration")
+NARRATION_DEST = os.path.join(PUB, "atlas", "narration")
+with open(os.path.join(NARRATION_SRC, "manifest.json"), encoding="utf-8") as f:
+    manifest = json.load(f)
+for pack in manifest["languages"].values():
+    for chapter in pack["chapters"].values():
+        source = os.path.join(ROOT, "site", chapter["url"].replace("/", os.sep))
+        if not os.path.isfile(source) or os.path.getsize(source) == 0:
+            raise RuntimeError("Missing or empty narration asset: " + source)
+shutil.copytree(NARRATION_SRC, NARRATION_DEST, dirs_exist_ok=True)
+print("published: atlas/index.html +", NARRATION_DEST)
 
 frag = open(os.path.join(LEARN, "learn-sitemap.xml"), encoding="utf-8").read()
 entries = re.findall(r"  <url>.*?</url>", frag, re.S)

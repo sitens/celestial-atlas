@@ -138,6 +138,28 @@ function placeSkyLabel(el, dir, dist, offX, offY, visible) {
   if (on !== el._on) { el.style.display = on ? 'block' : 'none'; el._on = on; }
   if (on && (Math.abs(x - (el._x || 0)) > 0.4 || Math.abs(y - (el._y || 0)) > 0.4)) { el._x = x; el._y = y; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }
 }
+function separateSkyBodyLabels(els) {
+  // Conjunctions are real: move only the labels, keeping each one beside its own body.
+  const placed = [], w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
+  for (const el of els) {
+    if (!el._on) continue;
+    const width = el.offsetWidth || el.textContent.length * 7 + 8, height = el.offsetHeight || 16;
+    const candidates = [[el._x, el._y]];
+    for (const dy of [22, -22, 44, -44, 66, -66]) candidates.push([el._x, el._y + dy]);
+    for (const dx of [-width - 24, width + 24]) for (const dy of [0, 22, -22, 44, -44]) candidates.push([el._x + dx, el._y + dy]);
+    let best = null;
+    for (const [x0, y0] of candidates) {
+      const x = Math.max(8, Math.min(w - width - 8, x0)), y = Math.max(58, Math.min(h - height - 12, y0));
+      let overlaps = 0;
+      for (const p of placed) if (x < p.x + p.w + 5 && x + width + 5 > p.x && y < p.y + p.h + 5 && y + height + 5 > p.y) overlaps++;
+      const cost = overlaps * 100000 + Math.hypot(x - el._x, y - el._y);
+      if (!best || cost < best.cost) best = { x, y, cost };
+      if (!overlaps && cost < 1) break;
+    }
+    el._x = best.x; el._y = best.y; el.style.transform = `translate(${best.x.toFixed(1)}px,${best.y.toFixed(1)}px)`;
+    placed.push({ x: best.x, y: best.y, w: width, h: height });
+  }
+}
 const _lv = new THREE.Vector3(), _lv2 = new THREE.Vector3();
 const CARD = [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]];
 
@@ -222,6 +244,7 @@ function updateSky(st) {
   placeSkyLabel(sunEl, sunDir, 100, 14, 6, S.view === 'sky' && labelsOn && sunAlt > -2);
   placeSkyLabel(moonEl, moonDir, 100, 14, 6, S.view === 'sky' && labelsOn && moon.alt > -1);
   for (const id in skyPlanets) { const el = skyLabel(id, id, 'body'); placeSkyLabel(el, SKY.info[id].dir, 100, 8, -6, S.view === 'sky' && labelsOn && SKY.info[id].vis && SKY.info[id].alt > -1); }
+  separateSkyBodyLabels([sunEl, moonEl, ...Object.keys(skyPlanets).map(id => SKY.labels[id])]);
   // star + constellation names
   const showNames = S.tg.constellations || (labelsOn && SKY.fov < 50);
   if (!SKY.sn) { SKY.sn = STAR_NAMES.filter(s => s[2] <= 1.6).map((s, i) => ({ el: null, i, s, dirE: starDirEqj(s[0], s[1]) })); SKY.snYrs = null; }
