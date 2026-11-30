@@ -153,7 +153,7 @@ function updateGalaxy(dt, now) {
   galCam.up.set(0, 1, 0); galCam.lookAt(GV.tx, GV.ty, GV.tz); galCam.near = Math.max(GV.dist * 0.001, 1e-5); galCam.far = 1e9; galCam.updateProjectionMatrix(); galCam.updateMatrixWorld(true);
   const dc = galCam.position.distanceTo(sp), sc = Math.max(0.00025, dc * 0.022);
   galSun.scale.set(sc * 2.2, sc * 2.2, 1); galSunRing.scale.set(sc * 1.6, sc * 1.6, 1);
-  galPoints.material.uniforms.uAlpha.value = Math.max(0.12, Math.min(0.55, 0.22 * Math.pow(GV.dist / 25, 0.42))) * (GV.art ? 0.5 : 1) * (GV.nearFade == null ? 1 : GV.nearFade);
+  galPoints.material.uniforms.uAlpha.value = Math.max(0.12, Math.min(0.55, 0.22 * Math.pow(GV.dist / 25, 0.42))) * (GV.art ? 0.5 : 1) * (GV.nearFade == null ? 1 : GV.nearFade) * (TOUR.active && innerWidth < innerHeight ? Math.min(1, 40 / GV.dist) : 1); // portrait stands far back: keep the disc from burning out
   const pathVis = GV.dist < 2500; galPath.visible = galDots.visible = galBeads.visible = galSun.visible = galSunRing.visible = galDrop.visible = pathVis;
   galPoints.material.uniforms.uK.value = Math.max(1.4, Math.min(2.4, 2.4 - GV.dist / 80));
   GV.sun = s; GV.info = { gt: GV.gt, R: s.R, y: s.y, speed: s.speed, vR: s.vR, phi: s.phi, dist: GV.dist };

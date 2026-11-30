@@ -179,7 +179,7 @@ function guideRender(force) {
   document.documentElement.style.setProperty('--gdh', (on ? $('guide').offsetHeight + 8 : 0) + 'px');
   if (m.key !== GD.key) { GD.key = m.key; if (GD.voice) { clearTimeout(GD.speakT); GD.speakT = setTimeout(() => speakGuide(m), 900); } }
 }
-function speak(txt) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.rate = 1.0; u.pitch = 1; u.lang = I18N.speech[I18N.lang] || 'en-US'; speechSynthesis.speak(u); } catch (e) { } }
+function speak(txt) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.rate = 0.94; u.pitch = 1; u.lang = I18N.speech[I18N.lang] || 'en-US'; const lang = u.lang.slice(0, 2).toLowerCase(), voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang)); u.voice = voices.find(v => v.name === NARR.voiceName) || voices.find(v => v.default) || voices[0] || null; speechSynthesis.speak(u); } catch (e) { } }
 function speakGuide(m) {
   if (!GD.voice || !('speechSynthesis' in window)) return;
   const txt = plainText([m.title, ...m.paras.slice(0, 2)].join('. ')).slice(0, 700);
@@ -279,7 +279,7 @@ function wire_guide() {
   $('gdMin').addEventListener('click', () => { const m = !document.body.classList.contains('min'); setGuide(true, m); });
   $('gdVoice').addEventListener('click', () => setVoice(!GD.voice)); $('mmVoice').addEventListener('click', () => { setVoice(!GD.voice); closePops(); });
   $('mmLang').addEventListener('click', () => { cycleLang(); closePops(); });
-  $('mmStory').addEventListener('click', () => { closePops(); setVoice(true); setGuide(true, true); runTour(); });
+  $('mmStory').addEventListener('click', () => { closePops(); setVoice(false); setGuide(false); narrationSetEnabled(true); runTour(); });
   $('gdTips').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const a = GD.tipActs[+b.dataset.i]; if (a) { try { a(); } catch (er) { console.warn(er); } } });
   GD.voice = false; $('mmVoiceState').textContent = tr('off');
   let lg = null; try { lg = localStorage.getItem('ca.lang'); } catch (e) { } if (!lg) { const nl = (navigator.language || 'en').slice(0, 2); lg = I18N.langs[nl] ? nl : 'en'; } setLang(lg);

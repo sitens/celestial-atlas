@@ -638,7 +638,7 @@ function updateScene(st, origin) {
   const sg = OB.Sun.glow, sr = OB.Sun.vr; sg[0].position.copy(OB.Sun.pos); sg[1].position.copy(OB.Sun.pos);
   sg[0].scale.setScalar(sr * 7.5); sg[1].scale.setScalar(sr * 17);
   // orbits
-  for (const id of PLANETS.filter(p => p !== 'Earth' || true)) { const o = ensureOrbit(id, st.tms); o.line.visible = S.tg.orbits; const w = [-origin[0], -origin[1], -origin[2]]; o.line.position.set(w[0], w[1], w[2]); }
+  for (const id of PLANETS.filter(p => p !== 'Earth' || true)) { const o = ensureOrbit(id, st.tms); o.line.visible = S.tg.orbits && !(TOUR.active && TOUR.chapter && TOUR.chapter.noPlanetOrbits); const w = [-origin[0], -origin[1], -origin[2]]; o.line.position.set(w[0], w[1], w[2]); }
   for (const id of Object.keys(BODY)) if (BODY[id].parent) {
     const parW = wp[BODY[id].parent], near = camDistTo(OB[BODY[id].parent]) < OB[BODY[id].parent].vr * 90 || S.trueScale;
     if (S.tg.orbits && S.tg.moons && near) { const o = ensureOrbit(id, st.tms); o.line.visible = true; o.line.scale.setScalar(spreadFactor(BODY[id].parent)); o.line.position.set(parW[0] - origin[0], parW[1] - origin[1], parW[2] - origin[2]); } else if (ORB[id]) ORB[id].line.visible = false;

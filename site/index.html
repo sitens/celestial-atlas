@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://siten.ai/og/atlas.png">
 <meta name="twitter:title" content="Celestial Atlas — Earth &amp; Solar System, any place, any date">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.7.0","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.8.0","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb454'/%3E%3Ccircle cx='22' cy='11' r='5' fill='%23101830'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -225,6 +225,70 @@ body.cmp #cmpDiv{display:block}body.cmp::after{display:none}
 @media (min-width:901px){#pRight{bottom:calc(var(--dock) + var(--gdh,0px) + 56px)}}
 body.life .panel{display:none}
 
+/* ---------- v1.8: guided planetarium ---------- */
+#tour{position:fixed;inset:0;z-index:42;pointer-events:none;color:#f4f6fb}
+#tourShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,3,8,.72),transparent 18%,transparent 48%,rgba(1,3,8,.2) 62%,rgba(1,3,8,.94) 100%);pointer-events:none}
+#tourTop{position:absolute;top:0;left:0;right:0;min-height:64px;display:flex;align-items:center;gap:14px;padding:12px 22px;pointer-events:auto}
+.tourBrand{font-size:10px;letter-spacing:.18em;color:#d5deed;white-space:nowrap}.tourBrand i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--acc);margin:0 10px 2px 0}
+#tourCount{margin-left:auto;font:11px var(--mono);color:#b7c3d8;white-space:nowrap}
+#tourProgressTrack{position:absolute;top:0;left:0;right:0;height:2px;background:#ffffff12}#tourProgress{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#ffe0a3);transition:width .5s}
+.tourIcon{min-width:44px;min-height:44px;border:1px solid #ffffff24;border-radius:10px;background:#080e1bbd;color:#e9eef8;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-size:12px;backdrop-filter:blur(14px)}
+.tourIcon:hover,.tourIcon.on{background:#ffffff1c;border-color:#ffffff55}.tourIcon:focus-visible,.tourPrimary:focus-visible,.tourSecondary:focus-visible,.tourSheet button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}.tourIcon:disabled{opacity:.35;cursor:default}
+.tourPlay{border-radius:50%;font-size:17px;background:#f2f5fb;color:#07101e;border-color:#fff}.tourPlay:hover{background:#fff}
+#tourLegend{position:absolute;right:clamp(22px,4vw,64px);top:96px;width:270px;padding:14px 16px;border:1px solid #ffffff24;border-radius:14px;background:#07101dcc;backdrop-filter:blur(14px);pointer-events:auto;box-shadow:0 12px 40px #0005}
+#tourLegend>b{display:block;font-size:9px;letter-spacing:.16em;color:#ffd397;margin-bottom:10px}#tourLegend>div{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid #ffffff10}#tourLegend i{width:12px;height:12px;flex:none;border-radius:50%;background:var(--marker);box-shadow:0 0 10px var(--marker);margin-top:3px}#tourLegend strong{display:block;font-size:12px;font-weight:600}#tourLegend small{display:block;color:#aebbd0;font-size:11px;line-height:1.4;margin-top:2px}
+#tourCaption{position:absolute;left:clamp(22px,6vw,92px);bottom:104px;width:min(650px,calc(100vw - 44px));pointer-events:auto;text-shadow:0 2px 18px #000}
+#tourEyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffd397;margin-bottom:9px;font-weight:600}
+#tourTitle{font-size:clamp(25px,3.2vw,46px);font-weight:520;line-height:1.08;letter-spacing:-.025em;margin:0 0 12px;max-width:16em}
+#tourText{font-size:clamp(13px,1.25vw,16px);line-height:1.65;color:#d8e0ed;margin:0;max-width:62ch;text-shadow:0 1px 10px #000}
+#tourActions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.tourPrimary,.tourSecondary{min-height:44px;border-radius:999px;padding:0 18px;cursor:pointer;font-weight:600;font-size:12px}.tourPrimary{border:1px solid #ffd397;background:#ffd397;color:#171006}.tourPrimary:hover{background:#ffe4b9}.tourSecondary{border:1px solid #ffffff44;background:#0b1322dd;color:#fff}.tourSecondary:hover{background:#1a2940}
+#tourHint{font-size:11px;color:#aebbd0;max-width:300px}
+#tourControls{position:absolute;left:0;right:0;bottom:0;min-height:76px;padding:12px 22px;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto;background:#030711b8;border-top:1px solid #ffffff12;backdrop-filter:blur(16px)}
+.tourSep{height:24px;width:1px;background:#ffffff24;margin:0 4px}.tourVoice{max-width:0;width:0;padding:0;border:0;opacity:0;pointer-events:none}.tourVoice:focus,.tourVoice:hover{max-width:220px;width:220px;opacity:1;pointer-events:auto;height:36px;background:#0b1322;border:1px solid #ffffff33;border-radius:8px;padding:0 6px}
+#tourAudioStatus{font-size:10px;color:#9eacc2;min-width:0;max-width:160px}
+.tourSheet{position:absolute;top:66px;right:22px;width:min(520px,calc(100vw - 44px));max-height:calc(100vh - 170px);overflow:auto;background:#080e1bf5;border:1px solid #ffffff26;border-radius:16px;padding:8px;box-shadow:0 24px 80px #000b;pointer-events:auto;display:none;backdrop-filter:blur(20px)}.tourSheet.open{display:block}
+#tourChapterList{display:grid;grid-template-columns:1fr 1fr;gap:4px}#tourChapterList button{display:grid;grid-template-columns:28px 1fr;text-align:left;gap:2px 8px;padding:12px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#e9eef8;cursor:pointer;min-height:68px}#tourChapterList button:hover{background:#ffffff0c}#tourChapterList button.on{background:#ffb45416;border-color:#ffb45466}#tourChapterList button>span{grid-row:1/3;font:11px var(--mono);color:#8e9bb2;padding-top:2px}#tourChapterList button>b{font-size:12px;font-weight:600}#tourChapterList button>small{font-size:10px;color:#96a4ba;line-height:1.35}#tourChapterList button.visited>span{color:#ffd397}
+body.touring #topbar,body.touring .panel,body.touring #guide,body.touring #navTools,body.touring #skyBar,body.touring #hxBar,body.touring #galBar,body.touring #mgBar,body.touring #lifeBar,body.touring #banner,body.touring #rangeWarn,body.touring #skyInfo,body.touring #galInfo,body.touring #lifeInfo,body.touring #cmpCap,body.touring #cmpDiv,body.touring #tt,body.touring #tip{display:none!important}
+body.touring #dock{position:fixed;z-index:44;background:transparent;border:0;backdrop-filter:none;padding:0;left:auto;right:22px;bottom:92px;width:auto}body.touring #tlwrap,body.touring #viewbar,body.touring .transport,body.touring #btnOpt{display:none}body.touring .dockrow{margin:0}body.touring #btnTour{display:none}
+body.touring #labels .lbl{opacity:.32}body.touring #labels .lbl.sel,body.touring #labels .lbl.sun{opacity:1}body.touring:not(.life) #labels .lbl.arm,body.touring:not(.life) #labels .lbl.mk,body.touring:not(.life):not(.tour-rings) #labels .lbl.ring{display:none!important}
+body.tour-explore #tourCaption,body.tour-explore #tourShade,body.tour-explore #tourControls{display:none}body.tour-explore #tourTop{pointer-events:none;top:calc(var(--top) + 8px);left:auto;right:12px;padding:0;min-height:0}body.tour-explore #tourTop button{pointer-events:auto}body.tour-explore .tourBrand,body.tour-explore #tourCount{display:none}body.tour-explore #topbar{display:flex!important}body.tour-explore .panel{display:block}body.tour-explore.guide #guide{display:block}body.tour-explore #dock{display:block;left:0;right:0;bottom:0;width:auto;padding:6px 14px 8px;background:linear-gradient(0deg,rgba(3,5,10,.95),rgba(3,5,10,.6));border-top:1px solid var(--line);backdrop-filter:blur(10px)}body.tour-explore #tlwrap,body.tour-explore #viewbar,body.tour-explore .transport,body.tour-explore #btnOpt,body.tour-explore #btnTour{display:initial}body.tour-explore #tlwrap{display:block}body.tour-explore #viewbar{display:flex}body.tour-explore .transport{display:flex}body.tour-explore .dockrow{display:flex;margin-top:7px}body.tour-explore #navTools{display:flex}body.tour-explore #skyBar,body.tour-explore #hxBar,body.tour-explore #galBar,body.tour-explore #mgBar,body.tour-explore #lifeBar{display:revert}body.tour-explore #labels .lbl{opacity:1}
+body.no-captions #tourText{display:none}
+@media (max-width:700px){
+  #tourTop{padding:8px 10px;gap:6px;min-height:56px}.tourBrand{font-size:8px;letter-spacing:.12em}.tourBrand i{margin-right:5px}#tourCount{font-size:10px}#tourTop .tourIcon{padding:0 9px}#tourTop .tourIcon span{display:none}
+  #tourLegend{top:64px;right:12px;width:210px;padding:9px 11px}#tourLegend>b{margin-bottom:4px}#tourLegend>div{padding:4px 0}#tourLegend small{font-size:10px}#tourLegend strong{font-size:11px}
+  #tourCaption{left:18px;bottom:142px;width:calc(100vw - 36px)}#tourTitle{font-size:27px;max-width:14em}#tourText{font-size:13px;line-height:1.52;max-height:9.2em;overflow:auto}#tourEyebrow{font-size:9px}#tourActions{margin-top:12px;gap:8px}#tourHint{flex-basis:100%;font-size:10px}
+  #tourControls{min-height:116px;padding:8px 10px;gap:5px;flex-wrap:wrap;align-content:center}#tourControls .tourIcon{padding:0 9px}#tourControls .tourIcon span{display:none}#tourAudioStatus{flex-basis:100%;text-align:center;max-width:none;min-height:12px}.tourSep{margin:0 2px}
+  .tourSheet{top:56px;right:10px;width:calc(100vw - 20px);max-height:calc(100vh - 190px)}#tourChapterList{grid-template-columns:1fr}#tourChapterList button{min-height:58px}
+  body.touring #dock{right:10px;bottom:122px}body.tour-explore #dock{padding:5px 8px 6px}body.tour-explore .dockrow{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){#tourProgress{transition:none}#tourShade{backdrop-filter:none}}
+/* tour scenes: markers, stage caption, fade, legend swatches */
+body.touring #fade{z-index:41;transition:opacity .4s}
+body.touring:not(.tour-explore) #toast{display:none!important}
+body.touring #labels .lbl.sky,body.touring.life #labels .lbl{opacity:.92}
+body.touring.tour-rings #labels .lbl.ring{opacity:.95;font-size:11.5px;color:#a9c4ff}
+body.touring.tour-rings #labels .lbl:not(.ring){display:none!important}
+body.touring.tour-marksonly #labels .lbl{display:none!important}
+.tmark{position:absolute;left:0;top:0;width:0;height:0}
+.tmark i{position:absolute;left:-15px;top:-15px;width:26px;height:26px;border:2px solid var(--marker);border-radius:50%;box-shadow:0 0 10px var(--marker)}
+.tmark span{position:absolute;left:0;bottom:19px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:650;color:#fff;background:#050a15d9;border:1px solid var(--marker);border-radius:999px;padding:3px 9px}
+.tmark.below span{bottom:auto;top:19px}.tmark.bare i{display:none}
+#tourStage{position:absolute;left:50%;top:70px;transform:translateX(-50%);max-width:min(560px,calc(100vw - 32px));width:max-content;text-align:center;font-size:15px;font-weight:600;line-height:1.35;padding:9px 18px;border-radius:999px;background:#07101de6;border:1px solid #ffd39766}
+#tourLegend i.line{width:20px;height:3px;border-radius:2px;margin-top:7px}
+#tourLegend i.ring{background:transparent;border:2px solid var(--marker)}
+@media (max-width:700px){
+  body.touring:not(.tour-explore) #gl,body.touring:not(.tour-explore) #labels{transform:translateY(-9vh)}
+  #tourLegend{left:10px;right:10px;width:auto;top:58px;display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:7px 10px}
+  #tourLegend>b{display:none}#tourLegend>div{border-top:0;padding:3px 0}
+  #tourText{max-height:6.1em}
+  #tourStage{top:178px;font-size:12.5px;padding:6px 12px;width:calc(100vw - 32px);border-radius:12px}
+  .tmark span{font-size:10.5px;padding:2px 7px}.tmark.bare span{white-space:normal;width:150px;text-align:center}
+}
+.tourSheet{z-index:3}
+body.tour-explore #tourStage{display:none!important}
+body.tour-explore #tourLegend{top:calc(var(--top) + 62px)}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
@@ -232,7 +296,7 @@ body.life .panel{display:none}
 <body>
 <noscript><main style="font:16px/1.6 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em;color:#e8ecf5;background:#05070d"><h1>Celestial Atlas</h1><p>Celestial Atlas is a free, open-source, interactive 3D model of Earth, the solar system, the Milky Way and nearby galaxies. It needs JavaScript and WebGL2; the guides below work without them.</p><ul><li><a href="/atlas/learn/solar-system-3d/">3D solar system with real planet positions</a></li><li><a href="/atlas/learn/solar-and-lunar-eclipses/">Eclipse simulator, 1000–3000 CE</a></li><li><a href="/atlas/learn/sun-moves-in-a-helix/">Does the solar system move in a helix?</a></li><li><a href="/atlas/learn/milky-way-3d-model/">3D Milky Way model</a></li><li><a href="/atlas/learn/gaia-stars-near-the-sun/">Real Gaia stars near the Sun</a></li><li><a href="/atlas/learn/milky-way-andromeda-collision-simulation/">Milky Way–Andromeda collision</a></li><li><a href="/atlas/learn/laniakea-supercluster/">Laniakea supercluster</a></li><li><a href="/atlas/learn/life-cycle-of-the-sun/">Life cycle of the Sun</a></li><li><a href="/atlas/learn/faq/">Frequently asked questions</a> · <a href="/atlas/learn/glossary/">Glossary</a> · <a href="/atlas/learn/">All guides</a></li></ul></main></noscript>
 <canvas id="gl" tabindex="0" aria-label="3D solar system"></canvas>
-<div id="labels"></div>
+<div id="labels"><div id="tourMarks" aria-hidden="true"></div></div>
 <div id="fade"></div>
 
 <header id="topbar">
@@ -345,10 +409,10 @@ body.life .panel{display:none}
   <div id="tlwrap" data-tip="timeline"><canvas id="tl"></canvas></div>
   <div class="dockrow">
     <nav id="viewbar" aria-label="Views">
-      <button class="vbtn on" data-v="system" data-tip="v-system"><i>☀</i><span data-i18n="System">System</span></button>
+      <button class="vbtn" data-v="sky" data-tip="v-sky"><i>🌌</i><span data-i18n="My sky">My sky</span></button>
       <button class="vbtn" data-v="earthmoon" data-tip="v-earthmoon"><i>🌍</i><span data-i18n="Earth–Moon">Earth–Moon</span></button>
-      <button class="vbtn" data-v="planet" data-tip="v-planet"><i>🪐</i><span data-i18n="Planet">Planet</span></button>
-      <button class="vbtn" data-v="sky" data-tip="v-sky"><i>🌌</i><span data-i18n="Sky">Sky</span></button>
+      <button class="vbtn" data-v="planet" data-tip="v-planet"><i>🪐</i><span data-i18n="Worlds">Worlds</span></button>
+      <button class="vbtn on" data-v="system" data-tip="v-system"><i>☀</i><span data-i18n="Solar System">Solar System</span></button>
       <button class="vbtn" data-v="galaxy" data-tip="v-galaxy"><i>✺</i><span data-i18n="Galaxy">Galaxy</span></button>
     </nav>
     <span class="grow"></span>
@@ -364,6 +428,38 @@ body.life .panel{display:none}
 </footer>
 
 <div id="bars"><div id="cap"></div></div>
+<section id="tour" aria-label="Guided Atlas tour" style="display:none">
+  <div id="tourShade" aria-hidden="true"></div>
+  <div id="tourTop">
+    <span class="tourBrand">CELESTIAL ATLAS <i></i> GUIDED TOUR</span>
+    <span id="tourCount">1 / 11</span>
+    <button class="tourIcon" id="tourResumeTop" style="display:none">▶ <span>Resume tour</span></button>
+    <button class="tourIcon" id="tourChaptersBtn" aria-expanded="false" aria-controls="tourChapters">☷ <span>Chapters</span></button>
+    <button class="tourIcon" id="tourExit" aria-label="Exit tour and restore previous view">✕ <span>Exit</span></button>
+  </div>
+  <div id="tourProgressTrack" aria-hidden="true"><i id="tourProgress"></i></div>
+  <div id="tourChapters" class="tourSheet" aria-label="Tour chapters"><div id="tourChapterList"></div></div>
+  <div id="tourLegend" aria-label="What the visual markers mean"></div>
+  <div id="tourStage" role="status" style="display:none"></div>
+  <div id="tourCaption">
+    <div id="tourEyebrow"></div>
+    <h1 id="tourTitle"></h1>
+    <p id="tourText"></p>
+    <div id="tourActions"><button class="tourPrimary" id="tourExplore">Explore here</button><button class="tourSecondary" id="tourResume" style="display:none">▶ Resume tour</button><span id="tourHint"></span></div>
+  </div>
+  <div id="tourControls" aria-label="Tour playback controls">
+    <button class="tourIcon" id="tourPrev" aria-label="Previous chapter">← <span>Previous</span></button>
+    <button class="tourIcon tourPlay" id="tourPlay" aria-label="Pause tour">⏸</button>
+    <button class="tourIcon" id="tourNext" aria-label="Next chapter"><span>Next</span> →</button>
+    <span class="tourSep"></span>
+    <button class="tourIcon" id="tourReplay" aria-label="Replay chapter" title="Replay chapter">↻</button>
+    <button class="tourIcon" id="tourMute" aria-label="Mute narration" aria-pressed="false">🔊</button>
+    <button class="tourIcon" id="tourCaptions" aria-label="Toggle captions" aria-pressed="true" title="Captions">CC</button>
+    <button class="tourIcon" id="tourTranscript" aria-label="Toggle transcript" title="Transcript">¶</button>
+    <select id="tourVoice" class="tourVoice" aria-label="Device narration voice" title="Device voice used when prerecorded narration is unavailable"></select>
+    <span id="tourAudioStatus" role="status"></span>
+  </div>
+</section>
 <div id="toast"></div>
 <div id="loading"><div class="ring"></div><small>Loading ephemeris &amp; textures</small></div>
 
@@ -591,6 +687,7 @@ function setLang(code) {
   if (typeof mgBarSetup === 'function' && MG.built) { const sel = $('mgOrient'); if (sel) { sel.innerHTML = ''; mgBarSetup(); mgSyncUI(); } }
   if (typeof lifeBarSetup === 'function') lifeBarSetup(true);
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = (el.classList.contains('d-only') ? ' ' : '') + tr(el.dataset.i18n); });
+  if (typeof tourLanguageRefresh === 'function') tourLanguageRefresh();
 }
 function cycleLang() { const codes = Object.keys(I18N.langs), i = codes.indexOf(I18N.lang); setLang(codes[(i + 1) % codes.length]); }
 
@@ -1096,7 +1193,9 @@ i18nRegister("es", "Español", "es-ES", {
 "💥 Collision": "💥 Colisión",
 "📍 Place & weather": "📍 Lugar y clima",
 "🕒 Time travel…": "🕒 Viaje en el tiempo…",
-"📖 Learn: every feature explained": "📖 Aprende: cada función explicada"
+"📖 Learn: every feature explained": "📖 Aprende: cada función explicada",
+"My sky": "Mi cielo",
+"Worlds": "Mundos"
 });
 
 // Generated by scripts/i18n_build.py from scripts/i18n/hi_*.tsv - do not edit by hand.
@@ -1601,7 +1700,9 @@ i18nRegister("hi", "हिन्दी", "hi-IN", {
 "💥 Collision": "💥 टक्कर",
 "📍 Place & weather": "📍 स्थान और मौसम",
 "🕒 Time travel…": "🕒 समय यात्रा…",
-"📖 Learn: every feature explained": "📖 सीखें: हर सुविधा की व्याख्या"
+"📖 Learn: every feature explained": "📖 सीखें: हर सुविधा की व्याख्या",
+"My sky": "मेरा आकाश",
+"Worlds": "ग्रह-उपग्रह"
 });
 
 // ===================== 10_astro.js — ephemeris, orientation, eclipses (no DOM, no THREE) =====================
@@ -3113,7 +3214,7 @@ function updateScene(st, origin) {
   const sg = OB.Sun.glow, sr = OB.Sun.vr; sg[0].position.copy(OB.Sun.pos); sg[1].position.copy(OB.Sun.pos);
   sg[0].scale.setScalar(sr * 7.5); sg[1].scale.setScalar(sr * 17);
   // orbits
-  for (const id of PLANETS.filter(p => p !== 'Earth' || true)) { const o = ensureOrbit(id, st.tms); o.line.visible = S.tg.orbits; const w = [-origin[0], -origin[1], -origin[2]]; o.line.position.set(w[0], w[1], w[2]); }
+  for (const id of PLANETS.filter(p => p !== 'Earth' || true)) { const o = ensureOrbit(id, st.tms); o.line.visible = S.tg.orbits && !(TOUR.active && TOUR.chapter && TOUR.chapter.noPlanetOrbits); const w = [-origin[0], -origin[1], -origin[2]]; o.line.position.set(w[0], w[1], w[2]); }
   for (const id of Object.keys(BODY)) if (BODY[id].parent) {
     const parW = wp[BODY[id].parent], near = camDistTo(OB[BODY[id].parent]) < OB[BODY[id].parent].vr * 90 || S.trueScale;
     if (S.tg.orbits && S.tg.moons && near) { const o = ensureOrbit(id, st.tms); o.line.visible = true; o.line.scale.setScalar(spreadFactor(BODY[id].parent)); o.line.position.set(parW[0] - origin[0], parW[1] - origin[1], parW[2] - origin[2]); } else if (ORB[id]) ORB[id].line.visible = false;
@@ -3791,7 +3892,7 @@ function updateGalaxy(dt, now) {
   galCam.up.set(0, 1, 0); galCam.lookAt(GV.tx, GV.ty, GV.tz); galCam.near = Math.max(GV.dist * 0.001, 1e-5); galCam.far = 1e9; galCam.updateProjectionMatrix(); galCam.updateMatrixWorld(true);
   const dc = galCam.position.distanceTo(sp), sc = Math.max(0.00025, dc * 0.022);
   galSun.scale.set(sc * 2.2, sc * 2.2, 1); galSunRing.scale.set(sc * 1.6, sc * 1.6, 1);
-  galPoints.material.uniforms.uAlpha.value = Math.max(0.12, Math.min(0.55, 0.22 * Math.pow(GV.dist / 25, 0.42))) * (GV.art ? 0.5 : 1) * (GV.nearFade == null ? 1 : GV.nearFade);
+  galPoints.material.uniforms.uAlpha.value = Math.max(0.12, Math.min(0.55, 0.22 * Math.pow(GV.dist / 25, 0.42))) * (GV.art ? 0.5 : 1) * (GV.nearFade == null ? 1 : GV.nearFade) * (TOUR.active && innerWidth < innerHeight ? Math.min(1, 40 / GV.dist) : 1); // portrait stands far back: keep the disc from burning out
   const pathVis = GV.dist < 2500; galPath.visible = galDots.visible = galBeads.visible = galSun.visible = galSunRing.visible = galDrop.visible = pathVis;
   galPoints.material.uniforms.uK.value = Math.max(1.4, Math.min(2.4, 2.4 - GV.dist / 80));
   GV.sun = s; GV.info = { gt: GV.gt, R: s.R, y: s.y, speed: s.speed, vR: s.vR, phi: s.phi, dist: GV.dist };
@@ -3976,8 +4077,8 @@ function updateFar(dist, on, sunPos) {
   }
   lab('mwmark', 'Milky Way', 'sun', new THREE.Vector3(0, 0, 0), 14, -8, on && dist > 520 && dist < 4e4);
   lab('lgyou', 'Local Group · you are here', 'sun', new THREE.Vector3(0, 0, 0), 14, 12, on && dist >= 4e4);
-  const showA = on && dist > 900 && dist < 2.5e4;
-  FAR.arrowM31.visible = showA; FAR.arrowLG.visible = on && dist > 900 && dist < 6e5;
+  const calm = TOUR.active && TOUR.chapter && TOUR.chapter.hideArrows, showA = !calm && on && dist > 900 && dist < 2.5e4;
+  FAR.arrowM31.visible = showA; FAR.arrowLG.visible = !calm && on && dist > 900 && dist < 6e5;
   if (FAR.m31) { const dir = FAR.m31.clone().normalize(), from = FAR.m31.clone().sub(dir.clone().multiplyScalar(dist * 0.03)), to = FAR.m31.clone().sub(dir.clone().multiplyScalar(dist * 0.14)); setArrow(FAR.arrowM31, from, to, dist * 0.012); lab('m31arrow', 'approaching at 110 km/s · merger in ~4–5 Gyr', 'drift', from.clone().add(to).multiplyScalar(0.5), 8, 12, showA && dist < 1e4); }
   { const d = new THREE.Vector3(...lbToFrame(LANIAKEA_INFO.lgL, LANIAKEA_INFO.lgB, 1)).normalize(), len = Math.max(dist * 0.22, 600), to = d.clone().multiplyScalar(len); setArrow(FAR.arrowLG, new THREE.Vector3(), to, len * 0.05); lab('lgvel', `Local Group → ${LANIAKEA_INFO.lgVelKms} km/s toward the Great Attractor region`, 'drift', to, 8, -6, on && dist > 1500 && dist < 4e5); }
   // ---- Laniakea
@@ -4187,7 +4288,7 @@ function mergeTick(dt, now) {
   for (const g of MG.glow) g.material.color.setRGB(0.80 + 0.2 * age, 0.88 - 0.1 * age, 1.0 - 0.45 * age);
   const sp = new THREE.Vector3(st.pos[st.sunIdx * 3], st.pos[st.sunIdx * 3 + 1], st.pos[st.sunIdx * 3 + 2]), rs = Math.max(0.5, dist * 0.012);
   MG.sunRing.position.copy(sp); MG.sunRing.scale.setScalar(rs * 2.2); MG.sunDot.position.copy(sp); MG.sunDot.scale.setScalar(rs * 3);
-  MG.pts.material.uniforms.uK.value = Math.max(1.4, Math.min(8, 1.0 + 55 / Math.sqrt(Math.max(30, dist)))); MG.pts.material.uniforms.uAlpha.value = Math.min(0.7, 0.25 + 45 / Math.max(90, dist));
+  const boost = TOUR.active ? 1.2 : 1; MG.pts.material.uniforms.uK.value = boost * Math.max(1.4, Math.min(8, 1.0 + 55 / Math.sqrt(Math.max(30, dist)))); MG.pts.material.uniforms.uAlpha.value = (TOUR.active ? 1.05 : 1) * Math.min(0.7, 0.25 + 45 / Math.max(90, dist));
   mgFrameNow(false);
   if (MG.auto && !GV.tween) { const F = MG.frame, k = 1 - Math.exp(-dt / 0.35); GV.tx += (F.cx - GV.tx) * k; GV.ty += (F.cy - GV.ty) * k; GV.tz += (F.cz - GV.tz) * k; GV.dist *= Math.pow(F.dist / GV.dist, k); }
   const tM = st.k * MG.orb.dtMyr;
@@ -5000,7 +5101,7 @@ function wire_timeline() {
     TL.galHover = txt; TL.galHoverX = e.clientX - wrap.getBoundingClientRect().left;
   };
   wrap.addEventListener('pointerdown', e => {
-    wrap.setPointerCapture(e.pointerId); tourCancel();
+    wrap.setPointerCapture(e.pointerId); tourInteraction();
     if (stripMode()) { d = { gal: true }; stripSet(galStripAt(e.clientX)); return; }
     d = { x: e.clientX, moved: 0, t: S.t };
   });
@@ -5218,6 +5319,13 @@ function wire_keys() {
     const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
+    if (TOUR.active && k === 'Escape') { e.preventDefault(); if ($('tourChapters').classList.contains('open')) $('tourChapters').classList.remove('open'); else tourExit(); return; }
+    if (TOUR.active && TOUR.state !== 'exploring') {
+      if (k === ' ') { e.preventDefault(); $('tourPlay').click(); }
+      else if (k === 'ArrowLeft') { e.preventDefault(); $('tourPrev').click(); }
+      else if (k === 'ArrowRight') { e.preventDefault(); $('tourNext').click(); }
+      return;
+    }
     if (k === ' ') { e.preventDefault(); togglePlay(); }
     else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); const s = k === 'ArrowLeft' ? -1 : 1; e.shiftKey ? stepTime('1mo', s) : stepTime('1d', s); }
     else if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); const s = k === 'ArrowDown' ? -1 : 1; e.shiftKey ? stepTime('1y', s) : stepTime('1h', s); }
@@ -5227,7 +5335,7 @@ function wire_keys() {
     else if (k === 'g' || k === 'G' || k === '?') $('btnGuide').click();
     else if (k === 'a' || k === 'A') panBy(40, 0); else if (k === 'd' || k === 'D') panBy(-40, 0); else if (k === 'w' || k === 'W') panBy(0, 40); else if (k === 's' || k === 'S') panBy(0, -40);
     else if (k === 'c' || k === 'C') recenterView(); else if (k === 'm' || k === 'M') setPanMode(!NAV.pan);
-    else if (k === 'Escape') { document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); closePops(); tourCancel(); }
+    else if (k === 'Escape') { document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); closePops(); if (TOUR.active) tourExit(); }
   });
 }
 
@@ -5259,10 +5367,10 @@ function openHubble(i) {
 }
 // ===== boot =====
 async function bootUI() {
-  const tb = $('topbar'), setTop = () => document.documentElement.style.setProperty('--top', Math.round(tb.getBoundingClientRect().bottom) + 'px');
+  const tb = $('topbar'), setTop = () => { const b = Math.round(tb.getBoundingClientRect().bottom); if (b > 0) document.documentElement.style.setProperty('--top', b + 'px'); }; // hidden bar (tour) must not collapse it to 0
   new ResizeObserver(setTop).observe(tb); setTop();
   const dk = $('dock'), setDock = () => document.documentElement.style.setProperty('--dock', Math.round(dk.getBoundingClientRect().height) + 'px'); new ResizeObserver(setDock).observe(dk); setDock();
-  wire_galaxy(); wire_helix(); wire_picker(); wire_pops(); wire_events(); wire_search(); wire_toggles(); wire_timeline(); wire_keys(); wire_guide(); wire_nav(); lifeBarSetup(); mgSyncUI();
+  wire_galaxy(); wire_helix(); wire_picker(); wire_pops(); wire_events(); wire_search(); wire_toggles(); wire_timeline(); wire_keys(); wire_guide(); wire_nav(); wire_tour(); lifeBarSetup(); mgSyncUI();
   markView(); syncPlayUI(); syncGalUI();
 }
 
@@ -5447,7 +5555,7 @@ function guideRender(force) {
   document.documentElement.style.setProperty('--gdh', (on ? $('guide').offsetHeight + 8 : 0) + 'px');
   if (m.key !== GD.key) { GD.key = m.key; if (GD.voice) { clearTimeout(GD.speakT); GD.speakT = setTimeout(() => speakGuide(m), 900); } }
 }
-function speak(txt) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.rate = 1.0; u.pitch = 1; u.lang = I18N.speech[I18N.lang] || 'en-US'; speechSynthesis.speak(u); } catch (e) { } }
+function speak(txt) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.rate = 0.94; u.pitch = 1; u.lang = I18N.speech[I18N.lang] || 'en-US'; const lang = u.lang.slice(0, 2).toLowerCase(), voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang)); u.voice = voices.find(v => v.name === NARR.voiceName) || voices.find(v => v.default) || voices[0] || null; speechSynthesis.speak(u); } catch (e) { } }
 function speakGuide(m) {
   if (!GD.voice || !('speechSynthesis' in window)) return;
   const txt = plainText([m.title, ...m.paras.slice(0, 2)].join('. ')).slice(0, 700);
@@ -5547,12 +5655,412 @@ function wire_guide() {
   $('gdMin').addEventListener('click', () => { const m = !document.body.classList.contains('min'); setGuide(true, m); });
   $('gdVoice').addEventListener('click', () => setVoice(!GD.voice)); $('mmVoice').addEventListener('click', () => { setVoice(!GD.voice); closePops(); });
   $('mmLang').addEventListener('click', () => { cycleLang(); closePops(); });
-  $('mmStory').addEventListener('click', () => { closePops(); setVoice(true); setGuide(true, true); runTour(); });
+  $('mmStory').addEventListener('click', () => { closePops(); setVoice(false); setGuide(false); narrationSetEnabled(true); runTour(); });
   $('gdTips').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const a = GD.tipActs[+b.dataset.i]; if (a) { try { a(); } catch (er) { console.warn(er); } } });
   GD.voice = false; $('mmVoiceState').textContent = tr('off');
   let lg = null; try { lg = localStorage.getItem('ca.lang'); } catch (e) { } if (!lg) { const nl = (navigator.language || 'en').slice(0, 2); lg = I18N.langs[nl] ? nl : 'en'; } setLang(lg);
   initTips();
   setInterval(() => guideRender(false), 600);
+}
+
+// ===================== 56_narration.js — local chapter audio with a device-speech fallback =====================
+const NARR = {
+  manifest: null, loading: null, audio: null, chapter: null, token: 0,
+  enabled: true, captions: true, mode: 'audio', status: 'idle', error: '',
+  utterance: null, resolve: null, reject: null, voices: [], voiceName: '',
+};
+try { NARR.enabled = localStorage.getItem('ca.narration') !== '0'; NARR.captions = localStorage.getItem('ca.captions') !== '0'; NARR.voiceName = localStorage.getItem('ca.voiceName') || ''; } catch (e) { }
+function narrationInit() {
+  if (NARR.audio) return;
+  NARR.audio = new Audio(); NARR.audio.preload = 'none';
+  NARR.audio.addEventListener('ended', () => narrationFinish(false));
+  NARR.audio.addEventListener('error', () => narrationFinish(true, 'Audio could not be loaded.'));
+  if ('speechSynthesis' in window) {
+    const load = () => { NARR.voices = speechSynthesis.getVoices(); narrationVoiceOptions(); };
+    load(); speechSynthesis.addEventListener('voiceschanged', load);
+  }
+}
+async function narrationManifest() {
+  if (NARR.manifest) return NARR.manifest;
+  if (!NARR.loading) NARR.loading = fetch('narration/manifest.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('Narration manifest unavailable'); return r.json(); }).then(m => { NARR.manifest = m; return m; }).catch(e => { NARR.loading = null; throw e; });
+  return NARR.loading;
+}
+function narrationChapter(id) {
+  const lang = I18N.lang === 'en' ? 'en' : null, pack = lang && NARR.manifest && NARR.manifest.languages[lang];
+  return pack && pack.chapters[id] ? pack.chapters[id] : null;
+}
+function narrationVoiceOptions() {
+  const sel = $('tourVoice'); if (!sel) return;
+  const lang = I18N.speech[I18N.lang] || 'en-US', prefix = lang.slice(0, 2).toLowerCase();
+  const voices = NARR.voices.filter(v => v.lang.toLowerCase().startsWith(prefix));
+  sel.innerHTML = '<option value="">Best available device voice</option>' + voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} · ${esc(v.lang)}</option>`).join('');
+  sel.value = voices.some(v => v.name === NARR.voiceName) ? NARR.voiceName : '';
+}
+function narrationSpeakFallback(text, token) {
+  return new Promise((resolve, reject) => {
+    if (!('speechSynthesis' in window)) { resolve(); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text), lang = I18N.speech[I18N.lang] || 'en-US';
+    const candidates = NARR.voices.filter(v => v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+    u.voice = candidates.find(v => v.name === NARR.voiceName) || candidates.find(v => v.default) || candidates[0] || null;
+    if (u.voice) u.lang = u.voice.lang; else u.lang = lang;
+    u.rate = 0.94; u.pitch = 1;
+    NARR.utterance = u; NARR.resolve = resolve; NARR.reject = reject;
+    u.onend = () => narrationFinish(false); u.onerror = e => narrationFinish(true, e.error === 'canceled' || e.error === 'interrupted' ? '' : 'Device narration failed.');
+    speechSynthesis.speak(u);
+  });
+}
+async function narrationPlay(id, text) {
+  narrationInit(); narrationStop(); const token = ++NARR.token;
+  NARR.chapter = id; NARR.status = 'loading'; NARR.error = ''; narrationStatus();
+  if (!NARR.enabled) { NARR.status = 'muted'; narrationStatus(); return; }
+  let chapter = null;
+  try { await narrationManifest(); chapter = narrationChapter(id); } catch (e) { }
+  if (token !== NARR.token) return;
+  if (chapter) {
+    try {
+      NARR.mode = 'audio'; NARR.audio.src = chapter.url; NARR.audio.preload = 'auto'; NARR.audio.load();
+      await new Promise((resolve, reject) => {
+        const done = () => { cleanup(); resolve(); }, fail = () => { cleanup(); reject(new Error('audio load')); };
+        const cleanup = () => { NARR.audio.removeEventListener('canplay', done); NARR.audio.removeEventListener('error', fail); };
+        NARR.audio.addEventListener('canplay', done, { once: true }); NARR.audio.addEventListener('error', fail, { once: true });
+        if (NARR.audio.readyState >= 3) done();
+      });
+      if (token !== NARR.token) return;
+      await NARR.audio.play(); NARR.status = 'playing'; narrationStatus();
+      await new Promise(resolve => { NARR.resolve = resolve; if (NARR.audio.ended) { NARR.resolve = null; resolve(true); } });
+      return;
+    } catch (e) { if (token !== NARR.token) return; }
+  }
+  NARR.mode = 'browser'; NARR.status = 'playing'; NARR.error = chapter ? 'Using device narration.' : I18N.lang === 'en' ? 'Using device narration; prerecorded audio is unavailable.' : 'Using your device voice for this language.'; narrationStatus();
+  await narrationSpeakFallback(text, token);
+}
+function narrationFinish(failed, message = '') {
+  const resolve = NARR.resolve; NARR.resolve = NARR.reject = null; NARR.utterance = null;
+  if (failed && message) { NARR.error = message; NARR.status = 'error'; }
+  else if (NARR.status !== 'paused') NARR.status = 'ended';
+  narrationStatus(); if (resolve) resolve(!failed);
+}
+function narrationPause() {
+  if (!NARR.enabled) return;
+  if (NARR.mode === 'audio' && NARR.audio && !NARR.audio.paused) NARR.audio.pause();
+  else if (NARR.mode === 'browser' && 'speechSynthesis' in window) speechSynthesis.pause();
+  NARR.status = 'paused'; narrationStatus();
+}
+function narrationResume() {
+  if (!NARR.enabled) return;
+  if (NARR.mode === 'audio' && NARR.audio && NARR.audio.src) NARR.audio.play().catch(() => { NARR.status = 'error'; narrationStatus(); });
+  else if (NARR.mode === 'browser' && 'speechSynthesis' in window) speechSynthesis.resume();
+  NARR.status = 'playing'; narrationStatus();
+}
+function narrationStop() {
+  NARR.token++;
+  if (NARR.audio) { NARR.audio.pause(); NARR.audio.removeAttribute('src'); NARR.audio.load(); }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const resolve = NARR.resolve; NARR.resolve = NARR.reject = null; NARR.utterance = null;
+  if (resolve) resolve(false); NARR.status = 'idle'; narrationStatus();
+}
+function narrationSetEnabled(on) {
+  NARR.enabled = !!on; try { localStorage.setItem('ca.narration', on ? '1' : '0'); } catch (e) { }
+  if (!on) narrationPause(); else narrationStatus();
+}
+function narrationSetCaptions(on) { NARR.captions = !!on; try { localStorage.setItem('ca.captions', on ? '1' : '0'); } catch (e) { } document.body.classList.toggle('no-captions', !on); }
+function narrationStatus() {
+  const b = $('tourMute'); if (b) { b.textContent = NARR.enabled ? '🔊' : '🔇'; b.setAttribute('aria-label', NARR.enabled ? 'Mute narration' : 'Enable narration'); b.setAttribute('aria-pressed', String(!NARR.enabled)); }
+  const c = $('tourCaptions'); if (c) { c.classList.toggle('on', NARR.captions); c.setAttribute('aria-pressed', String(NARR.captions)); }
+  const s = $('tourAudioStatus'); if (s) s.textContent = NARR.status === 'loading' ? 'Loading narration…' : NARR.error || (NARR.mode === 'audio' && NARR.status === 'playing' ? 'Prerecorded narration' : NARR.mode === 'browser' && NARR.status === 'playing' ? 'Device narration' : '');
+}
+
+// ===================== 57_tour.js — declarative, interruptible planetarium chapters =====================
+const TOUR = { active: false, state: 'idle', index: 0, token: 0, snapshot: null, chapter: null, wait: null, visited: new Set(), reduced: matchMedia('(prefers-reduced-motion: reduce)').matches };
+const TOUR_CHAPTERS = [
+  { id: 'welcome', title: 'Welcome, space explorer!', eyebrow: 'Your planetarium, at your pace', text: 'This is your Universe to explore. Drag to look around, scroll or pinch to move closer, and choose Explore here whenever you want to take control. We will start at your own sky, visit Earth and its Moon, travel past the planets, and finish among the galaxies. You can pause, replay, or pick a chapter at any time.', action: 'Start exploring', setup: () => { tourSystem(); tourCam({ focus: 'Sun', yaw: 0.55, pitch: 0.42, dist: 175 * tourBack() }); }, tick: dt => { CAM.yaw += tourDrift(0.035) * dt; } },
+  { id: 'place-time', title: 'Your place. Your moment.', eyebrow: 'Every sky begins somewhere', text: 'Choose your town or any place on Earth. The orange marker shows where you are, and the clock tells the time there. You can travel to a birthday, a historic eclipse, or far into the future. Move the timeline slowly to see what changes, and share your exact view with a friend.', action: 'Explore time and place', legend: [['#ffb454', 'Orange marker', 'Your chosen place on Earth'], ['#6ad1ff', 'Blue edge', 'Daylight on our planet'], ['#ffffff', 'Tiny lights', 'City lights on the night side']], setup: () => { tourSystem(); selectBody('Earth'); updateScene(ST, worldPos('Earth', ST)); const up = OB.Earth.up || [0, 0, 1]; tourCam({ focus: 'Earth', yaw: Math.atan2(up[0], up[2]), pitch: Math.asin(clamp(up[1], -1, 1)) * 0.8, dist: rVis('Earth') * 4.2 * tourBack(0.8) }); tourPlayClock(600); }, tick: dt => { CAM.yaw += tourDrift(0.012) * dt; } },
+  { id: 'solar-system', title: 'Meet our Solar System', eyebrow: 'A family of worlds, moving together', text: 'The Sun sits near the middle, and the planets travel around it. Their paths are tilted by small amounts, so this is a three-dimensional family—not a flat disk. The colored rings show where each planet travels. Choose any world to visit it, or play time slowly to watch the smaller worlds move around the Sun.', action: 'Explore the Solar System', legend: [['#ffb454', 'Sun', 'Our star and the center of this view'], ['#6ad1ff', 'Colored rings', 'Each planet’s path around the Sun'], ['#ffffff', 'Small worlds', 'Planets are enlarged so you can find them']], setup: () => { tourSystem(); S.tg.trails = false; S.tg.orbits = true; tourCam({ focus: 'Sun', yaw: 0.72, pitch: 0.22, dist: 120 * tourBack() }); tourPlayClock(172800); }, tick: (dt, t) => { CAM.yaw += tourDrift(0.07) * dt; if (!TOUR.reduced) CAM.pitch = 0.45 - 0.23 * Math.cos(t * 0.22); } },
+  { id: 'earth-sky', title: 'Look up from your own backyard', eyebrow: 'Your place changes what you see', text: 'This is the sky above your chosen place, at the moment on the clock. The Sun and Moon move across the sky as Earth turns. Drag slowly to look around, or use the Sun and Moon buttons to find them. The stars are far beyond the planets, and the constellations help us remember their patterns.', action: 'Explore my sky', legend: [['#ffd27a', 'Sun and Moon', 'Use the aim buttons to find them'], ['#a9c4ff', 'Stars', 'Distant suns in the night sky'], ['#6fa8ff', 'Constellations', 'Patterns we use to remember the stars']], setup: () => { setHelix(false, { noFly: true }); S.t = tourEvening(S.t); ST = computeState(S.t); S.tg.constellations = true; S.tg.labels = true; SKY.aimed = true; setView('sky', { tour: true }); SKY.needAim = false; updateSky(ST); tourAimSky(); tourPlayClock(60); }, tick: dt => { SKY.az = (SKY.az + tourDrift(0.25) * dt) % 360; } },
+  { id: 'eclipses-weather', title: 'When shadows put on a show', eyebrow: 'Earth, Moon, and eclipses', text: 'The Moon travels around Earth, and sometimes their shadows line up. The Moon can shade part of Earth, or Earth can shade the Moon. Here, the two worlds are shown at their real distance. Use the eclipse finder to jump to an alignment, then watch the shadow move. Weather and clouds come from real data, not guesses.', action: 'Explore Earth and Moon', legend: [['#6ad1ff', 'Earth', 'Our home, with clouds and oceans'], ['#d8d8d8', 'Moon', 'Earth’s companion, about 30 Earth-widths away'], ['#ffb454', 'Orange marker', 'Your chosen place on Earth']], noPlanetOrbits: true, setup: () => { document.body.classList.add('tour-marksonly'); setHelix(false, { noFly: true }); setView('earthmoon', { noFly: true, tour: true }); setScale(true); S.tg.orbits = true; S.tg.moons = true; tourEarthMoon(); tourPlayClock(900); }, tick: () => { CAM.offset = v3.mul(tourMoonVec(), 0.5); }, marks: () => tourEarthMoonMarks() },
+  { id: 'worlds', title: 'Jupiter and its dancing moons', eyebrow: 'A small system inside a bigger one', text: 'Jupiter has a family of moons. The four bright ones are Io, Europa, Ganymede, and Callisto. Watch them travel slowly around the giant planet. Sometimes a moon blocks sunlight and makes a small shadow on Jupiter. Choose another world whenever you want to compare rings, moons, colors, and days.', action: 'Explore Jupiter', legend: [['#e8c79c', 'Jupiter', 'The largest planet in our Solar System'], ['#ffffff', 'Four bright moons', 'Io, Europa, Ganymede, and Callisto'], ['#8b97ae', 'Thin rings', 'The moons’ paths around Jupiter']], noPlanetOrbits: true, setup: () => { document.body.classList.add('tour-marksonly'); tourSystem(); setView('planet', { noFly: true, tour: true }); S.tg.orbits = true; S.tg.moons = true; selectBody('Jupiter'); tourJupiter(); tourPlayClock(15); }, marks: () => tourJupiterMarks() },
+  { id: 'stars-galaxy', title: 'Our Sun’s path through the Milky Way', eyebrow: 'Read the lines, then follow the Sun', text: 'The Milky Way is our galaxy, and the yellow ring marks our Sun. Blue and gold curves show the Sun’s path before and after today. The thin circles are distance markers, like a map’s scale. The glowing arms contain many stars. Play slowly to follow the Sun, or turn on the galactic helix to see why its path never quite closes.', action: 'Explore the Milky Way', legend: [['#ffe9a8', 'Yellow ring', 'Our Sun right now', 'ring'], ['#6ad1ff', 'Blue path', 'The last 115 million years', 'line'], ['#ffb454', 'Gold path', 'The next 115 million years', 'line'], ['#6f8fc4', 'Thin circles', '16, 33 and 49 thousand light-years from the center', 'ring']], setup: () => { setHelix(false, { noFly: true }); setView('galaxy', { noIntro: true, tour: true }); S.tg.bloom = false; document.body.classList.add('tour-rings'); tourMilkyWay(); }, tick: dt => { GV.yaw += tourDrift(0.015) * dt; tourPathWindow(115); }, marks: () => tourSunMarks() },
+  { id: 'neighbourhood', title: 'Meet our galaxy neighbours', eyebrow: 'The Local Group, with room to explore', text: 'Our Milky Way is one galaxy among many. Andromeda is the large neighbour moving slowly toward us, and Triangulum is another spiral nearby. Smaller dwarf galaxies travel with them. Drag to see that these are three-dimensional groups, not flat pictures. Purple labels elsewhere in the Atlas open real Hubble photographs.', action: 'Explore the Local Group', legend: [['#cfe0ff', 'Milky Way', 'Our home galaxy'], ['#ffe2b8', 'Andromeda', 'Our large neighbouring spiral'], ['#bfd6ff', 'Triangulum', 'The third large spiral in our group']], hideArrows: true, setup: () => { setView('galaxy', { noIntro: true, tour: true }); document.body.classList.add('tour-marksonly'); tourNeighbours(); }, tick: (dt, t) => { GV.yaw = TS.yaw0 + tourDrift(0.1) * Math.sin(t * 0.16); }, marks: () => tourNeighbourMarks() },
+  { id: 'collision', title: 'When two galaxies dance', eyebrow: 'A slow encounter, billions of years ahead', text: 'Far in the future, the Milky Way and Andromeda may pass close and eventually join. Their stars rarely hit each other; gravity changes their paths instead. Watch the galaxies stretch into long tails, then settle into a new shape. Blue-white knots show where this simple model imagines new stars forming.', action: 'Explore the collision', legend: [['#cfe0ff', 'Two galaxies', 'The Milky Way and Andromeda'], ['#a8d4ff', 'Blue-white knots', 'Possible bursts of new stars'], ['#ffe9a8', 'Yellow ring', 'A test star on the Sun’s path']], hold: 37000, setup: () => { setView('galaxy', { noIntro: true, tour: true }); galScaleTo('merge'); GV.tween = null; TS.yaw0 = mgYaw(); GV.yaw = TS.yaw0; GV.playing = false; MG.auto = false; if (MG.ev) GV.mt = MG.ev.first - 1100; syncPlayUI(); }, tick: (dt, t) => tourCollisionTick(dt, t) },
+  { id: 'sun-life', title: 'Watch the Sun grow older', eyebrow: 'A star’s life, from birth to white dwarf', text: 'The Sun is a star with a life story. It slowly gets brighter, then grows into a red giant. The green ring marks the zone where a planet could have liquid water. Watch Earth warm and lose its oceans before the Sun sheds its outer layers and leaves a tiny white dwarf. The planets and distances are enlarged so you can follow the story.', action: 'Explore the Sun’s life', legend: [['#ffb454', 'Changing star', 'The Sun through its life'], ['#3ddc84', 'Green ring', 'The habitable zone'], ['#6ad1ff', 'Earth', 'Watch its oceans and temperature change']], hold: 36000, setup: () => { if (GV.merge) exitMerge(); setView('system', { noFly: true, tour: true }); setLife(true); LIFE.tween = null; LIFE.playing = false; LIFE.u = 0.17; LIFE.yaw = 0.5; LIFE.pitch = 0.45; LIFE.dist = 3.4 * tourBack(0.8); syncPlayUI(); }, tick: (dt, t) => tourSunTick(dt, t) },
+  { id: 'finish', title: 'Where will you explore next?', eyebrow: 'Every world is waiting for you', text: 'You have travelled from your own sky to the edge of our galaxy neighbourhood. Now choose your own adventure. The buttons at the bottom move from your sky, to Earth and Moon, to individual worlds, the Solar System, and the Galaxy. Open Chapters to revisit a favorite, or choose Explore here and follow your curiosity.', action: 'Start my adventure', setup: () => { setLife(false); tourSystem(); tourCam({ focus: 'Sun', yaw: 0.55, pitch: 0.5, dist: 175 * tourBack() }); tourPlayClock(172800); }, tick: dt => { CAM.yaw += tourDrift(0.05) * dt; } },
+];
+function tourSystem() { if (LIFE.on) setLife(false); if (GV.merge) exitMerge(); if (S.cmp) setCompare(false); setHelix(false, { noFly: true }); setView('system', { noFly: true, tour: true }); setScale(false); S.playing = false; syncPlayUI(); }
+function tourFade(on) { const f = $('fade'); if (f) f.style.opacity = on ? 1 : 0; }
+function tourSnapshot() {
+  return {
+    S: JSON.parse(JSON.stringify(S)), CAM: JSON.parse(JSON.stringify({ yaw: CAM.yaw, pitch: CAM.pitch, dist: CAM.dist, offset: CAM.offset, focus: CAM.focus })),
+    GV: JSON.parse(JSON.stringify({ gt: GV.gt, playing: GV.playing, speed: GV.speed, drift: GV.drift, vex: GV.vex, dscale: GV.dscale, art: GV.art, gaia: GV.gaia, ob: GV.ob, follow: GV.follow, yaw: GV.yaw, pitch: GV.pitch, dist: GV.dist, tx: GV.tx, ty: GV.ty, tz: GV.tz, merge: GV.merge, mt: GV.mt })),
+    LIFE: JSON.parse(JSON.stringify({ on: LIFE.on, playing: LIFE.playing, speed: LIFE.speed, u: LIFE.u, yaw: LIFE.yaw, pitch: LIFE.pitch, dist: LIFE.dist, tx: LIFE.tx, ty: LIFE.ty, tz: LIFE.tz })),
+    HX: { on: HX.on, span: HX.span, K: HX.K }, SKY: { az: SKY.az, alt: SKY.alt, fov: SKY.fov, aimed: SKY.aimed }, cmp: S.cmp, cmpX: S.cmpX, cmpView: S.cmpView,
+    body: document.body.className, guide: document.body.classList.contains('guide'), min: document.body.classList.contains('min'),
+  };
+}
+function tourRestore() {
+  const q = TOUR.snapshot; if (!q) return;
+  narrationStop(); tourSceneReset(); if (LIFE.on) setLife(false); if (GV.merge) exitMerge(); if (S.cmp) setCompare(false);
+  Object.assign(S, q.S); Object.assign(SKY, q.SKY); Object.assign(CAM, q.CAM); CAM.tween = null; CAM.from = null; CAM.blend = 1;
+  Object.assign(GV, q.GV); GV.tween = null; Object.assign(LIFE, q.LIFE); LIFE.tween = null;
+  HX.on = q.HX.on; HX.span = q.HX.span; HX.K = q.HX.K; document.body.classList.toggle('hx', HX.on);
+  S.cmp = false; setView(q.S.view, { noFly: true, noIntro: true, tour: true });
+  if (q.GV.merge) { GV.merge = true; document.body.classList.add('mg'); }
+  if (q.LIFE.on) { LIFE.on = true; document.body.classList.add('life'); lifeBarSetup(); }
+  if (HX.on) setHelix(true, { noFly: true, noPlay: true });
+  if (q.cmp) setCompare(true);
+  document.body.className = q.body; document.body.classList.remove('touring'); document.body.dataset.view = S.view;
+  setGuide(q.guide, q.min); markView(); updateSkyUI(); syncGalUI(); syncPlayUI(); syncFov(); guideRender(true);
+  TOUR.snapshot = null;
+}
+function tourSetState(state) {
+  TOUR.state = state; document.body.classList.toggle('tour-paused', state === 'paused' || state === 'exploring');
+  $('tourPlay').textContent = state === 'playing' || state === 'entering' ? '⏸' : '▶';
+  $('tourPlay').setAttribute('aria-label', state === 'playing' || state === 'entering' ? 'Pause tour' : 'Resume tour');
+  $('tourResume').style.display = state === 'paused' || state === 'exploring' ? '' : 'none';
+  $('tourResumeTop').style.display = state === 'exploring' ? '' : 'none';
+  $('tourExplore').style.display = state === 'exploring' ? 'none' : '';
+  $('tourHint').textContent = state === 'exploring' ? 'You have control. Resume when you are ready.' : state === 'paused' ? 'Paused. Explore this scene or resume the story.' : 'Drag the scene to pause and explore.';
+}
+function tourRender() {
+  const c = TOUR_CHAPTERS[TOUR.index]; TOUR.chapter = c;
+  $('tourEyebrow').textContent = c.eyebrow; $('tourTitle').textContent = c.title; $('tourText').textContent = c.text;
+  $('tourLegend').innerHTML = c.legend ? '<b>READ THE SCENE</b>' + c.legend.map(x => `<div><i class="${x[3] || ''}" style="--marker:${x[0]}"></i><span><strong>${esc(x[1])}</strong><small>${esc(x[2])}</small></span></div>`).join('') : '';
+  $('tourLegend').style.display = c.legend ? '' : 'none';
+  $('tourCount').textContent = `${TOUR.index + 1} / ${TOUR_CHAPTERS.length}`;
+  $('tourProgress').style.width = `${(TOUR.index + 1) / TOUR_CHAPTERS.length * 100}%`;
+  $('tourExplore').textContent = c.action; $('tourPrev').disabled = TOUR.index === 0; $('tourNext').textContent = TOUR.index === TOUR_CHAPTERS.length - 1 ? 'Finish' : 'Next';
+  document.body.classList.toggle('no-captions', !NARR.captions);
+  document.querySelectorAll('#tourChapterList button').forEach((b, i) => { b.classList.toggle('on', i === TOUR.index); b.classList.toggle('visited', TOUR.visited.has(TOUR_CHAPTERS[i].id)); b.setAttribute('aria-current', i === TOUR.index ? 'step' : 'false'); });
+}
+async function tourGo(index) {
+  if (!TOUR.active) return; const token = ++TOUR.token;
+  narrationStop(); if (TOUR.wait) { TOUR.wait(); TOUR.wait = null; }
+  TOUR.index = clamp(index, 0, TOUR_CHAPTERS.length - 1); const c = TOUR_CHAPTERS[TOUR.index];
+  tourSetState('entering'); tourRender(); closePops(); $('tourChapters').classList.remove('open');
+  tourFade(true); await new Promise(r => setTimeout(r, TOUR.reduced ? 0 : 420)); if (token !== TOUR.token) return;
+  try { tourSceneReset(); tourClock(); c.setup(); if (c.tick) c.tick(0, 0); } catch (e) { console.warn('tour chapter', e); }
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); if (token !== TOUR.token) return;
+  tourFade(false); TS.view = S.view;
+  TOUR.visited.add(c.id); tourSetState('playing'); tourRender();
+  const words = c.text.split(/\s+/).length, minimumHold = tourWait(Math.max(c.hold || 8000, NARR.enabled ? 0 : words * 270));
+  const playback = narrationPlay(c.id, `${c.title}. ${c.text}`);
+  await Promise.all([playback, minimumHold]);
+  if (token !== TOUR.token || !TOUR.active) return;
+  if (TOUR.state !== 'playing') return;
+  if (TOUR.index < TOUR_CHAPTERS.length - 1) tourGo(TOUR.index + 1); else { tourSetState('paused'); $('tourHint').textContent = 'Tour complete. Choose a chapter or start exploring.'; }
+}
+function tourLanguageRefresh() {
+  if (!TOUR.active) return;
+  const c = TOUR_CHAPTERS[TOUR.index]; $('tourText').textContent = c.text; narrationVoiceOptions();
+  if (TOUR.state === 'playing') tourGo(TOUR.index);
+}
+function tourWait(ms) {
+  const token = TOUR.token; return new Promise(resolve => { let done = false; const finish = () => { if (!done) { done = true; TOUR.wait = null; resolve(); } }; TOUR.wait = finish; const start = performance.now(); const check = () => { if (done) return; if (token !== TOUR.token || performance.now() - start >= ms) finish(); else setTimeout(check, 100); }; check(); });
+}
+function tourStart(index = 0) {
+  if (TOUR.active) { tourExit(); return; }
+  TOUR.snapshot = tourSnapshot(); TOUR.active = true; TOUR.token++; TOUR.visited = new Set(); document.body.classList.add('touring'); $('tour').style.display = 'block'; $('btnTour').classList.add('on'); $('bars').style.display = 'none';
+  ptrs.clear(); dragInfo = null; pinch0 = null;
+  narrationInit(); narrationSetCaptions(NARR.captions); tourGo(index);
+}
+function tourPause(explore = false) {
+  if (!TOUR.active || TOUR.state === 'exploring' || TOUR.state === 'entering') return;
+  TOUR.token++; narrationPause(); if (TOUR.wait) { TOUR.wait(); TOUR.wait = null; }
+  S.playing = false; GV.playing = false; LIFE.playing = false; syncPlayUI(); tourSetState(explore ? 'exploring' : 'paused');
+}
+function tourResume() { if (!TOUR.active) return; document.body.classList.remove('tour-explore'); tourGo(TOUR.index); }
+function tourExplore() { if (!TOUR.active) return; tourPause(true); document.body.classList.add('tour-explore'); tourHandOver(); $('tourHint').textContent = 'Explore freely. Resume tour is above the dock.'; }
+function tourExit() {
+  if (!TOUR.active) return; TOUR.active = false; TOUR.token++; narrationStop(); tourFade(false); if (TOUR.wait) { TOUR.wait(); TOUR.wait = null; }
+  document.body.classList.remove('touring', 'tour-paused', 'tour-explore', 'no-captions'); $('tour').style.display = 'none'; $('tourChapters').classList.remove('open'); $('btnTour').classList.remove('on'); tourRestore(); TOUR.state = 'idle';
+}
+function tourCancel() { if (TOUR.active && TOUR.state === 'playing') tourPause(true); }
+function tourInteraction() { if (TOUR.active && TOUR.state === 'playing') tourExplore(); }
+function tourDirectory() {
+  const box = $('tourChapterList'); box.innerHTML = TOUR_CHAPTERS.map((c, i) => `<button data-chapter="${i}"><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(c.title)}</b><small>${esc(c.eyebrow)}</small></button>`).join('');
+  box.addEventListener('click', e => { const b = e.target.closest('[data-chapter]'); if (b) tourGo(+b.dataset.chapter); });
+}
+function wire_tour() {
+  tourDirectory();
+  $('tourPlay').addEventListener('click', () => TOUR.state === 'playing' || TOUR.state === 'entering' ? tourPause() : tourResume());
+  $('tourResume').addEventListener('click', tourResume); $('tourResumeTop').addEventListener('click', tourResume); $('tourExplore').addEventListener('click', tourExplore);
+  $('tourPrev').addEventListener('click', () => tourGo(TOUR.index - 1)); $('tourNext').addEventListener('click', () => TOUR.index === TOUR_CHAPTERS.length - 1 ? tourExplore() : tourGo(TOUR.index + 1));
+  $('tourExit').addEventListener('click', tourExit); $('tourReplay').addEventListener('click', () => tourGo(TOUR.index));
+  $('tourChaptersBtn').addEventListener('click', () => { const open = !$('tourChapters').classList.contains('open'); $('tourChapters').classList.toggle('open', open); $('tourChaptersBtn').setAttribute('aria-expanded', String(open)); });
+  $('tourMute').addEventListener('click', () => { const enable = !NARR.enabled; narrationSetEnabled(enable); if (enable && TOUR.active) tourGo(TOUR.index); });
+  $('tourCaptions').addEventListener('click', () => narrationSetCaptions(!NARR.captions));
+  $('tourTranscript').addEventListener('click', () => { $('tourText').hidden = !$('tourText').hidden; $('tourTranscript').classList.toggle('on', !$('tourText').hidden); });
+  $('tourVoice').addEventListener('pointerdown', () => { $('tourVoice').style.cssText = 'max-width:220px;width:220px;opacity:1;pointer-events:auto;height:36px;background:#0b1322;border:1px solid #ffffff33;border-radius:8px;padding:0 6px'; });
+  $('tourVoice').addEventListener('blur', () => { $('tourVoice').style.cssText = ''; });
+  $('tourVoice').addEventListener('change', e => { NARR.voiceName = e.target.value; try { localStorage.setItem('ca.voiceName', NARR.voiceName); } catch (er) { } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && TOUR.active && TOUR.state === 'playing') tourPause(); });
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { TOUR.reduced = e.matches; });
+}
+
+// ===================== 58_tour_scenes.js — framing, motion scripts and on-screen markers for the tour chapters =====================
+// 57_tour.js decides WHAT each chapter is; this file decides how it is framed and how it moves.
+const TS = { t: 0, marks: [], yaw0: 0, stage: '' };
+const tourAspect = () => innerWidth / innerHeight;
+const tourDrift = rate => (TOUR.reduced ? 0 : rate);
+// distance multiplier for scenes composed for a landscape screen: portrait screens must stand further back
+const tourBack = (k = 0.9) => Math.max(1, k / tourAspect());
+const tourTanV = () => Math.tan(camera.fov * Math.PI / 360);
+function tourKey(keys, t) { // piecewise-linear [time, value] with eased segments
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const [a, x] = keys[i - 1], [b, y] = keys[i], k = (t - a) / (b - a); return x + (y - x) * k * k * (3 - 2 * k); }
+  return keys[keys.length - 1][1];
+}
+// choose the viewing direction, target and distance that spread the points widest while keeping all of them centred on screen
+function tourFit(points, margin = 1.35) {
+  const portrait = tourAspect() < 1, tv = tourTanV() * (portrait ? 0.36 : 0.46), th = tourTanV() * tourAspect() * (portrait ? 0.62 : 0.72);
+  let best = null;
+  for (let p = 0.3; p <= 1.2; p += 0.15) for (let y = 0; y < 6.28; y += 0.1) {
+    const r = new THREE.Vector3(Math.cos(y), 0, -Math.sin(y)), u = new THREE.Vector3(-Math.sin(p) * Math.sin(y), Math.cos(p), -Math.sin(p) * Math.cos(y)), f = new THREE.Vector3(Math.cos(p) * Math.sin(y), Math.sin(p), Math.cos(p) * Math.cos(y));
+    const c = new THREE.Box3().setFromPoints(points).getCenter(new THREE.Vector3());
+    const need = () => Math.max(...points.map(v => { const q = v.clone().sub(c); return q.dot(f) + margin * Math.max(Math.abs(q.dot(r)) / th, Math.abs(q.dot(u)) / tv); }));
+    const screen = d => points.map(v => { const q = v.clone().sub(c), z = d - q.dot(f); return [q.dot(r) / z, q.dot(u) / z]; });
+    let dist = need();
+    for (let pass = 0; pass < 12; pass++) { // slide the target until the projected group is centred, then refit the distance
+      const xy = screen(dist), mid = k => (Math.max(...xy.map(a => a[k])) + Math.min(...xy.map(a => a[k]))) / 2;
+      c.addScaledVector(r, mid(0) * dist * 0.5).addScaledVector(u, mid(1) * dist * 0.5); dist = need();
+    }
+    const xy = screen(dist); let score = 1;
+    for (let i = 0; i < xy.length; i++) for (let j = i + 1; j < xy.length; j++) score *= Math.hypot((xy[i][0] - xy[j][0]) / th, (xy[i][1] - xy[j][1]) / tv);
+    if (!best || score > best.score) best = { score, yaw: y, pitch: p, dist, center: c, up: u };
+  }
+  best.center.addScaledVector(best.up, -(portrait ? 0.07 : 0.17) * tourTanV() * best.dist); // lift the group clear of the caption
+  return best;
+}
+// place cameras instantly: the chapter change happens behind a fade, so nothing sweeps across the screen
+function tourCam(o) { CAM.tween = null; CAM.from = null; CAM.blend = 1; CAM.focus = o.focus; CAM.offset = o.offset || [0, 0, 0]; CAM.yaw = o.yaw; CAM.pitch = o.pitch; CAM.dist = o.dist; }
+function tourGal(o) { GV.tween = null; GV.follow = false; Object.assign(GV, o); syncGalUI(); }
+function tourClock() { // each chapter starts from the visitor's own moment; one chapter's fast clock must not leak into the next
+  const q = TOUR.snapshot; Object.assign(S.tg, q.S.tg); S.t = q.S.live ? Date.now() : q.S.t; S.live = false; S.playing = false; S.speed = 1; S.dir = 1; ST = computeState(S.t);
+}
+function tourPlayClock(speed) { S.live = false; S.playing = true; S.speed = speed; S.dir = 1; syncPlayUI(); }
+function tourPathWindow(span) { // show only the Sun's recent past and near future; the full ±650 Myr path reads as a tangle
+  if (!galPath) return;
+  if (!span) { galPath.geometry.setDrawRange(0, Infinity); galDots.geometry.setDrawRange(0, Infinity); return; }
+  const t = sunOrbit().t; let a = 0, b = t.length - 1; while (a < b && t[a] < GV.gt - span) a++; while (b > a && t[b] > GV.gt + span) b--;
+  galPath.geometry.setDrawRange(a, b - a + 1); galDots.geometry.setDrawRange(Math.ceil(a / 8), Math.max(0, Math.floor(b / 8) - Math.ceil(a / 8) + 1));
+}
+function tourStage(text) { if (text === TS.stage) return; TS.stage = text; const el = $('tourStage'); el.textContent = text; el.style.display = text ? 'block' : 'none'; }
+function tourSceneReset() {
+  TS.t = 0; TS.stacked = false; tourStage(''); tourPathWindow(0); document.body.classList.remove('tour-rings', 'tour-marksonly'); if (typeof MG !== 'undefined') MG.auto = true;
+  const box = $('tourMarks'); if (box) box.innerHTML = ''; TS.marks = [];
+}
+
+// hand the controls back: a speed the dock can display, a freshly drawn timeline, no leftover messages
+function tourHandOver() {
+  S.speed = SPEEDS.reduce((best, s) => (Math.abs(Math.log(s[1] / S.speed)) < Math.abs(Math.log(best / S.speed)) ? s[1] : best), SPEEDS[0][1]);
+  $('toast').style.display = 'none'; spdMode = ''; syncPlayUI(); requestAnimationFrame(() => { TL.lastKey = null; });
+}
+// once the visitor moves to another view, the chapter's markers, legend and display tweaks no longer apply
+function tourLeaveScene() {
+  tourSceneReset(); Object.assign(S.tg, TOUR.snapshot.S.tg); TOUR.chapter = null; $('tourLegend').style.display = 'none';
+}
+
+// ---- marker overlay: a ring and a name on the things the narration talks about
+function tourPaint() {
+  const box = $('tourMarks'); if (!box) return;
+  if (TOUR.active && TOUR.state === 'exploring' && TOUR.chapter && S.view !== TS.view) tourLeaveScene();
+  const c = TOUR.active ? TOUR.chapter : null, list = c && c.marks && TOUR.state !== 'entering' ? c.marks() : null;
+  if (!list) { if (box.childElementCount) { box.innerHTML = ''; TS.marks = []; } return; }
+  const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight, pts = [];
+  while (TS.marks.length < list.length) { const el = document.createElement('div'); el.innerHTML = '<i></i><span></span>'; box.appendChild(el); TS.marks.push(el); }
+  TS.marks.forEach((el, i) => {
+    const m = list[i]; if (!m) { el.style.display = 'none'; return; }
+    const v = m.pos.clone().project(m.cam), front = m.pos.clone().applyMatrix4(m.cam.matrixWorldInverse).z < 0, x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
+    el.className = 'tmark' + (m.line ? ' bare' : '') + (m.below ? ' below' : ''); el.style.display = front && x > 0 && x < w && y > 0 && y < h ? 'block' : 'none';
+    el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; el.style.setProperty('--marker', m.color);
+    const s = el.lastChild; if (s.textContent !== m.name) s.textContent = m.name; pts.push([x, y]);
+  });
+}
+function tourFrame(dt) {
+  if (!TOUR.active || TOUR.state !== 'playing' || !TOUR.chapter || !TOUR.chapter.tick) return;
+  TS.t += dt; TOUR.chapter.tick(dt, TS.t);
+}
+
+// ---- chapter 4: the sky is only interesting once it is dark, so move the clock to this evening
+function tourSunAlt(ms) { const date = new Date(ms), obs = new Astronomy.Observer(S.loc.lat, S.loc.lon, S.loc.elev || 0), eq = Astronomy.Equator('Sun', date, obs, true, true); return Astronomy.Horizon(date, obs, eq.ra, eq.dec, 'normal').altitude; }
+function tourMoonAlt(ms) { const date = new Date(ms), obs = new Astronomy.Observer(S.loc.lat, S.loc.lon, S.loc.elev || 0), eq = Astronomy.Equator('Moon', date, obs, true, true); return Astronomy.Horizon(date, obs, eq.ra, eq.dec, 'normal').altitude; }
+function tourEvening(ms) { // first dark hour in the next two days, preferably with the Moon in view; polar summer keeps the visitor's moment
+  let dark = null; for (let k = 0; k <= 192; k++) { const t = ms + k * 900000; if (tourSunAlt(t) >= -10) continue; if (dark == null) dark = t; const m = tourMoonAlt(t); if (m > 18 && m < 45) return clampTime(t); }
+  return clampTime(dark == null ? ms : dark);
+}
+function tourAimSky() {
+  const i = SKY.info || {}, moon = i.moonDir && i.moonAlt > 5 && i.moonAlt < 55 ? dirToAzAlt(i.moonDir) : null, portrait = tourAspect() < 1;
+  // the Moon sits above and to the right of centre, clear of the caption
+  SKY.az = moon ? (moon.az - (portrait ? 8 : 22) + 360) % 360 : (S.loc.lat >= 0 ? 180 : 0); SKY.alt = moon ? clamp(moon.alt - 16, 8, 30) : 22; SKY.fov = portrait ? 90 : 78; syncFov();
+}
+
+// ---- chapter 5: Earth and Moon at true distance, side by side (stacked on portrait screens)
+function tourMoonVec() { return v3.sub(worldPos('Moon', ST), worldPos('Earth', ST)); }
+function tourEarthMoon() {
+  const m = tourMoonVec(), portrait = tourAspect() < 1, flat = Math.hypot(m[0], m[2]), sun = v3.norm(v3.mul(ST.pos.Earth, -1));
+  const pitch = portrait ? 0.95 : 0.3; let yaw = portrait ? Math.atan2(-m[0], -m[2]) : Math.atan2(-m[2], m[0]);
+  if (Math.sin(yaw) * sun[0] + Math.cos(yaw) * sun[2] < 0) yaw += Math.PI; // stand on the sunlit side
+  const dist = portrait ? flat * 0.5 * Math.sin(pitch) / (tourTanV() * 0.26) : flat * 0.5 / (tourTanV() * tourAspect() * 0.52);
+  tourCam({ focus: 'Earth', offset: v3.mul(m, 0.5), yaw, pitch, dist });
+}
+function tourEarthMoonMarks() {
+  const e = OB.Earth.pos, m = OB.Moon.pos, km = v3.len(v3.sub(ST.pos.Moon, ST.pos.Earth));
+  return [{ pos: e, cam: camera, name: 'Earth', color: '#6ad1ff' }, { pos: m, cam: camera, name: 'Moon', color: '#e6e6e6' },
+  { pos: e.clone().lerp(m, 0.5), cam: camera, name: `${Math.round(km / 1000) * 1000 >= 1000 ? (Math.round(km / 1000) * 1000).toLocaleString('en-US') : Math.round(km)} km · about ${Math.round(km / 12742)} Earths side by side`, color: '#ffd397', line: true, below: true }];
+}
+
+// ---- chapter 6: the whole Galilean system on screen (moon orbits are drawn compact when seen from far away)
+function tourJupiter() {
+  const sys = moonSystem('Jupiter'), tanH = tourTanV() * tourAspect();
+  const sm = d => { const k = clamp((d - sys.full * 1.7) / (sys.full * 3.8), 0, 1); return 1 - k * k * (3 - 2 * k); };
+  let d = sys.full * 2; for (let i = 0; i < 30; i++) d = (d + sys.full * (sys.compact + (1 - sys.compact) * sm(d)) * 1.3 / tanH) / 2;
+  const lv = litView('Jupiter', 0.5);
+  tourCam({ focus: 'Jupiter', yaw: lv.yaw, pitch: 0.42, dist: Math.max(d, rVis('Jupiter') * 12) });
+}
+const tourJupiterMarks = () => [['Io', '#ffe36e'], ['Europa', '#cfe8ff'], ['Ganymede', '#c9b8a6'], ['Callisto', '#9fb0cf']].map(([id, color], i) => ({ pos: OB[id].pos, cam: camera, name: id, color, below: i % 2 === 1 }));
+
+// ---- chapter 7: the Milky Way with a short, readable stretch of the Sun's path
+function tourMilkyWay() {
+  const dist = Math.max(40, 17 / (tourTanV() * tourAspect() * 0.95));
+  tourGal({ art: false, drift: false, gt: 0, yaw: 0.55, pitch: 1.05, dist, tx: 0, ty: 0, tz: 0, scaleName: 'mw', speed: 3, playing: true });
+}
+const tourSunMarks = () => [{ pos: galPoint(GV.gt), cam: galCam, name: 'Sun now', color: '#ffe9a8' },
+{ pos: galPoint(GV.gt - 70), cam: galCam, name: 'Where the Sun has been', color: '#6ad1ff', below: true },
+{ pos: galPoint(GV.gt + 70), cam: galCam, name: 'Where it is going', color: '#ffb454' }];
+
+// ---- chapter 8: the three big galaxies of the Local Group, centred, with room around them
+const tourGalaxyPos = name => (name === 'Milky Way' ? new THREE.Vector3() : FAR.items.find(i => i.o.n.startsWith(name)).pos);
+function tourNeighbours() {
+  buildFar(); S.tg.bloom = false; const fit = tourFit(['Milky Way', 'Andromeda', 'Triangulum'].map(tourGalaxyPos), 1.7);
+  TS.yaw0 = fit.yaw;
+  tourGal({ art: false, drift: false, playing: false, yaw: fit.yaw, pitch: fit.pitch, dist: fit.dist, tx: fit.center.x, ty: fit.center.y, tz: fit.center.z, scaleName: 'lg' });
+}
+const tourNeighbourMarks = () => [['Milky Way', 'Milky Way · home', '#cfe0ff'], ['Andromeda', 'Andromeda', '#ffe2b8'], ['Triangulum', 'Triangulum', '#9fd0ff']].map(([id, name, color], i) => ({ pos: tourGalaxyPos(id), cam: galCam, name, color, below: i === 0 }));
+
+// ---- chapter 9: the collision as a directed sequence (time, closeness and angle are scripted)
+function tourCollisionTick(dt, t) {
+  if (!MG.ready || !MG.ev || !MG.frame) { TS.t = 0; TS.stacked = false; tourStage('Preparing the galaxy simulation…'); return; }
+  const { first: a, second: b, merged: m } = MG.ev;
+  GV.mt = clamp(tourKey([[0, a - 1100], [8, a - 250], [14, a + 100], [20, a + 800], [25, b - 100], [30, m + 200], [36, m + 1800]], t), 0, GV.mtMax);
+  GV.playing = false; GV.tween = null; MG.auto = false;
+  const F = MG.frame, zoom = tourKey([[0, 0.86], [8, 0.76], [14, 0.72], [20, 0.9], [25, 0.72], [30, 0.62], [36, 0.95]], t), k = t < 0.2 ? 1 : 1 - Math.exp(-dt / 0.6);
+  const portrait = tourAspect() < 1, dist = Math.max(130, F.dist * zoom) * tourBack(0.75);
+  if (portrait && !TS.stacked) { TS.stacked = true; const [c1, c2] = mgCenters(MG.st.k); TS.yaw0 = Math.atan2(c1.x - c2.x, c1.z - c2.z); } // stack the pair vertically
+  GV.tx += (F.cx - GV.tx) * k; GV.ty += (F.cy - GV.ty) * k; GV.tz += (F.cz - GV.tz) * k; GV.dist *= Math.pow(dist / GV.dist, k);
+  GV.yaw = TS.yaw0 + tourDrift(portrait ? 0.02 : 0.055) * t; GV.pitch = portrait ? 0.95 : TOUR.reduced ? 0.5 : tourKey([[0, 0.3], [14, 0.85], [22, 0.35], [30, 0.6], [36, 0.45]], t);
+  const when = GV.mt < 50 ? 'Today' : `${(GV.mt / 1000).toFixed(1)} billion years from now`;
+  const what = GV.mt < a - 150 ? 'Falling together' : GV.mt < a + 300 ? 'First close pass' : GV.mt < b - 300 ? 'Long tails of stars' : GV.mt < m ? 'They come back' : 'One giant galaxy';
+  tourStage(`${what} · ${when}`);
+}
+
+// ---- chapter 10: the Sun's life, paced so every stage visibly changes
+function tourSunTick(dt, t) {
+  LIFE.playing = false; LIFE.tween = null;
+  LIFE.u = tourKey([[0, 0.17], [3, 0.17], [8, 0.40], [13, 0.581], [18, 0.64], [21, 0.70], [25, 0.80], [29, 0.845], [34, 0.94]], t);
+  LIFE.dist = tourKey([[0, 3.4], [8, 3.8], [13, 4.6], [18, 5], [21, 4], [25, 5.5], [29, 10], [34, 3]], t) * tourBack(0.8);
+  LIFE.yaw += tourDrift(0.07) * dt; LIFE.pitch = TOUR.reduced ? 0.7 : tourKey([[0, 0.45], [18, 0.85], [29, 0.6], [34, 0.5]], t);
+  const u = LIFE.u, what = u < 0.19 ? 'The Sun today' : u < 0.45 ? 'Brighter and hotter: Earth’s oceans boil away' : u < 0.66 ? 'Red giant: the Sun swallows the inner planets' : u < 0.74 ? 'Smaller again, burning helium' : u < 0.81 ? 'Swelling one last time' : u < 0.87 ? 'Outer layers drift away: a planetary nebula' : 'White dwarf: a tiny, cooling ember';
+  const gyr = lifeState(u).t; tourStage(`${what}${gyr > 0.05 ? ` · ${gyr.toFixed(1)} billion years from now` : ''}`);
 }
 
 // ===================== 60_main.js — camera, input, time engine, views, tour, render loop =====================
@@ -5621,7 +6129,7 @@ canvas.addEventListener('pointerdown', e => {
   canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   dragInfo = { x: e.clientX, y: e.clientY, moved: 0, pan: e.shiftKey || e.button === 2 || e.button === 1 || NAV.pan };
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = { d: Math.hypot(a.x - b.x, a.y - b.y), dist: S.view === 'galaxy' ? GV.dist : (LIFE.on && S.view === 'system') ? LIFE.dist : CAM.dist, fov: SKY.fov, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; }
-  tourCancel(); CAM.tween = null; CAM.blend = 1;
+  tourInteraction(); CAM.tween = null; CAM.blend = 1;
 });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('pointermove', e => {
@@ -5653,7 +6161,7 @@ canvas.addEventListener('pointerup', e => {
 canvas.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); pinch0 = null; });
 canvas.addEventListener('dblclick', e => { if (S.view === 'sky' || S.view === 'galaxy' || LIFE.on) return; const id = pickBody(e.clientX, e.clientY); if (id) { selectBody(id); focusBody(id); } });
 canvas.addEventListener('wheel', e => {
-  e.preventDefault(); tourCancel();
+  e.preventDefault(); tourInteraction();
   const k = Math.exp(clamp(e.deltaY, -300, 300) * 0.0011);
   if (S.view === 'galaxy') { GV.tween = null; GV.dist = clamp(GV.dist * k, 0.0004, 6e5); if (GV.merge) { MG.auto = false; mgSyncUI(); } } else if (S.view === 'system' && LIFE.on) { LIFE.tween = null; LIFE.dist = clamp(LIFE.dist * k, LIFE.min, LIFE.max); } else if (S.view === 'sky') SKY.fov = clamp(SKY.fov * k, 2, 110); else { CAM.tween = null; CAM.blend = 1; CAM.dist = clamp(CAM.dist * k, camLimits().min, camLimits().max); }
   syncFov();
@@ -5713,7 +6221,7 @@ function setScale(tr, keepCam) {
   const chip = document.querySelector('[data-tg="trueScale"]'); if (chip) chip.classList.toggle('on', tr);
 }
 function setView(v, opts = {}) {
-  tourCancel(); if (LIFE.on) setLife(false);
+  if (!opts.tour) tourInteraction(); if (LIFE.on) setLife(false);
   if (v === 'galaxy') { enterGalaxy({ intro: !opts.noIntro }); return; }
   if (v === 'sky') { S.view = 'sky'; markView(); if (!SKY.aimed || opts.reaim) { SKY.aimed = true; SKY.needAim = true; } return; }
   const prev = S.view; S.view = v; markView();
@@ -5779,43 +6287,8 @@ function syncPlayUI() {
 }
 
 // ---------- cinematic tour ----------
-let tourToken = 0, touring = false;
-function tourCancel() { if (touring) { touring = false; tourToken++; $('bars').style.display = 'none'; $('btnTour').classList.remove('on'); if (tourRestore) { setScale(tourRestore.scale); tourRestore = null; } } }
-let tourRestore = null;
-const sleep = (ms, tok) => new Promise(res => { const t0 = performance.now(); (function w() { if (tok !== tourToken || performance.now() - t0 >= ms) res(); else requestAnimationFrame(w); })(); });
-async function runTour() {
-  if (touring) { tourCancel(); return; }
-  touring = true; const tok = ++tourToken; tourRestore = { scale: S.trueScale };
-  $('bars').style.display = 'block'; $('btnTour').classList.add('on'); S.view = 'planet'; markView();
-  const cap = t => { const c = $('cap'); c.style.opacity = 0; setTimeout(() => { c.textContent = t; c.style.opacity = 1; }, 300); GD.capText = t; if (GD.voice) speakText(t); };
-  const when = fmtNice(S.t, S.loc.tz) + ' · ' + S.loc.name;
-  const steps = [
-    () => { setScale(false); cap(tr('The Solar System · {0}', when)); flyTo({ focus: 'Sun', dist: 190, pitch: 0.55, yaw: 0.4, dur: 2600 }); return 5200; },
-    () => { cap(tr('Inner planets, exactly where they are')); flyTo({ focus: 'Sun', dist: 38, pitch: 0.9, yaw: 1.4, dur: 3600 }); return 5600; },
-    () => { cap(tr('Earth — tilted, turning, and lit by the Sun')); flyTo({ focus: 'Earth', dist: rVis('Earth') * 7, pitch: 0.28, yaw: 0.7, dur: 3200 }); return 5400; },
-    () => { const up = OB.Earth.up || [0, 0, 1]; cap(tr('{0} — your place under the sky', S.loc.name)); flyTo({ focus: 'Earth', dist: rVis('Earth') * 2.6, pitch: Math.asin(clamp(up[1], -1, 1)), yaw: Math.atan2(up[0], up[2]), dur: 3600 }); return 6000; },
-    () => { setScale(true); cap(tr('Earth and Moon at true scale — with the Moon’s shadow cones')); flyTo({ focus: 'Earth', dist: 1250, pitch: 0.3, yaw: 1.1, dur: 3800 }); return 6200; },
-    () => { cap(tr('The Moon: tidally locked, wobbling with libration')); flyTo({ focus: 'Moon', dist: rVis('Moon') * 6, pitch: 0.2, yaw: 2.0, dur: 3200 }); return 5200; },
-    () => { setScale(false); cap(tr('Jupiter and its Galilean moons')); flyTo({ focus: 'Jupiter', dist: rVis('Jupiter') * 12, pitch: 0.22, yaw: 0.6, dur: 3800 }); return 6400; },
-    () => { cap(tr('Saturn — rings tilted toward the Sun')); flyTo({ focus: 'Saturn', dist: rVis('Saturn') * 11, pitch: 0.3, yaw: 0.9, dur: 3600 }); return 6000; },
-    () => { cap(tr('Back to the big picture')); flyTo({ focus: 'Sun', dist: 175, pitch: 0.5, yaw: 0.55, dur: 3600 }); return 5000; },
-    () => { cap(tr('Press on: the Sun carries the whole Solar System through the Galaxy at 245 km/s — every planet corkscrews behind it')); GV.playing = false; setHelix(true, { noPlay: true }); S.live = false; S.playing = true; S.speed = 2629800; syncPlayUI(); hxFrame(); return 7500; },
-    () => { cap(tr('Zooming out ×10 billion — the Sun’s path becomes an orbit around the Milky Way: one lap every ~223 million years')); setHelix(false, { noFly: true }); S.playing = false; syncPlayUI(); enterGalaxy({ dur: 7000 }); GV.gt = 0; GV.playing = false; return 8500; },
-    () => { cap(tr('…bobbing through the disc every ~70 Myr — and the Galaxy itself is moving, so the path is a helix')); GV.drift = true; syncGalUI(); galFly({ yaw: helixYaw(), pitch: 0.4, dist: 150, tx: 0, ty: 0, tz: 0, dur: 5000 }); GV.speed = 60; GV.playing = true; return 9000; },
-    () => { cap(tr('Our neighbours: the Magellanic Clouds, dwarf galaxies — and Andromeda, falling toward us')); GV.drift = false; GV.playing = false; syncGalUI(); galScaleTo('sat', 3500); return 5500; },
-    () => { galScaleTo('lg', 4500); cap(tr('The Local Group — Andromeda (M31) approaches at 110 km/s; merger in ~4–5 billion years')); return 7000; },
-    () => { galScaleTo('lan', 6000); cap(tr('Laniakea — the whole Local Group flows at ~600 km/s toward the Great Attractor')); return 9000; },
-    () => { galScaleTo('hub', 5000); cap(tr('Hubble’s famous galaxies — the Whirlpool, the Sombrero, the colliding Antennae — all inside our home supercluster')); return 8000; },
-    async () => { cap(tr('And the Local Group has a future: Andromeda is falling toward us at 110 km/s')); galScaleTo('merge'); const t0 = performance.now(); while (!MG.ready && performance.now() - t0 < 30000 && tok === tourToken) await new Promise(r => setTimeout(r, 200)); GV.mt = 0; GV.speed = 450; GV.playing = true; syncPlayUI(); return 8500; },
-    () => { cap(tr('First close pass, about 3.6 billion years from now — tidal tails of stars are flung across 100,000 light-years')); GV.speed = 250; return 7500; },
-    () => { cap(tr('A second pass, and the two cores spiral together…')); GV.speed = 400; return 7500; },
-    () => { cap(tr('By ~6 billion years from now: one giant elliptical galaxy — Milkomeda. The discs are gone and it fades to orange')); GV.speed = 500; return 9000; },
-    () => { GV.playing = false; exitMerge(); S.view = 'system'; markView(); setLife(true); LIFE.u = 0.17; LIFE.playing = true; LIFE.speed = 2; syncPlayUI(); cap(tr('Meanwhile the Sun lives out its life: slowly brightening, then swelling into a red giant that swallows Mercury and Venus…')); return 11000; },
-    () => { LIFE.speed = 1; LIFE.u = Math.max(LIFE.u, 0.55); cap(tr('…then shedding its outer layers as a planetary nebula, leaving a white dwarf the size of Earth')); return 12000; },
-  ];
-  for (const st of steps) { if (tok !== tourToken) return; let wait = await st(); if (GD.voice && GD.capText) wait = Math.max(wait, 1500 + GD.capText.split(/\s+/).length * 430); await sleep(wait, tok); }
-  if (tok === tourToken) { GV.playing = false; GV.drift = false; GV.gt = 0; LIFE.playing = false; setLife(false); syncGalUI(); tourCancel(); S.view = 'system'; markView(); }
-}
+// The chapter controller lives in 57_tour.js. runTour remains the public entry point.
+function runTour() { tourStart(); }
 
 // ---------- location ----------
 function setLocation(loc, opts = {}) {
@@ -5858,6 +6331,7 @@ function frame(now) {
   const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
   fpsAcc += dt; fpsN++; if (fpsAcc > 0.5) { FPS = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
   const p0 = performance.now();
+  tourFrame(dt);
   if (S.live) S.t = Date.now();
   else if (S.playing) {
     S.t += S.dir * S.speed * dt * 1000;
@@ -5888,6 +6362,7 @@ function frame(now) {
     if (S.cmp && HX.on) renderCompare(); else renderScene(scene, camera);
     }
   }
+  tourPaint();
   const p2 = performance.now();
   uiTick(now);
   const p3 = performance.now();
@@ -5929,7 +6404,7 @@ function startRender() { resize(); requestAnimationFrame(frame); }
     if (h && h.lang && I18N.langs[h.lang]) setLang(h.lang);
     startRender();
     window.__booted = true;
-    window.__app = { S, CAM, SKY, OB, TL, U, ST: () => ST, setTime, setView, setLocation, setScale, selectBody, focusBody, flyTo, goLive, setSpeed, togglePlay, stepTime, jumpEvent, applyPreset, runSelfTestsUI, computeState, A, v3, THREE, renderer, scene, camera, skyCam, aimSky, applyWall, syncPicker, ORB, findEvent, get skyDome() { return skyDome; }, azAltToDir, dirToAzAlt, buildSky, skyScene, POST, CLOUD, ECL_LIST, STARS, starDirAt, rVis, flyToLocation, GV, HX, FAR, galScaleTo, bridgeToSolar, setHelix, hxBuild, SPREAD, spreadFactor, moonSystem, sunAt, sunOrbit, galaxyDrift, enterGalaxy, buildMilkyWay, runTour, tourCancel, MG, LIFE, MG_P, lifeState, setLife, panBy, setPanMode, NAV, mergerOrbit, mergerInit, mergerAdvance, setCompare, scaleOfGalaxy, I18N };
+    window.__app = { S, CAM, SKY, OB, TL, U, ST: () => ST, setTime, setView, setLocation, setScale, selectBody, focusBody, flyTo, goLive, setSpeed, togglePlay, stepTime, jumpEvent, applyPreset, runSelfTestsUI, computeState, A, v3, THREE, renderer, scene, camera, skyCam, aimSky, applyWall, syncPicker, ORB, findEvent, get skyDome() { return skyDome; }, azAltToDir, dirToAzAlt, buildSky, skyScene, POST, CLOUD, ECL_LIST, STARS, starDirAt, rVis, flyToLocation, GV, HX, FAR, galScaleTo, bridgeToSolar, setHelix, hxBuild, SPREAD, spreadFactor, moonSystem, sunAt, sunOrbit, galaxyDrift, enterGalaxy, buildMilkyWay, runTour, tourCancel, TOUR, TOUR_CHAPTERS, tourStart, tourGo, tourPause, tourResume, tourExplore, tourExit, NARR, narrationPlay, narrationStop, MG, LIFE, MG_P, lifeState, setLife, panBy, setPanMode, NAV, mergerOrbit, mergerInit, mergerAdvance, setCompare, scaleOfGalaxy, I18N };
     setTimeout(() => { const l = $('loading'); l.style.opacity = 0; setTimeout(() => l.remove(), 900); }, 500);
     if (introFly) setTimeout(() => { if (S.view === 'system' && !ptrs.size) flyToLocation(); }, 1700);
   } catch (e) {

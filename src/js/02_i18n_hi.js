@@ -500,5 +500,7 @@ i18nRegister("hi", "हिन्दी", "hi-IN", {
 "💥 Collision": "💥 टक्कर",
 "📍 Place & weather": "📍 स्थान और मौसम",
 "🕒 Time travel…": "🕒 समय यात्रा…",
-"📖 Learn: every feature explained": "📖 सीखें: हर सुविधा की व्याख्या"
+"📖 Learn: every feature explained": "📖 सीखें: हर सुविधा की व्याख्या",
+"My sky": "मेरा आकाश",
+"Worlds": "ग्रह-उपग्रह"
 });

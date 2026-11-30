@@ -508,7 +508,7 @@ function wire_timeline() {
     TL.galHover = txt; TL.galHoverX = e.clientX - wrap.getBoundingClientRect().left;
   };
   wrap.addEventListener('pointerdown', e => {
-    wrap.setPointerCapture(e.pointerId); tourCancel();
+    wrap.setPointerCapture(e.pointerId); tourInteraction();
     if (stripMode()) { d = { gal: true }; stripSet(galStripAt(e.clientX)); return; }
     d = { x: e.clientX, moved: 0, t: S.t };
   });
@@ -726,6 +726,13 @@ function wire_keys() {
     const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
+    if (TOUR.active && k === 'Escape') { e.preventDefault(); if ($('tourChapters').classList.contains('open')) $('tourChapters').classList.remove('open'); else tourExit(); return; }
+    if (TOUR.active && TOUR.state !== 'exploring') {
+      if (k === ' ') { e.preventDefault(); $('tourPlay').click(); }
+      else if (k === 'ArrowLeft') { e.preventDefault(); $('tourPrev').click(); }
+      else if (k === 'ArrowRight') { e.preventDefault(); $('tourNext').click(); }
+      return;
+    }
     if (k === ' ') { e.preventDefault(); togglePlay(); }
     else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); const s = k === 'ArrowLeft' ? -1 : 1; e.shiftKey ? stepTime('1mo', s) : stepTime('1d', s); }
     else if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); const s = k === 'ArrowDown' ? -1 : 1; e.shiftKey ? stepTime('1y', s) : stepTime('1h', s); }
@@ -735,7 +742,7 @@ function wire_keys() {
     else if (k === 'g' || k === 'G' || k === '?') $('btnGuide').click();
     else if (k === 'a' || k === 'A') panBy(40, 0); else if (k === 'd' || k === 'D') panBy(-40, 0); else if (k === 'w' || k === 'W') panBy(0, 40); else if (k === 's' || k === 'S') panBy(0, -40);
     else if (k === 'c' || k === 'C') recenterView(); else if (k === 'm' || k === 'M') setPanMode(!NAV.pan);
-    else if (k === 'Escape') { document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); closePops(); tourCancel(); }
+    else if (k === 'Escape') { document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); closePops(); if (TOUR.active) tourExit(); }
   });
 }
 
@@ -767,9 +774,9 @@ function openHubble(i) {
 }
 // ===== boot =====
 async function bootUI() {
-  const tb = $('topbar'), setTop = () => document.documentElement.style.setProperty('--top', Math.round(tb.getBoundingClientRect().bottom) + 'px');
+  const tb = $('topbar'), setTop = () => { const b = Math.round(tb.getBoundingClientRect().bottom); if (b > 0) document.documentElement.style.setProperty('--top', b + 'px'); }; // hidden bar (tour) must not collapse it to 0
   new ResizeObserver(setTop).observe(tb); setTop();
   const dk = $('dock'), setDock = () => document.documentElement.style.setProperty('--dock', Math.round(dk.getBoundingClientRect().height) + 'px'); new ResizeObserver(setDock).observe(dk); setDock();
-  wire_galaxy(); wire_helix(); wire_picker(); wire_pops(); wire_events(); wire_search(); wire_toggles(); wire_timeline(); wire_keys(); wire_guide(); wire_nav(); lifeBarSetup(); mgSyncUI();
+  wire_galaxy(); wire_helix(); wire_picker(); wire_pops(); wire_events(); wire_search(); wire_toggles(); wire_timeline(); wire_keys(); wire_guide(); wire_nav(); wire_tour(); lifeBarSetup(); mgSyncUI();
   markView(); syncPlayUI(); syncGalUI();
 }

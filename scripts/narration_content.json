@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "language": "en",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "chapters": [
+    {
+      "id": "welcome",
+      "transcript": "Welcome, space explorer!. This is your Universe to explore. Drag to look around, scroll or pinch to move closer, and choose Explore here whenever you want to take control. We will start at your own sky, visit Earth and its Moon, travel past the planets, and finish among the galaxies. You can pause, replay, or pick a chapter at any time."
+    },
+    {
+      "id": "place-time",
+      "transcript": "Your place. Your moment.. Choose your town or any place on Earth. The orange marker shows where you are, and the clock tells the time there. You can travel to a birthday, a historic eclipse, or far into the future. Move the timeline slowly to see what changes, and share your exact view with a friend."
+    },
+    {
+      "id": "solar-system",
+      "transcript": "Meet our Solar System. The Sun sits near the middle, and the planets travel around it. Their paths are tilted by small amounts, so this is a three-dimensional family—not a flat disk. The colored rings show where each planet travels. Choose any world to visit it, or play time slowly to watch the smaller worlds move around the Sun."
+    },
+    {
+      "id": "earth-sky",
+      "transcript": "Look up from your own backyard. This is the sky above your chosen place, at the moment on the clock. The Sun and Moon move across the sky as Earth turns. Drag slowly to look around, or use the Sun and Moon buttons to find them. The stars are far beyond the planets, and the constellations help us remember their patterns."
+    },
+    {
+      "id": "eclipses-weather",
+      "transcript": "When shadows put on a show. The Moon travels around Earth, and sometimes their shadows line up. The Moon can shade part of Earth, or Earth can shade the Moon. Here, the two worlds are shown at their real distance. Use the eclipse finder to jump to an alignment, then watch the shadow move. Weather and clouds come from real data, not guesses."
+    },
+    {
+      "id": "worlds",
+      "transcript": "Jupiter and its dancing moons. Jupiter has a family of moons. The four bright ones are Io, Europa, Ganymede, and Callisto. Watch them travel slowly around the giant planet. Sometimes a moon blocks sunlight and makes a small shadow on Jupiter. Choose another world whenever you want to compare rings, moons, colors, and days."
+    },
+    {
+      "id": "stars-galaxy",
+      "transcript": "Our Sun’s path through the Milky Way. The Milky Way is our galaxy, and the yellow ring marks our Sun. Blue and gold curves show the Sun’s path before and after today. The thin circles are distance markers, like a map’s scale. The glowing arms contain many stars. Play slowly to follow the Sun, or turn on the galactic helix to see why its path never quite closes."
+    },
+    {
+      "id": "neighbourhood",
+      "transcript": "Meet our galaxy neighbours. Our Milky Way is one galaxy among many. Andromeda is the large neighbour moving slowly toward us, and Triangulum is another spiral nearby. Smaller dwarf galaxies travel with them. Drag to see that these are three-dimensional groups, not flat pictures. Purple labels elsewhere in the Atlas open real Hubble photographs."
+    },
+    {
+      "id": "collision",
+      "transcript": "When two galaxies dance. Far in the future, the Milky Way and Andromeda may pass close and eventually join. Their stars rarely hit each other; gravity changes their paths instead. Watch the galaxies stretch into long tails, then settle into a new shape. Blue-white knots show where this simple model imagines new stars forming."
+    },
+    {
+      "id": "sun-life",
+      "transcript": "Watch the Sun grow older. The Sun is a star with a life story. It slowly gets brighter, then grows into a red giant. The green ring marks the zone where a planet could have liquid water. Watch Earth warm and lose its oceans before the Sun sheds its outer layers and leaves a tiny white dwarf. The planets and distances are enlarged so you can follow the story."
+    },
+    {
+      "id": "finish",
+      "transcript": "Where will you explore next?. You have travelled from your own sky to the edge of our galaxy neighbourhood. Now choose your own adventure. The buttons at the bottom move from your sky, to Earth and Moon, to individual worlds, the Solar System, and the Galaxy. Open Chapters to revisit a favorite, or choose Explore here and follow your curiosity."
+    }
+  ]
+}

@@ -500,5 +500,7 @@ i18nRegister("es", "Español", "es-ES", {
 "💥 Collision": "💥 Colisión",
 "📍 Place & weather": "📍 Lugar y clima",
 "🕒 Time travel…": "🕒 Viaje en el tiempo…",
-"📖 Learn: every feature explained": "📖 Aprende: cada función explicada"
+"📖 Learn: every feature explained": "📖 Aprende: cada función explicada",
+"My sky": "Mi cielo",
+"Worlds": "Mundos"
 });

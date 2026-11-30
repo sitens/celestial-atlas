@@ -152,8 +152,8 @@ function updateFar(dist, on, sunPos) {
   }
   lab('mwmark', 'Milky Way', 'sun', new THREE.Vector3(0, 0, 0), 14, -8, on && dist > 520 && dist < 4e4);
   lab('lgyou', 'Local Group · you are here', 'sun', new THREE.Vector3(0, 0, 0), 14, 12, on && dist >= 4e4);
-  const showA = on && dist > 900 && dist < 2.5e4;
-  FAR.arrowM31.visible = showA; FAR.arrowLG.visible = on && dist > 900 && dist < 6e5;
+  const calm = TOUR.active && TOUR.chapter && TOUR.chapter.hideArrows, showA = !calm && on && dist > 900 && dist < 2.5e4;
+  FAR.arrowM31.visible = showA; FAR.arrowLG.visible = !calm && on && dist > 900 && dist < 6e5;
   if (FAR.m31) { const dir = FAR.m31.clone().normalize(), from = FAR.m31.clone().sub(dir.clone().multiplyScalar(dist * 0.03)), to = FAR.m31.clone().sub(dir.clone().multiplyScalar(dist * 0.14)); setArrow(FAR.arrowM31, from, to, dist * 0.012); lab('m31arrow', 'approaching at 110 km/s · merger in ~4–5 Gyr', 'drift', from.clone().add(to).multiplyScalar(0.5), 8, 12, showA && dist < 1e4); }
   { const d = new THREE.Vector3(...lbToFrame(LANIAKEA_INFO.lgL, LANIAKEA_INFO.lgB, 1)).normalize(), len = Math.max(dist * 0.22, 600), to = d.clone().multiplyScalar(len); setArrow(FAR.arrowLG, new THREE.Vector3(), to, len * 0.05); lab('lgvel', `Local Group → ${LANIAKEA_INFO.lgVelKms} km/s toward the Great Attractor region`, 'drift', to, 8, -6, on && dist > 1500 && dist < 4e5); }
   // ---- Laniakea

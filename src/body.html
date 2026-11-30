@@ -1,5 +1,5 @@
 <canvas id="gl" tabindex="0" aria-label="3D solar system"></canvas>
-<div id="labels"></div>
+<div id="labels"><div id="tourMarks" aria-hidden="true"></div></div>
 <div id="fade"></div>
 
 <header id="topbar">
@@ -112,10 +112,10 @@
   <div id="tlwrap" data-tip="timeline"><canvas id="tl"></canvas></div>
   <div class="dockrow">
     <nav id="viewbar" aria-label="Views">
-      <button class="vbtn on" data-v="system" data-tip="v-system"><i>☀</i><span data-i18n="System">System</span></button>
+      <button class="vbtn" data-v="sky" data-tip="v-sky"><i>🌌</i><span data-i18n="My sky">My sky</span></button>
       <button class="vbtn" data-v="earthmoon" data-tip="v-earthmoon"><i>🌍</i><span data-i18n="Earth–Moon">Earth–Moon</span></button>
-      <button class="vbtn" data-v="planet" data-tip="v-planet"><i>🪐</i><span data-i18n="Planet">Planet</span></button>
-      <button class="vbtn" data-v="sky" data-tip="v-sky"><i>🌌</i><span data-i18n="Sky">Sky</span></button>
+      <button class="vbtn" data-v="planet" data-tip="v-planet"><i>🪐</i><span data-i18n="Worlds">Worlds</span></button>
+      <button class="vbtn on" data-v="system" data-tip="v-system"><i>☀</i><span data-i18n="Solar System">Solar System</span></button>
       <button class="vbtn" data-v="galaxy" data-tip="v-galaxy"><i>✺</i><span data-i18n="Galaxy">Galaxy</span></button>
     </nav>
     <span class="grow"></span>
@@ -131,6 +131,38 @@
 </footer>
 
 <div id="bars"><div id="cap"></div></div>
+<section id="tour" aria-label="Guided Atlas tour" style="display:none">
+  <div id="tourShade" aria-hidden="true"></div>
+  <div id="tourTop">
+    <span class="tourBrand">CELESTIAL ATLAS <i></i> GUIDED TOUR</span>
+    <span id="tourCount">1 / 11</span>
+    <button class="tourIcon" id="tourResumeTop" style="display:none">▶ <span>Resume tour</span></button>
+    <button class="tourIcon" id="tourChaptersBtn" aria-expanded="false" aria-controls="tourChapters">☷ <span>Chapters</span></button>
+    <button class="tourIcon" id="tourExit" aria-label="Exit tour and restore previous view">✕ <span>Exit</span></button>
+  </div>
+  <div id="tourProgressTrack" aria-hidden="true"><i id="tourProgress"></i></div>
+  <div id="tourChapters" class="tourSheet" aria-label="Tour chapters"><div id="tourChapterList"></div></div>
+  <div id="tourLegend" aria-label="What the visual markers mean"></div>
+  <div id="tourStage" role="status" style="display:none"></div>
+  <div id="tourCaption">
+    <div id="tourEyebrow"></div>
+    <h1 id="tourTitle"></h1>
+    <p id="tourText"></p>
+    <div id="tourActions"><button class="tourPrimary" id="tourExplore">Explore here</button><button class="tourSecondary" id="tourResume" style="display:none">▶ Resume tour</button><span id="tourHint"></span></div>
+  </div>
+  <div id="tourControls" aria-label="Tour playback controls">
+    <button class="tourIcon" id="tourPrev" aria-label="Previous chapter">← <span>Previous</span></button>
+    <button class="tourIcon tourPlay" id="tourPlay" aria-label="Pause tour">⏸</button>
+    <button class="tourIcon" id="tourNext" aria-label="Next chapter"><span>Next</span> →</button>
+    <span class="tourSep"></span>
+    <button class="tourIcon" id="tourReplay" aria-label="Replay chapter" title="Replay chapter">↻</button>
+    <button class="tourIcon" id="tourMute" aria-label="Mute narration" aria-pressed="false">🔊</button>
+    <button class="tourIcon" id="tourCaptions" aria-label="Toggle captions" aria-pressed="true" title="Captions">CC</button>
+    <button class="tourIcon" id="tourTranscript" aria-label="Toggle transcript" title="Transcript">¶</button>
+    <select id="tourVoice" class="tourVoice" aria-label="Device narration voice" title="Device voice used when prerecorded narration is unavailable"></select>
+    <span id="tourAudioStatus" role="status"></span>
+  </div>
+</section>
 <div id="toast"></div>
 <div id="loading"><div class="ring"></div><small>Loading ephemeris &amp; textures</small></div>
 

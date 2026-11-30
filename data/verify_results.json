@@ -17,22 +17,22 @@
  [
   "B view 'system' renders (non-blank)",
   true,
-  "variance 417.5"
+  "variance 413.5"
  ],
  [
   "B view 'earthmoon' renders (non-blank)",
   true,
-  "variance 255.2"
+  "variance 263.3"
  ],
  [
   "B view 'planet' renders (non-blank)",
   true,
-  "variance 750.1"
+  "variance 453.6"
  ],
  [
   "B view 'sky' renders (non-blank)",
   true,
-  "variance 3136.4"
+  "variance 207.8"
  ],
  [
   "C geocode 'Tokyo' -> place + IANA tz Asia/Tokyo",
@@ -42,12 +42,12 @@
  [
   "C weather card for Tokyo",
   true,
-  "18\u00b0C \u26c5 Partly cloudy Feels like 19 \u00b0C Humidity 77 % Wind 4 km/h N \u00b7 gust 15 Pressure 1019 "
+  "13\u00b0C \u2600\ufe0f Clear sky Feels like 11 \u00b0C Humidity 56 % Wind 4 km/h SSE \u00b7 gust 16 Pressure 1024 h"
  ],
  [
   "C sky view for Tokyo computed",
   true,
-  "{\"sun\":-55.3132413809214,\"L\":0}"
+  "{\"sun\":29.3666437060689,\"L\":1}"
  ],
  [
   "C geocode 'Sydney' -> place + IANA tz Australia/Sydney",
@@ -57,12 +57,12 @@
  [
   "C weather card for Sydney",
   true,
-  "16\u00b0C \ud83c\udf24\ufe0f Mainly clear Feels like 17 \u00b0C Humidity 91 % Wind 4 km/h SW \u00b7 gust 8 Pressure 1020 "
+  "20\u00b0C \ud83c\udf26\ufe0f Light drizzle Feels like 20 \u00b0C Humidity 65 % Wind 21 km/h SE \u00b7 gust 53 Pressure 10"
  ],
  [
   "C sky view for Sydney computed",
   true,
-  "{\"sun\":-51.15613468966424,\"L\":0}"
+  "{\"sun\":58.92933413180127,\"L\":1}"
  ],
  [
   "C geocode 'Madrid' -> place + IANA tz Europe/Madrid",
@@ -72,12 +72,12 @@
  [
   "C weather card for Madrid",
   true,
-  "19\u00b0C \ud83c\udf26\ufe0f Rain showers Feels like 21 \u00b0C Humidity 78 % Wind 1 km/h NNE \u00b7 gust 13 Pressure 102"
+  "7\u00b0C \u26c5 Partly cloudy Feels like 5 \u00b0C Humidity 93 % Wind 4 km/h NNE \u00b7 gust 9 Pressure 1029 h"
  ],
  [
   "C sky view for Madrid computed",
   true,
-  "{\"sun\":41.213603578927874,\"L\":1}"
+  "{\"sun\":-37.810121078014916,\"L\":0}"
  ],
  [
   "D ISO typing '1969-07-20 20:17:00' (UTC)",
@@ -252,7 +252,7 @@
  [
   "W3 helix: 9 planets + Moon trails drawn, group visible",
   true,
-  "{'n': 672, 'ext': 443.3588963060841, 'lines': 10, 'l': 87.40845951812634, 'b': 1.691604062883448, 'v': 245.59810687381125, 'vis': True}"
+  "{'n': 672, 'ext': 443.38826002611114, 'lines': 10, 'l': 87.40845951812634, 'b': 1.691604062883448, 'v': 245.59810687381125, 'vis': True}"
  ],
  [
   "W4 helix: Earth's corkscrew is long along the Sun's direction of travel",
@@ -310,6 +310,26 @@
   "{'t': 1712601757000, 'view': 'sky', 'live': False, 'name': 'New York, NY, USA'}"
  ],
  [
+  "J2 deep link restores scale",
+  true,
+  "#view=galaxy&sc=lan"
+ ],
+ [
+  "J2 deep link restores Sun life",
+  true,
+  "#view=system&life=1"
+ ],
+ [
+  "J2 deep link restores language",
+  true,
+  "#view=system&lang=es"
+ ],
+ [
+  "J2 main menu has a Learn link to /atlas/learn/",
+  true,
+  ""
+ ],
+ [
   "K 'Now' returns to the LIVE clock",
   true,
   ""
@@ -350,9 +370,9 @@
   "all 35 passed"
  ],
  [
-  "O cinematic tour runs (letterbox + caption)",
+  "O guided tour runs (chapter title + counter)",
   true,
-  "Inner planets, exactly where they are"
+  "Welcome, space explorer!"
  ],
  [
   "U1 clock pill opens the time popover",
@@ -377,12 +397,12 @@
  [
   "U5 guide narrates the system view with live values",
   true,
-  "4 Oct 2026 08:28. You are looking down on the plane of Earth's orbit. Earth is 1.000 AU from the Sun"
+  "29 Nov 2026 21:56. You are looking down on the plane of Earth's orbit. Earth is 0.986 AU from the Su"
  ],
  [
   "U6 hover tooltip shows the live effect (speed + time)",
   true,
-  "Play Freezes the live clock; then plays from here. 1\u00d7 real-time \u00b7 4 Oct 2026 08:28"
+  "Play Freezes the live clock; then plays from here. 1\u00d7 real-time \u00b7 29 Nov 2026 21:56"
  ],
  [
   "U7 compare mode splits the screen",
@@ -422,12 +442,12 @@
  [
   "Y6 transport plays the collision (Myr/s)",
   true,
-  "400.45000000000437"
+  "404.625"
  ],
  [
   "Y7 Move mode: one-finger/left drag pans across space (and stops Auto-frame)",
   true,
-  "-106.36645220788742"
+  "-107.26701294849562"
  ],
  [
   "Y8 Recenter turns Auto-frame back on",
@@ -440,8 +460,8 @@
   "{'v': True, 'a': 0.85, 'n': 92385, 'gould': False}"
  ],
  [
-  "Y10 Gould Belt ring visible at ~1 kpc",
-  false,
+  "Y10 Gould Belt young stars visible at ~1 kpc",
+  true,
   ""
  ],
  [
@@ -487,7 +507,7 @@
  [
   "Z1 every guide / tooltip / tour string is translated into Spanish and Hindi (placeholders and tags intact)",
   true,
-  "500 English strings | es: 500/500 translated; missing 0; placeholder/tag mismatches 0; stale 0 | hi: 500/500 translated; missing 0; placeholder/tag mismatches 0; stale 0"
+  "478 English strings | es: 478/478 translated; missing 0; placeholder/tag mismatches 0; stale 25 | hi: 478/478 translated; missing 0; placeholder/tag mismatches 0; stale 25"
  ],
  [
   "Z2 collision includes Triangulum (M33) particles and gas tracers",
@@ -512,7 +532,7 @@
  [
   "Z6 a second visit loads the collision from the IndexedDB cache",
   true,
-  "orientation obs, 5.1 s"
+  "orientation obs, 4.9 s"
  ],
  [
   "Z7 Gould Belt shown from real Gaia young stars (thousands of O/B stars)",
@@ -531,7 +551,7 @@
  ],
  [
   "Z10 Earth is scorched once the oceans are gone; planet labels carry temperatures",
-  false,
+  true,
   ""
  ],
  [
@@ -550,24 +570,24 @@
   ""
  ],
  [
-  "Z14 narrated story mode: runs the cinematic tour with the voice on",
+  "Z14 narrated story mode: runs the guided tour with narration on",
   true,
-  "The Solar System \u00b7 11 Apr 2027 06:24 \u00b7 Dallas, Texas, USA"
+  "Welcome, space explorer!"
  ],
  [
   "P FPS, solar-system view (Intel HD 4600, 1440x900; shared GPU)",
   true,
-  "60 fps @ dpr 1.00, 57 draw calls, 124486 tris"
+  "40 fps @ dpr 1.00, 57 draw calls, 124486 tris"
  ],
  [
   "P FPS, Earth close-up",
   true,
-  "58 fps @ dpr 1.00"
+  "42 fps @ dpr 1.00"
  ],
  [
   "P 10 days/s playback fades the Earth spin (spinBlend -> 0)",
   true,
-  "spinBlend=0.001"
+  "spinBlend=0.002"
  ],
  [
   "Q offline weather/geocode: app still boots",
@@ -622,6 +642,6 @@
  [
   "T final file size <= 16 MB",
   true,
-  "4.13 MB"
+  "4.19 MB"
  ]
 ]

@@ -16,5 +16,6 @@ function setLang(code) {
   if (typeof mgBarSetup === 'function' && MG.built) { const sel = $('mgOrient'); if (sel) { sel.innerHTML = ''; mgBarSetup(); mgSyncUI(); } }
   if (typeof lifeBarSetup === 'function') lifeBarSetup(true);
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = (el.classList.contains('d-only') ? ' ' : '') + tr(el.dataset.i18n); });
+  if (typeof tourLanguageRefresh === 'function') tourLanguageRefresh();
 }
 function cycleLang() { const codes = Object.keys(I18N.langs), i = codes.indexOf(I18N.lang); setLang(codes[(i + 1) % codes.length]); }

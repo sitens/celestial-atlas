@@ -166,7 +166,7 @@ function mergeTick(dt, now) {
   for (const g of MG.glow) g.material.color.setRGB(0.80 + 0.2 * age, 0.88 - 0.1 * age, 1.0 - 0.45 * age);
   const sp = new THREE.Vector3(st.pos[st.sunIdx * 3], st.pos[st.sunIdx * 3 + 1], st.pos[st.sunIdx * 3 + 2]), rs = Math.max(0.5, dist * 0.012);
   MG.sunRing.position.copy(sp); MG.sunRing.scale.setScalar(rs * 2.2); MG.sunDot.position.copy(sp); MG.sunDot.scale.setScalar(rs * 3);
-  MG.pts.material.uniforms.uK.value = Math.max(1.4, Math.min(8, 1.0 + 55 / Math.sqrt(Math.max(30, dist)))); MG.pts.material.uniforms.uAlpha.value = Math.min(0.7, 0.25 + 45 / Math.max(90, dist));
+  const boost = TOUR.active ? 1.2 : 1; MG.pts.material.uniforms.uK.value = boost * Math.max(1.4, Math.min(8, 1.0 + 55 / Math.sqrt(Math.max(30, dist)))); MG.pts.material.uniforms.uAlpha.value = (TOUR.active ? 1.05 : 1) * Math.min(0.7, 0.25 + 45 / Math.max(90, dist));
   mgFrameNow(false);
   if (MG.auto && !GV.tween) { const F = MG.frame, k = 1 - Math.exp(-dt / 0.35); GV.tx += (F.cx - GV.tx) * k; GV.ty += (F.cy - GV.ty) * k; GV.tz += (F.cz - GV.tz) * k; GV.dist *= Math.pow(F.dist / GV.dist, k); }
   const tM = st.k * MG.orb.dtMyr;
