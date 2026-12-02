@@ -23,6 +23,11 @@ for pack in manifest["languages"].values():
         source = os.path.join(ROOT, "site", chapter["url"].replace("/", os.sep))
         if not os.path.isfile(source) or os.path.getsize(source) == 0:
             raise RuntimeError("Missing or empty narration asset: " + source)
+with open(os.path.join(HERE, "story_content.json"), encoding="utf-8") as f:
+    for clip in json.load(f)["clips"]:  # kid-mode story clips must all exist before deploy
+        source = os.path.join(NARRATION_SRC, "en", "story", clip + ".mp3")
+        if not os.path.isfile(source) or os.path.getsize(source) == 0:
+            raise RuntimeError("Missing or empty story clip: " + source)
 shutil.copytree(NARRATION_SRC, NARRATION_DEST, dirs_exist_ok=True)
 print("published: atlas/index.html +", NARRATION_DEST)
 

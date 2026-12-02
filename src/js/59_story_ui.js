@@ -1,0 +1,68 @@
+// ===================== 59_story_ui.js — Kid mode: start screen + story card, spoken in the tour's recorded voice =====================
+// Captions come from 59_story_data.js (generated); audio is narration/en/story/<clip>.mp3 (same neural voice as the guided tour).
+// No device (robotic) speech is used here: if a clip is missing the card still shows its caption.
+const KID = { on: true, audio: null, key: '', view: null, id: null, facts: [], i: 0, bodyT: 0 };
+try { const q = new URLSearchParams(location.search).get('kid'), ls = localStorage.getItem('ca.kid'); KID.on = q != null ? q !== '0' : ls !== '0'; } catch (e) { }
+const STORY_VIEW_TITLE = { sky: 'My sky', earthmoon: 'Earth & Moon', planet: 'The Worlds', system: 'The Solar System', galaxy: 'Our Galaxy' };
+
+function storyStop() { if (KID.audio) { KID.audio.pause(); } }
+function storyPlay(key) {
+  storyStop(); if (!key || !NARR.enabled) return;
+  if (!KID.audio) KID.audio = new Audio();
+  KID.audio.src = 'narration/en/story/' + key + '.mp3';
+  const p = KID.audio.play(); if (p && p.catch) p.catch(() => { });
+}
+function storyMuteIcon() { const b = $('stMute'); if (b) { b.textContent = NARR.enabled ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(!NARR.enabled)); } }
+function storyShow(o) {
+  $('stTitle').textContent = o.title; $('stText').textContent = o.text;
+  $('stDots').innerHTML = o.n > 1 ? Array.from({ length: o.n }, (_, k) => '<i' + (k === o.i ? ' class="on"' : '') + '></i>').join('') : '';
+  $('stNext').style.display = o.n > 1 ? '' : 'none'; $('stReplay').style.display = o.key ? '' : 'none';
+  document.body.classList.add('story-on'); storyMuteIcon();
+  const c = $('story'); c.classList.remove('stPop'); void c.offsetWidth; c.classList.add('stPop');
+  KID.key = o.key; storyPlay(o.key);
+}
+function storyFact() { const n = KID.facts.length; storyShow({ title: KID.id, text: KID.facts[KID.i], key: KID.id + '-' + (KID.i + 1), n, i: KID.i }); }
+function storyReady() { return KID.on && performance.now() > (KID.quiet || 0) && !(typeof TOUR !== 'undefined' && TOUR.active) && !document.body.classList.contains('kidstart'); }
+function storyBody(id) {
+  if (!storyReady()) return;
+  KID.id = id; KID.i = 0; KID.bodyT = performance.now(); const f = STORY_BODIES[id];
+  if (f) { KID.facts = f; storyFact(); }
+  else { const d = BODY[id]; KID.facts = []; storyShow({ title: id, text: id + ' is a moon of ' + (d.parent || 'the Sun') + '. It is about ' + d.info.dia + ' across.', key: '', n: 1, i: 0 }); }
+  if ((S.view === 'system' || S.view === 'planet') && CAM.focus !== id) focusBody(id);
+}
+function storyView(v) {
+  if (!storyReady() || (v === 'planet' && performance.now() - KID.bodyT < 1800)) return;
+  const t = STORY_VIEWS['view-' + v]; if (!t) return;
+  KID.id = null; KID.facts = []; storyShow({ title: STORY_VIEW_TITLE[v] || v, text: t, key: 'view-' + v, n: 1, i: 0 });
+}
+function storyOnView() { if (S.view === KID.view) return; const first = KID.view == null; KID.view = S.view; if (!first) storyView(S.view); }
+
+// Kids press play and expect motion: leave 'live' mode and pick a speed they can actually see (live 1x looks frozen).
+function kidPlayPrep() {
+  if (!KID.on || S.view === 'galaxy' || S.view === 'sky' || LIFE.on) return;
+  if (S.live) { S.live = false; S.playing = false; }
+  if (S.speed === 1) S.speed = S.view === 'system' ? 86400 : 3600;
+}
+function kidStartHide() { document.body.classList.remove('kidstart'); storyStop(); }
+function kidSet(on) {
+  KID.on = !!on; try { localStorage.setItem('ca.kid', KID.on ? '1' : '0'); } catch (e) { }
+  document.body.classList.toggle('kid', KID.on); $('mmKidState').textContent = KID.on ? 'on' : 'off';
+  if (!KID.on) { storyStop(); document.body.classList.remove('story-on', 'kidstart'); }
+  window.dispatchEvent(new Event('resize'));
+}
+function wire_story() {
+  document.body.classList.toggle('kid', KID.on); $('mmKidState').textContent = KID.on ? 'on' : 'off';
+  $('ksText').textContent = STORY_VIEWS.start.replace(/^Welcome, space explorer!\s*/, '');
+  document.querySelector('.transport').addEventListener('click', e => { if (e.target.closest('#btnPlay')) kidPlayPrep(); }, true);
+  $('mmKid').addEventListener('click', () => { kidSet(!KID.on); closePops(); if (KID.on) { KID.view = null; storyOnView(); KID.view = S.view; storyView(S.view); } });
+  $('stClose').addEventListener('click', () => { storyStop(); document.body.classList.remove('story-on'); });
+  $('stMute').addEventListener('click', () => { narrationSetEnabled(!NARR.enabled); if (!NARR.enabled) storyStop(); storyMuteIcon(); });
+  $('stReplay').addEventListener('click', () => storyPlay(KID.key));
+  $('stNext').addEventListener('click', () => { if (KID.facts.length) { KID.i = (KID.i + 1) % KID.facts.length; storyFact(); } });
+  $('ksHear').addEventListener('click', () => storyPlay('start'));
+  $('ksTour').addEventListener('click', () => { kidStartHide(); closePops(); narrationSetEnabled(true); runTour(); });
+  $('ksSkip').addEventListener('click', kidStartHide);
+  $('kidStart').querySelectorAll('.ksGrid button').forEach(b => b.addEventListener('click', () => { kidStartHide(); KID.view = '__'; setView(b.dataset.v); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('kidstart')) kidStartHide(); });
+}
+function kidStartShow() { if (!KID.on || location.hash.length > 1) return; document.body.classList.add('kidstart'); try { $('ksTour').focus({ preventScroll: true }); } catch (e) { } }

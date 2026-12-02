@@ -387,7 +387,7 @@ function renderInfo(id) {
   $('infoFly').addEventListener('click', () => focusBody(id));
   $('infoBody').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { selectBody(b.dataset.m); focusBody(b.dataset.m); }));
 }
-function uiSelect(id) { renderInfo(id); }
+function uiSelect(id) { renderInfo(id); storyBody(id); }
 
 // ===== eclipse finder modal =====
 function openFinder() { $('mEcl').classList.add('open'); runFinder(); }
@@ -777,6 +777,6 @@ async function bootUI() {
   const tb = $('topbar'), setTop = () => { const b = Math.round(tb.getBoundingClientRect().bottom); if (b > 0) document.documentElement.style.setProperty('--top', b + 'px'); }; // hidden bar (tour) must not collapse it to 0
   new ResizeObserver(setTop).observe(tb); setTop();
   const dk = $('dock'), setDock = () => document.documentElement.style.setProperty('--dock', Math.round(dk.getBoundingClientRect().height) + 'px'); new ResizeObserver(setDock).observe(dk); setDock();
-  wire_galaxy(); wire_helix(); wire_picker(); wire_pops(); wire_events(); wire_search(); wire_toggles(); wire_timeline(); wire_keys(); wire_guide(); wire_nav(); wire_tour(); lifeBarSetup(); mgSyncUI();
-  markView(); syncPlayUI(); syncGalUI();
+  wire_galaxy(); wire_helix(); wire_picker(); wire_pops(); wire_events(); wire_search(); wire_toggles(); wire_timeline(); wire_keys(); wire_guide(); wire_nav(); wire_tour(); wire_story(); lifeBarSetup(); mgSyncUI();
+  markView(); syncPlayUI(); syncGalUI(); kidStartShow();
 }

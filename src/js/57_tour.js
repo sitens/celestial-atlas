@@ -91,6 +91,7 @@ function tourWait(ms) {
 }
 function tourStart(index = 0) {
   if (TOUR.active) { tourExit(); return; }
+  storyStop(); document.body.classList.remove('story-on', 'kidstart');
   TOUR.snapshot = tourSnapshot(); TOUR.active = true; TOUR.token++; TOUR.visited = new Set(); document.body.classList.add('touring'); $('tour').style.display = 'block'; $('btnTour').classList.add('on'); $('bars').style.display = 'none';
   ptrs.clear(); dragInfo = null; pinch0 = null;
   narrationInit(); narrationSetCaptions(NARR.captions); tourGo(index);
@@ -103,6 +104,7 @@ function tourPause(explore = false) {
 function tourResume() { if (!TOUR.active) return; document.body.classList.remove('tour-explore'); tourGo(TOUR.index); }
 function tourExplore() { if (!TOUR.active) return; tourPause(true); document.body.classList.add('tour-explore'); tourHandOver(); $('tourHint').textContent = 'Explore freely. Resume tour is above the dock.'; }
 function tourExit() {
+  KID.quiet = performance.now() + 3000; // restoring the old view must not start a story clip
   if (!TOUR.active) return; TOUR.active = false; TOUR.token++; narrationStop(); tourFade(false); if (TOUR.wait) { TOUR.wait(); TOUR.wait = null; }
   document.body.classList.remove('touring', 'tour-paused', 'tour-explore', 'no-captions'); $('tour').style.display = 'none'; $('tourChapters').classList.remove('open'); $('btnTour').classList.remove('on'); tourRestore(); TOUR.state = 'idle';
 }

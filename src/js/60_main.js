@@ -146,6 +146,7 @@ function markView() {
   if (S.view !== 'galaxy' && GV.merge) exitMerge();
   if (S.view === 'galaxy' && S.playing) S.playing = false;   // one transport: in the Galaxy it runs galactic time, so pause the clock
   updateSkyUI(); if (typeof syncPlayUI === 'function' && $('spdSel')) { syncPlayUI(); TL.lastKey = null; }
+  if (typeof storyOnView === 'function') storyOnView();
 }
 function updateSkyUI() { if ($('hxBar')) $('hxBar').style.display = HX.on && S.view !== 'sky' && S.view !== 'galaxy' ? 'flex' : 'none'; const gal = S.view === 'galaxy'; $('galBar').style.display = gal ? 'flex' : 'none'; $('galInfo').style.display = gal ? 'block' : 'none'; const sky = S.view === 'sky'; $('skyBar').style.display = sky ? 'flex' : 'none'; $('skyInfo').style.display = sky ? 'block' : 'none'; }
 function setScale(tr, keepCam) {

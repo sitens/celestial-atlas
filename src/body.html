@@ -32,6 +32,7 @@
 </div>
 
 <div id="mainMenu" class="pop">
+  <button id="mmKid">🧒 Kid mode: <b id="mmKidState">on</b></button>
   <button id="mmTime" data-i18n="🕒 Time travel…">🕒 Time travel…</button>
   <button id="mnL" data-i18n="📍 Place & weather">📍 Place &amp; weather</button>
   <button id="mnR" data-i18n="🌙 Sky & eclipses">🌙 Sky &amp; eclipses</button>
@@ -106,6 +107,11 @@
   <div id="gdText"></div>
   <div id="gdTips"></div>
 </aside>
+<aside id="story" role="region" aria-live="polite" aria-label="Story">
+  <div class="stHead"><b id="stTitle"></b><span class="grow"></span><button class="stIcon" id="stMute" aria-label="Sound on or off">🔊</button><button class="stIcon" id="stClose" aria-label="Close">✕</button></div>
+  <p id="stText"></p>
+  <div class="stFoot"><span id="stDots" aria-hidden="true"></span><span class="grow"></span><button class="stBtn" id="stReplay">↻ Hear again</button><button class="stBtn pri" id="stNext">Next fact ▶</button></div>
+</aside>
 <div id="tt" role="tooltip"></div>
 
 <footer id="dock">
@@ -164,6 +170,24 @@
     <span id="tourAudioStatus" role="status"></span>
   </div>
 </section>
+<div id="kidStart" role="dialog" aria-label="Welcome">
+  <div class="ksBox">
+    <div class="ksStars" aria-hidden="true">✦ ✧ ✦</div>
+    <h1>Welcome, space explorer!</h1>
+    <p id="ksText"></p>
+    <button class="ksGo" id="ksTour">🎬 Start the adventure</button>
+    <button class="ksHear" id="ksHear">🔊 Hear hello</button>
+    <div class="ksOr">or choose where to go</div>
+    <div class="ksGrid">
+      <button data-v="sky"><i>🌌</i><b>My sky</b><small>What is above me</small></button>
+      <button data-v="earthmoon"><i>🌍</i><b>Earth &amp; Moon</b><small>Our home</small></button>
+      <button data-v="planet"><i>🪐</i><b>Worlds</b><small>Meet the planets</small></button>
+      <button data-v="system"><i>☀</i><b>Solar System</b><small>The Sun's family</small></button>
+      <button data-v="galaxy"><i>✺</i><b>Galaxy</b><small>Billions of stars</small></button>
+    </div>
+    <button class="ksSkip" id="ksSkip">Explore on my own</button>
+  </div>
+</div>
 <div id="toast"></div>
 <div id="loading"><div class="ring"></div><small>Loading ephemeris &amp; textures</small></div>
 
