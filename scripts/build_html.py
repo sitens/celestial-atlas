@@ -18,6 +18,10 @@ class Shell(HTMLParser):
 def check(body, html):
     b, h = Shell(), Shell()
     b.feed(body); b.close(); h.feed(html); h.close()
+    import re, collections
+    dups = [k for k, v in collections.Counter(re.findall(r'\sid="([^"]+)"', body)).items() if v > 1]
+    if dups:
+        raise SystemExit("build failed: duplicate element ids in src/body.html: " + ", ".join(dups))
     if b.divs or not h.module:
         raise SystemExit(f"build failed: src/body.html is truncated or unbalanced (open divs: {b.divs}, app module script found: {h.module})")
 import shutil, subprocess, tempfile

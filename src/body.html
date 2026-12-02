@@ -107,6 +107,14 @@
   <div id="gdText"></div>
   <div id="gdTips"></div>
 </aside>
+<section id="timeM" role="dialog" aria-label="Time machine">
+  <div class="tmHead"><b>⏳ Time machine</b><span class="grow"></span><button class="stIcon" id="tmClose" aria-label="Close">✕</button></div>
+  <p id="tmText"></p>
+  <div class="tmBday"><label for="kidDate">🎂 My birthday</label><input type="date" id="kidDate" min="1900-01-01" max="2100-12-31"><button class="stBtn pri" id="tmBday">Go!</button></div>
+  <button class="tmBig" id="tmEcl">🌑 Next solar eclipse</button>
+  <button class="tmBig" id="tmFly">⏩ Make time fly</button>
+  <button class="tmBig" id="tmToday">⟲ Back to today</button>
+</section>
 <div id="stickerPop" aria-live="polite"></div>
 <nav id="worldBar" aria-label="Choose a planet or moon"><div id="wbPlanets"></div><div id="wbMoons"></div></nav>
 <aside id="story" role="region" aria-live="polite" aria-label="Story">
@@ -134,6 +142,7 @@
       <button class="chip" id="btnNow" data-tip="now">⟲ Now</button>
     </div>
     <button class="chip" id="btnOpt" data-tip="opt">⚙<span class="d-only" data-i18n="Options"> Options</span></button>
+    <button class="chip" id="btnTimeM">⏳<span class="d-only"> Time machine</span></button>
     <button class="chip" id="btnTour" data-tip="tour">🎬<span class="d-only" data-i18n="Tour"> Tour</span></button>
   </div>
 </footer>

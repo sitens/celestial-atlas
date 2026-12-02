@@ -112,6 +112,10 @@
   "hint-spin": "Try it! Drag with your finger to spin the world around. Pinch, or scroll, to zoom in and out.",
   "hint-galaxy": "Try it! Tap play to watch the galaxy turn. Pinch, or scroll, to zoom out and see our neighbours.",
   "badge-planets": "Wow! You met the Sun and every planet. You are a super space explorer!",
-  "badge-moons": "Amazing! You visited every moon on the list. Now you know the whole neighbourhood!"
+  "badge-moons": "Amazing! You visited every moon on the list. Now you know the whole neighbourhood!",
+  "time-open": "This is the time machine! Jump to your birthday, visit the next eclipse, or make time fly.",
+  "time-bday": "This is where the planets were on your birthday. Press play to watch them move!",
+  "time-eclipse": "An eclipse is when the Moon slides in front of the Sun. Never look at the Sun without special eclipse glasses!",
+  "time-fly": "Time is flying! Watch the planets zoom around the Sun."
  }
 }

@@ -35,7 +35,7 @@ def load():
 def write_js(c):
     views, bodies = {}, {}
     for k, t in c["clips"].items():
-        if k == "start" or k.startswith("view-") or k.startswith("hint-") or k.startswith("badge-"):
+        if k == "start" or k.startswith("view-") or k.startswith("hint-") or k.startswith("badge-") or k.startswith("time-"):
             views[k] = t
         else:
             name, n = k.rsplit("-", 1)

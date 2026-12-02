@@ -104,6 +104,34 @@ function kidSticker(id) {
   const award = (name, key, title, ids) => { if (KID.badges[name] || !done(ids)) return false; KID.badges[name] = 1; try { localStorage.setItem('ca.badges', JSON.stringify(KID.badges)); } catch (e) { } setTimeout(() => { if (!storyReady()) return; storyAutoSet(false); KID.id = null; KID.facts = []; storyShow({ title, text: STORY_VIEWS[key], key, n: 1, i: 0 }); }, 3200); return true; };
   if (!award('planets', 'badge-planets', '🏅 Super Explorer!', WB_PLANETS)) award('moons', 'badge-moons', '🏅 Moon Master!', moons);
 }
+// Time machine: the timeline is hidden in kid mode, so give kids three big, safe time jumps.
+function timeMOpen(on) {
+  document.body.classList.toggle('timem-on', !!on); if (!on) return; storyAutoSet(false);
+  $('tmText').textContent = STORY_VIEWS['time-open']; storyPlay('time-open');
+  try { const b = localStorage.getItem('ca.bday'); if (b && !$('kidDate').value) $('kidDate').value = b; } catch (e) { }
+}
+function timeMCard(title, key) { timeMOpen(false); KID.id = null; KID.facts = []; storyShow({ title, text: STORY_VIEWS[key], key, n: 1, i: 0 }); }
+function wire_timeM() {
+  $('btnTimeM').addEventListener('click', () => timeMOpen(!document.body.classList.contains('timem-on')));
+  $('tmClose').addEventListener('click', () => { storyStop(); timeMOpen(false); });
+  $('tmBday').addEventListener('click', () => {
+    const v = $('kidDate').value, m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) { toast('Pick your birthday first, then press Go!'); return; }
+    try { localStorage.setItem('ca.bday', v); } catch (e) { }
+    KID.view = '__'; setTime(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); setView('system');
+    timeMCard('🎂 ' + new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }), 'time-bday');
+  });
+  $('tmEcl').addEventListener('click', () => {
+    let t = null; try { t = stepGlobal('solar', Date.now(), 1); } catch (e) { }   // next eclipse after TODAY, even if the clock is somewhere else
+    if (!t) { toast('Still looking for the next eclipse. Try again in a moment.'); return; }
+    KID.view = '__'; setTime(t.peak); setView('earthmoon');
+    timeMCard('🌑 Next solar eclipse', 'time-eclipse');
+  });
+  $('tmFly').addEventListener('click', () => {
+    KID.view = '__'; setView('system'); S.live = false; S.speed = 86400; S.playing = true; syncPlayUI(); uiTimeChanged();
+    timeMCard('⏩ Time is flying', 'time-fly');
+  });
+  $('tmToday').addEventListener('click', () => { goLive(); timeMOpen(false); toast('Back to today!'); });
+}
 function kidStartHide() { document.body.classList.remove('kidstart'); storyStop(); }
 function kidSet(on) {
   KID.on = !!on; try { localStorage.setItem('ca.kid', KID.on ? '1' : '0'); } catch (e) { }
@@ -112,6 +140,7 @@ function kidSet(on) {
   window.dispatchEvent(new Event('resize'));
 }
 function wire_story() {
+  wire_timeM();
   worldBarBuild(); worldBarSync();
   document.body.classList.toggle('kid', KID.on); $('mmKidState').textContent = KID.on ? 'on' : 'off';
   if (NARR.enabled) setTimeout(() => narrationPrefetch('welcome'), 1500); // tour voice ready before the first tap
