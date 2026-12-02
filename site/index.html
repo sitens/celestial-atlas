@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://siten.ai/og/atlas.png">
 <meta name="twitter:title" content="Celestial Atlas — Earth &amp; Solar System, any place, any date">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.10.3","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.11.0","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb454'/%3E%3Ccircle cx='22' cy='11' r='5' fill='%23101830'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -362,6 +362,20 @@ body.kid #skyBar{gap:8px}body.kid #skyBar .seg button{min-width:44px}
 }
 @media (max-width:600px){body.kid #gScales button{padding:0 8px;font-size:13.5px}body.kid #galBar{padding:4px 6px}body.kid #gScales{gap:2px}}
 
+/* ===== Kid mode: planet and moon picker ===== */
+#worldBar{display:none;position:fixed;z-index:13;top:calc(var(--top) + 8px);left:50%;transform:translateX(-50%);flex-direction:column;gap:6px;max-width:min(96vw,1000px);pointer-events:none}
+#worldBar>div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:2px;justify-content:center}
+#worldBar>div::-webkit-scrollbar{display:none}
+#worldBar button{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line2);background:rgba(8,12,28,.84);color:#eaf1ff;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
+#worldBar button i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+#worldBar button:hover{background:rgba(40,56,110,.9)}
+#worldBar button.on{background:linear-gradient(180deg,#ffd27a,#ff9f4a);color:#2a1600;border-color:#ffd9a0}
+#wbMoons:empty{display:none}
+#wbMoons .wbl{align-self:center;color:#b6c4e2;font-size:14px;padding:0 4px;white-space:nowrap;text-shadow:0 0 6px #000}
+body.kid[data-view=system] #worldBar,body.kid[data-view=planet] #worldBar,body.kid[data-view=earthmoon] #worldBar{display:flex}
+body.kid.touring #worldBar,body.kid.kidstart #worldBar,body.kid.life #worldBar{display:none}
+@media (max-width:900px){#worldBar{left:8px;right:64px;transform:none;max-width:none}#worldBar>div{justify-content:flex-start}}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
@@ -477,6 +491,7 @@ body.kid #skyBar{gap:8px}body.kid #skyBar .seg button{min-width:44px}
   <div id="gdText"></div>
   <div id="gdTips"></div>
 </aside>
+<nav id="worldBar" aria-label="Choose a planet or moon"><div id="wbPlanets"></div><div id="wbMoons"></div></nav>
 <aside id="story" role="region" aria-live="polite" aria-label="Story">
   <div class="stHead"><b id="stTitle"></b><span class="grow"></span><button class="stIcon" id="stMute" aria-label="Sound on or off">🔊</button><button class="stIcon" id="stClose" aria-label="Close">✕</button></div>
   <p id="stText"></p>
@@ -3003,9 +3018,9 @@ function buildBodies() {
   const sat = mk('Saturn', { map: 'saturn', ringShadow: true, amb: 0.014 }, geoHi);
   mk('Uranus', { map: 'uranus', amb: 0.014 }, geoMid);
   mk('Neptune', { map: 'neptune', amb: 0.014 }, geoMid);
-  mk('Pluto', { color: '#b7a590' }, geoLo);
+  mk('Pluto', { map: moonTexKey('Pluto'), amb: 0.01 }, geoLo);
   mk('Moon', { map: 'moon', amb: 0.006, redUmbra: true }, geoMid);
-  for (const id of BODY_DEFS.filter(b => b.parent && b.id !== 'Moon').map(b => b.id)) mk(id, { color: BODY[id].color, amb: 0.012 }, geoLo);
+  for (const id of BODY_DEFS.filter(b => b.parent && b.id !== 'Moon').map(b => b.id)) mk(id, { map: moonTexKey(id), color: BODY[id].color, amb: 0.012 }, ['Io', 'Europa', 'Ganymede', 'Callisto', 'Titan', 'Triton'].includes(id) ? geoMid : geoLo);
   // Earth clouds
   const cm = makeLit({ map: 'earthClouds', clouds: true, amb: 0.01 });
   const clouds = new THREE.Mesh(geoHi, cm); clouds.matrixAutoUpdate = false; clouds.frustumCulled = false; clouds.renderOrder = 3; scene.add(clouds);
@@ -3384,6 +3399,73 @@ function updateLabels() {
     projectToScreen(pt, _scr); el.style.display = (!behind && faces) ? 'block' : 'none'; el.style.transform = `translate(${_scr.x - 4}px,${_scr.y - 8}px)`;
   }
 }
+
+// ===================== 21_moontex.js — painted surface textures for moons and Pluto (stylised, not photographs) =====================
+// Real photos exist for these worlds, but they are not bundled; these canvases give each one a recognisable character
+// (Io's volcano spots, Europa's cracked ice, Callisto's craters, Titan's haze, Enceladus' stripes, Triton's dimples, Pluto's heart).
+function _prng(seed) { let a = 0; for (const c of seed) a = (a * 31 + c.charCodeAt(0)) >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function moonCanvasTexture(id) {
+  const big = ['Io', 'Europa', 'Ganymede', 'Callisto', 'Titan', 'Triton', 'Pluto', 'Enceladus'].includes(id), W = big ? 1024 : 512, H = W / 2, R = _prng(id);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), base = BODY[id].color;
+  const wrap = (x, r, fn) => { fn(x); if (x < r) fn(x + W); if (x > W - r) fn(x - W); };   // keep features seamless across the u=0/1 seam
+  const blob = (x, y, rx, ry, col, a) => wrap(x, rx, xx => { g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.ellipse(xx, y, rx, ry, 0, 0, 7); g.fill(); });
+  const crater = (x, y, r, dark = 0.3) => wrap(x, r, xx => { g.globalAlpha = dark; g.fillStyle = '#000'; g.beginPath(); g.arc(xx, y, r, 0, 7); g.fill(); g.globalAlpha = dark * 0.9; g.fillStyle = '#fff'; g.beginPath(); g.arc(xx - r * 0.25, y - r * 0.25, r * 0.78, 0, 7); g.fill(); g.globalAlpha = dark * 0.7; g.fillStyle = '#000'; g.beginPath(); g.arc(xx + r * 0.1, y + r * 0.1, r * 0.62, 0, 7); g.fill(); });
+  const crack = (col, a, w, n, len) => { g.strokeStyle = col; g.lineCap = 'round'; for (let i = 0; i < n; i++) { let x = R() * W, y = R() * H, ang = R() * 6.28; g.globalAlpha = a * (0.5 + R() * 0.5); g.lineWidth = w * (0.6 + R()); g.beginPath(); g.moveTo(x, y); for (let k = 0; k < len; k++) { ang += (R() - 0.5) * 0.7; x += Math.cos(ang) * W / 60; y += Math.sin(ang) * W / 60; g.lineTo(x, y); } g.stroke(); } };
+  const speckle = (n, a) => { for (let i = 0; i < n; i++) { g.globalAlpha = a * R(); g.fillStyle = R() < 0.5 ? '#000' : '#fff'; g.fillRect(R() * W, R() * H, 1 + R() * 2, 1 + R() * 2); } };
+  g.fillStyle = base; g.fillRect(0, 0, W, H);
+  if (id === 'Io') {
+    g.fillStyle = '#e9d56b'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 40; i++) blob(R() * W, R() * H, 20 + R() * 70, 12 + R() * 40, ['#f4ecb0', '#d9a43a', '#c2562b'][i % 3], 0.35);
+    for (let i = 0; i < 28; i++) { const x = R() * W, y = H * (0.12 + R() * 0.76); blob(x, y, 26 + R() * 18, 18 + R() * 12, '#d8532a', 0.45); blob(x, y, 10 + R() * 8, 7 + R() * 5, '#2a1c14', 0.95); }
+    speckle(900, 0.25);
+  } else if (id === 'Europa') {
+    g.fillStyle = '#ebe4d6'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 26; i++) blob(R() * W, R() * H, 30 + R() * 90, 20 + R() * 40, '#b98a5e', 0.18);
+    crack('#9a5a38', 0.55, 2.2, 70, 26); crack('#c9a47e', 0.4, 4, 24, 20); speckle(500, 0.12);
+  } else if (id === 'Ganymede') {
+    g.fillStyle = '#9b9183'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 18; i++) blob(R() * W, R() * H, 50 + R() * 110, 30 + R() * 60, '#4f473d', 0.55);
+    for (let i = 0; i < 16; i++) blob(R() * W, R() * H, 40 + R() * 80, 20 + R() * 40, '#cfc6b6', 0.4);
+    crack('#e6dfd0', 0.3, 1.6, 50, 22); for (let i = 0; i < 70; i++) crater(R() * W, R() * H, 3 + R() * 9, 0.28); for (let i = 0; i < 8; i++) blob(R() * W, R() * H, 6, 6, '#fff', 0.8);
+  } else if (id === 'Callisto') {
+    g.fillStyle = '#6c6359'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 20; i++) blob(R() * W, R() * H, 40 + R() * 90, 25 + R() * 50, '#4a423a', 0.4);
+    for (let i = 0; i < 260; i++) crater(R() * W, R() * H, 2 + Math.pow(R(), 3) * 18, 0.4); for (let i = 0; i < 40; i++) blob(R() * W, R() * H, 3, 3, '#f1ece2', 0.85);
+    const vx = W * 0.3, vy = H * 0.45; for (let k = 1; k < 6; k++) { g.globalAlpha = 0.25; g.strokeStyle = '#d8d0c4'; g.lineWidth = 2; g.beginPath(); g.arc(vx, vy, k * 20, 0, 7); g.stroke(); }  // Valhalla-style rings
+  } else if (id === 'Titan') {
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#c98a3c'); gr.addColorStop(0.5, '#e9aa55'); gr.addColorStop(1, '#c58538'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 40; i++) blob(R() * W, H * (0.1 + R() * 0.8), 80 + R() * 200, 6 + R() * 14, R() < 0.5 ? '#f3c27a' : '#b87a30', 0.18);
+  } else if (id === 'Enceladus') {
+    g.fillStyle = '#f6fafc'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 30; i++) blob(R() * W, R() * H, 30 + R() * 70, 20 + R() * 30, '#dce9f2', 0.4);
+    for (let i = 0; i < 5; i++) { g.globalAlpha = 0.75; g.strokeStyle = '#6aa8d6'; g.lineWidth = 3.5; g.beginPath(); const y0 = H * (0.82 + i * 0.03); g.moveTo(0, y0); for (let x = 0; x <= W; x += 16) g.lineTo(x, y0 + Math.sin(x / 40 + i) * 6); g.stroke(); }
+    for (let i = 0; i < 40; i++) crater(R() * W, R() * H * 0.8, 2 + R() * 9, 0.14);
+  } else if (id === 'Triton') {
+    g.fillStyle = '#d7c4bb'; g.fillRect(0, 0, W, H);
+    g.globalAlpha = 0.9; g.fillStyle = '#f4e9e6'; g.fillRect(0, 0, W, H * 0.22);
+    for (let i = 0; i < 150; i++) blob(R() * W, H * (0.25 + R() * 0.7), 6 + R() * 12, 5 + R() * 9, '#9b8277', 0.35);
+    for (let i = 0; i < 12; i++) blob(R() * W, H * (0.4 + R() * 0.5), 18, 4, '#3a3033', 0.55);
+  } else if (id === 'Pluto') {
+    g.fillStyle = '#b79c85'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 24; i++) blob(R() * W, R() * H, 30 + R() * 80, 20 + R() * 40, i % 2 ? '#7d5f4b' : '#d8c3ac', 0.35);
+    blob(W * 0.08, H * 0.58, 40, 70, '#4a3328', 0.7);                           // dark "whale" on the far side
+    const hx = W * 0.5, hy = H * 0.5; g.globalAlpha = 0.95; g.fillStyle = '#f3e6d4'; // the bright heart (Tombaugh Regio)
+    g.beginPath(); g.moveTo(hx, hy + 58); g.bezierCurveTo(hx - 105, hy - 12, hx - 48, hy - 78, hx, hy - 24); g.bezierCurveTo(hx + 48, hy - 78, hx + 105, hy - 12, hx, hy + 58); g.fill();
+    speckle(300, 0.1);
+  } else {
+    // small airless moons: grey cratered lumps (Phobos, Deimos, Mimas, Dione, Ariel, ...)
+    for (let i = 0; i < 14; i++) blob(R() * W, R() * H, 30 + R() * 80, 20 + R() * 40, R() < 0.5 ? '#000' : '#fff', 0.1);
+    const n = id === 'Mimas' ? 120 : 160; for (let i = 0; i < n; i++) crater(R() * W, R() * H, 2 + Math.pow(R(), 2.5) * (id === 'Mimas' ? 22 : 14), 0.32);
+    if (id === 'Mimas') crater(W * 0.25, H * 0.5, 38, 0.5);                        // Herschel crater
+    speckle(300, 0.15);
+  }
+  const dim = { Io: 0.34, Europa: 0.38, Enceladus: 0.34, Triton: 0.2, Titan: 0.1, Pluto: 0.1 }[id];   // very bright worlds: keep detail from blowing out in the Sun's light
+  if (dim) { g.globalAlpha = dim; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping; t.needsUpdate = true;
+  return t;
+}
+function moonTexKey(id) { const k = 'proc:' + id; if (!_tex[k]) _tex[k] = moonCanvasTexture(id); return k; }
 
 // ===================== 25_post.js — HDR bloom (render target + dual-filter blur), keeps the log-depth scene intact =====================
 const POST = { ok: false, rt: null, mips: [], quad: null, scene: null, cam: null, samples: 0, strength: 0.62, threshold: 0.85, knee: 0.55 };
@@ -6218,7 +6300,7 @@ function tourSunTick(dt, t) {
 
 // ===================== 59_story_data.js - GENERATED by scripts/generate_story.py from scripts/story_content.json; do not edit =====================
 const STORY_VIEWS = {"start": "Welcome, space explorer! Tap Start the adventure for a guided tour, or pick a place to explore on your own.", "view-sky": "This is your sky, just as you would see it outside. Tap the Sun or the Moon to find them. Drag to look around.", "view-earthmoon": "Here are Earth and the Moon, drawn at their true sizes. The Moon is far away. About thirty Earths could fit in the space between them!", "view-planet": "Welcome to the Worlds! Tap any planet or moon to hear its story. Drag to spin around it, and pinch or scroll to get closer.", "view-system": "This is our Solar System, seen from above. The Sun is in the middle, and the planets travel around it. Tap a planet to meet it!", "view-galaxy": "Now we are zooming out to our galaxy, the Milky Way. It has hundreds of billions of stars, and our Sun is just one of them! Press play to watch it turn."};
-const STORY_BODIES = {"Sun": ["I am the Sun, a giant ball of hot, glowing gas. More than one million Earths could fit inside me!", "My light takes about eight minutes to reach Earth. So you see me as I was eight minutes ago.", "I am a star, just like the stars you see at night. I look bigger because I am so much closer."], "Mercury": ["Mercury is the smallest planet, and the closest to the Sun. It is only a little bigger than our Moon.", "A year on Mercury is only eighty-eight Earth days. It zooms around the Sun faster than any other planet!", "Mercury has almost no air. It is very hot in the day, and freezing cold at night."], "Venus": ["Venus is the hottest planet, even hotter than Mercury! Its thick, cloudy air traps heat like a blanket.", "Venus spins backwards compared to most planets. On Venus, the Sun would rise in the west!", "Venus is almost the same size as Earth, so it is called Earth's twin. But nobody could live there."], "Earth": ["This is our home, planet Earth! It is the only place we know where living things can grow.", "Most of Earth is covered by water. The oceans make it look blue from space.", "Earth spins once every day, and travels around the Sun once every year. You are riding it right now!"], "Moon": ["The Moon is Earth's best friend in space. It goes around our planet about once every month.", "The Moon does not make its own light. It shines because it bounces sunlight back to us.", "People have walked on the Moon! Twelve astronauts visited it, a long time ago."], "Mars": ["Mars is called the Red Planet, because its dusty ground is full of rust.", "Mars has the tallest volcano we know about. It is more than twice as tall as Mount Everest!", "Robot explorers called rovers have driven across Mars, looking for clues about water."], "Jupiter": ["Jupiter is the biggest planet. More than one thousand Earths could fit inside it!", "The big red spot is a giant storm, bigger than Earth. It has been swirling for hundreds of years.", "Jupiter has more than ninety moons. Tap one of the four big ones: Io, Europa, Ganymede or Callisto."], "Saturn": ["Saturn is famous for its beautiful rings. They are made of billions of pieces of ice and rock.", "Saturn is so light for its size that it would float, if you had a bathtub big enough!", "Saturn has more than one hundred moons. Its biggest moon, Titan, is wrapped in thick orange clouds."], "Uranus": ["Uranus is an ice giant. It looks pale blue-green because of a gas called methane.", "Uranus spins on its side, like a ball rolling around the Sun!", "Uranus is so far away that one trip around the Sun takes eighty-four Earth years."], "Neptune": ["Neptune is the farthest planet from the Sun. It is dark, cold, and very windy.", "Neptune has the fastest winds in the solar system, much faster than any hurricane on Earth.", "One year on Neptune lasts almost one hundred and sixty-five Earth years!"], "Pluto": ["Pluto is a dwarf planet, smaller than our Moon. It lives far out in the cold edge of the solar system.", "Pluto has a big heart-shaped patch of ice. A spacecraft called New Horizons saw it up close in two thousand fifteen.", "One year on Pluto lasts about two hundred and forty-eight Earth years."], "Io": ["Io is a moon of Jupiter, and it has hundreds of volcanoes. It is the most volcanic place we know!", "Io is yellow, orange and red, because its ground is covered with a yellow stuff called sulfur."], "Europa": ["Europa is a moon of Jupiter, covered by a shell of ice. Under the ice is a huge ocean of salty water.", "Scientists wonder if living things could be hiding in Europa's secret ocean."], "Ganymede": ["Ganymede is a moon of Jupiter, and the biggest moon in the solar system. It is even bigger than the planet Mercury!", "Ganymede is the only moon we know that has its own magnetic field, like a giant invisible magnet."], "Callisto": ["Callisto is a moon of Jupiter, almost as wide as the planet Mercury.", "Callisto is covered in craters, made by space rocks that have been crashing into it for billions of years."], "Titan": ["Titan is Saturn's biggest moon. It has thick orange clouds, and it is bigger than the planet Mercury.", "Titan has rivers and lakes, but they are not made of water. They are made of liquid gas, like the kind in a lighter!"], "Enceladus": ["Enceladus is a small, shiny moon of Saturn. It is covered in bright white ice.", "Fountains of icy water shoot out of Enceladus into space!"], "Triton": ["Triton is the biggest moon of Neptune. It is so cold that its ground is frozen solid.", "Triton goes around Neptune backwards, the opposite way to how Neptune spins."]};
+const STORY_BODIES = {"Ariel": ["You are looking at Ariel, a bright, icy moon of Uranus.", "Ariel has long canyons and valleys carved across its surface.", "Ariel is one of the brightest moons around Uranus."], "Callisto": ["You are looking at Callisto. Almost everywhere you look, there are craters.", "Callisto is a moon of Jupiter, almost as wide as the planet Mercury.", "Callisto is covered in craters, made by space rocks that have been crashing into it for billions of years."], "Deimos": ["You are looking at Deimos, the smaller moon of Mars. It is only about twelve kilometres wide.", "Deimos takes about thirty hours to go around Mars.", "From Mars, Deimos would look like a bright star in the sky, not like a round moon."], "Earth": ["You are looking at Earth. The blue is ocean, the white swirls are clouds, and the lights are cities at night.", "This is our home, planet Earth! It is the only place we know where living things can grow.", "Most of Earth is covered by water. The oceans make it look blue from space.", "Earth spins once every day, and travels around the Sun once every year. You are riding it right now!", "Earth's Moon is slowly moving away from us, about as fast as your fingernails grow."], "Enceladus": ["You are looking at Enceladus. It is covered in clean, bright ice, and the blue lines are cracks.", "Enceladus is a small, shiny moon of Saturn. It is covered in bright white ice.", "Fountains of icy water shoot out of Enceladus into space!"], "Europa": ["You are looking at Europa. The brown lines are cracks in its icy shell.", "Europa is a moon of Jupiter, covered by a shell of ice. Under the ice is a huge ocean of salty water.", "Scientists wonder if living things could be hiding in Europa's secret ocean."], "Ganymede": ["You are looking at Ganymede. The dark areas are very old ground, and the light areas are younger and grooved.", "Ganymede is a moon of Jupiter, and the biggest moon in the solar system. It is even bigger than the planet Mercury!", "Ganymede is the only moon we know that has its own magnetic field, like a giant invisible magnet."], "Iapetus": ["You are looking at Iapetus, a moon of Saturn with two faces. One side is dark, and the other side is bright.", "Iapetus has a tall ridge around its middle, like the seam on a walnut.", "Iapetus is so far from Saturn that it takes almost eighty days to go around it."], "Io": ["You are looking at Io. The dark spots are volcanoes, and the yellow and orange colors come from sulfur.", "Io is a moon of Jupiter, and it has hundreds of volcanoes. It is the most volcanic place we know!", "Io is yellow, orange and red, because its ground is covered with a yellow stuff called sulfur."], "Jupiter": ["You are looking at Jupiter. The stripes are giant clouds, blown around by powerful winds.", "Jupiter is the biggest planet. More than one thousand Earths could fit inside it!", "The big red spot is a giant storm, bigger than Earth. It has been swirling for hundreds of years.", "Jupiter has more than ninety moons. Tap one of the four big ones: Io, Europa, Ganymede or Callisto.", "Jupiter spins faster than any other planet. One day there lasts only about ten hours."], "Mars": ["You are looking at Mars. Orange-red dust covers its ground, and white caps of ice sit at its poles.", "Mars is called the Red Planet, because its dusty ground is full of rust.", "Mars has the tallest volcano we know about. It is more than twice as tall as Mount Everest!", "Robot explorers called rovers have driven across Mars, looking for clues about water.", "Mars has seasons, like Earth, and giant dust storms that can cover the whole planet."], "Mercury": ["You are looking at Mercury. Its gray, bumpy surface is covered with craters, just like our Moon.", "Mercury is the smallest planet, and the closest to the Sun. It is only a little bigger than our Moon.", "A year on Mercury is only eighty-eight Earth days. It zooms around the Sun faster than any other planet!", "Mercury has almost no air. It is very hot in the day, and freezing cold at night.", "Mercury has ice hiding in deep, dark craters near its poles, even though it is so close to the Sun!"], "Miranda": ["You are looking at Miranda, a small moon of Uranus that looks like a patchwork quilt.", "Miranda has giant cliffs and canyons. It looks as if it was broken apart and put back together.", "Miranda is only about four hundred and seventy kilometres wide, much smaller than our Moon."], "Moon": ["You are looking at the Moon. The dark patches are huge old lava plains, and the round dents are craters.", "The Moon is Earth's best friend in space. It goes around our planet about once every month.", "The Moon does not make its own light. It shines because it bounces sunlight back to us.", "People have walked on the Moon! Twelve astronauts visited it, a long time ago.", "The Moon always shows us the same face, because it spins once each time it goes around Earth."], "Neptune": ["You are looking at Neptune. Its deep blue color comes from methane gas in its cold air.", "Neptune is the farthest planet from the Sun. It is dark, cold, and very windy.", "Neptune has the fastest winds in the solar system, much faster than any hurricane on Earth.", "One year on Neptune lasts almost one hundred and sixty-five Earth years!", "Neptune was found using math before anyone saw it with a telescope!"], "Oberon": ["You are looking at Oberon, an icy moon of Uranus covered with craters.", "Oberon is named after the king of the fairies in a Shakespeare play.", "Oberon is the farthest of the big moons of Uranus."], "Phobos": ["You are looking at Phobos, a tiny lumpy moon of Mars. It looks like a potato covered with craters.", "Phobos goes around Mars three times every day!", "Someday, far in the future, Phobos may crash into Mars or break apart into a ring."], "Pluto": ["You are looking at Pluto. The bright, heart-shaped area is a plain of frozen nitrogen ice.", "Pluto is a dwarf planet, smaller than our Moon. It lives far out in the cold edge of the solar system.", "Pluto has a big heart-shaped patch of ice. A spacecraft called New Horizons saw it up close in two thousand fifteen.", "One year on Pluto lasts about two hundred and forty-eight Earth years.", "Pluto has five moons. The biggest one, Charon, is about half as wide as Pluto."], "Rhea": ["You are looking at Rhea, Saturn's second biggest moon. It is a ball of ice and rock covered in craters.", "Rhea is less than half as wide as our Moon.", "Rhea may have its own faint ring, but scientists are still checking."], "Saturn": ["You are looking at Saturn. The shining rings are made of ice, from tiny specks to chunks as big as houses.", "Saturn is famous for its beautiful rings. They are made of billions of pieces of ice and rock.", "Saturn is so light for its size that it would float, if you had a bathtub big enough!", "Saturn has more than one hundred moons. Its biggest moon, Titan, is wrapped in thick orange clouds.", "Saturn's rings are very wide, but very thin, like a flat record."], "Sun": ["You are looking at the Sun, our star. The bright glow is hot gas, and it gives us light and warmth.", "I am the Sun, a giant ball of hot, glowing gas. More than one million Earths could fit inside me!", "My light takes about eight minutes to reach Earth. So you see me as I was eight minutes ago.", "I am a star, just like the stars you see at night. I look bigger because I am so much closer.", "The Sun is about four and a half billion years old, and it will keep shining for billions of years more."], "Titan": ["You are looking at Titan. A thick orange haze hides its surface from view.", "Titan is Saturn's biggest moon. It has thick orange clouds, and it is bigger than the planet Mercury.", "Titan has rivers and lakes, but they are not made of water. They are made of liquid gas, like the kind in a lighter!"], "Titania": ["You are looking at Titania, the biggest moon of Uranus. It is made of ice and rock.", "Titania has huge cracks and valleys. It is named after a fairy queen in a play by Shakespeare.", "Titania takes about nine days to go once around Uranus."], "Triton": ["You are looking at Triton. The pinkish ice at the top is its frozen polar cap.", "Triton is the biggest moon of Neptune. It is so cold that its ground is frozen solid.", "Triton goes around Neptune backwards, the opposite way to how Neptune spins."], "Uranus": ["You are looking at Uranus. It is smooth and pale blue-green, with very faint rings around it.", "Uranus is an ice giant. It looks pale blue-green because of a gas called methane.", "Uranus spins on its side, like a ball rolling around the Sun!", "Uranus is so far away that one trip around the Sun takes eighty-four Earth years.", "Uranus has thirteen rings and more than twenty moons, many named after characters in plays."], "Venus": ["You are looking at Venus. Thick yellow clouds wrap all around it, so we cannot see its surface.", "Venus is the hottest planet, even hotter than Mercury! Its thick, cloudy air traps heat like a blanket.", "Venus spins backwards compared to most planets. On Venus, the Sun would rise in the west!", "Venus is almost the same size as Earth, so it is called Earth's twin. But nobody could live there.", "A day on Venus is longer than its year! It spins very, very slowly."]};
 
 // ===================== 59_story_ui.js — Kid mode: start screen + story card, spoken in the tour's recorded voice =====================
 // Captions come from 59_story_data.js (generated); audio is narration/en/story/<clip>.mp3 (same neural voice as the guided tour).
@@ -6243,7 +6325,7 @@ function storyShow(o) {
   const c = $('story'); c.classList.remove('stPop'); void c.offsetWidth; c.classList.add('stPop');
   KID.key = o.key; storyPlay(o.key);
 }
-function storyFact() { const n = KID.facts.length; storyShow({ title: KID.id, text: KID.facts[KID.i], key: KID.id + '-' + (KID.i + 1), n, i: KID.i }); }
+function storyFact() { const n = KID.facts.length; storyShow({ title: KID.id, text: KID.facts[KID.i], key: KID.id + '-' + KID.i, n, i: KID.i }); }
 function storyReady() { return KID.on && performance.now() > (KID.quiet || 0) && !(typeof TOUR !== 'undefined' && TOUR.active) && !document.body.classList.contains('kidstart'); }
 function storyBody(id) {
   if (!storyReady()) return;
@@ -6251,13 +6333,14 @@ function storyBody(id) {
   if (f) { KID.facts = f; storyFact(); }
   else { const d = BODY[id]; KID.facts = []; storyShow({ title: id, text: id + ' is a moon of ' + (d.parent || 'the Sun') + '. It is about ' + d.info.dia + ' across.', key: '', n: 1, i: 0 }); }
   if ((S.view === 'system' || S.view === 'planet') && CAM.focus !== id) focusBody(id);
+  worldBarSync();
 }
 function storyView(v) {
   if (!storyReady() || (v === 'planet' && performance.now() - KID.bodyT < 1800)) return;
   const t = STORY_VIEWS['view-' + v]; if (!t) return;
   KID.id = null; KID.facts = []; storyShow({ title: STORY_VIEW_TITLE[v] || v, text: t, key: 'view-' + v, n: 1, i: 0 });
 }
-function storyOnView() { if (S.view === KID.view) return; const first = KID.view == null; KID.view = S.view; if (!first) storyView(S.view); }
+function storyOnView() { worldBarSync(); if (S.view === KID.view) return; const first = KID.view == null; KID.view = S.view; if (!first) storyView(S.view); }
 
 // Kids press play and expect motion: leave 'live' mode and pick a speed they can actually see (live 1x looks frozen).
 function kidPlayPrep() {
@@ -6271,6 +6354,20 @@ function kidDrift(dt) {
   if (!KID.on || (typeof TOUR !== 'undefined' && TOUR.active) || CAM.tween || ptrs.size || LIFE.on || !(S.view === 'system' || S.view === 'planet' || S.view === 'earthmoon')) return;
   if (performance.now() - KID.touch > 4000) CAM.yaw += dt * 0.045;
 }
+// Planet and moon picker: tap any world to fly there, hear what you are looking at, and read facts.
+const WB_PLANETS = ['Sun', 'Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
+function worldBarBuild() {
+  $('wbPlanets').innerHTML = WB_PLANETS.map(id => '<button data-id="' + id + '"><i style="background:' + BODY[id].color + '"></i>' + id + '</button>').join('');
+  const go = e => { const b = e.target.closest('button[data-id]'); if (!b) return; KID.touch = performance.now(); selectBody(b.dataset.id); focusBody(b.dataset.id); };
+  $('wbPlanets').addEventListener('click', go); $('wbMoons').addEventListener('click', go);
+}
+function worldBarSync() {
+  const sel = S.selected, b = sel && BODY[sel], par = b ? (b.parent || sel) : null;
+  $('wbPlanets').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.id === par));
+  const moons = par && MOONS_OF[par] ? MOONS_OF[par].filter(m => STORY_BODIES[m]) : [], key = moons.join() + '|' + sel;
+  if (key === worldBarSync.key) return; worldBarSync.key = key;
+  $('wbMoons').innerHTML = moons.length ? '<span class="wbl">Moons of ' + par + ':</span>' + moons.map(m => '<button data-id="' + m + '"' + (m === sel ? ' class="on"' : '') + '><i style="background:' + BODY[m].color + '"></i>' + m + '</button>').join('') : '';
+}
 function kidStartHide() { document.body.classList.remove('kidstart'); storyStop(); }
 function kidSet(on) {
   KID.on = !!on; try { localStorage.setItem('ca.kid', KID.on ? '1' : '0'); } catch (e) { }
@@ -6279,6 +6376,7 @@ function kidSet(on) {
   window.dispatchEvent(new Event('resize'));
 }
 function wire_story() {
+  worldBarBuild(); worldBarSync();
   document.body.classList.toggle('kid', KID.on); $('mmKidState').textContent = KID.on ? 'on' : 'off';
   if (NARR.enabled) setTimeout(() => narrationPrefetch('welcome'), 1500); // tour voice ready before the first tap
   for (const id of ['ksTour', 'btnTour']) $(id).addEventListener('pointerenter', () => narrationPrefetch('welcome'), { once: true });

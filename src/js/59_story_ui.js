@@ -21,7 +21,7 @@ function storyShow(o) {
   const c = $('story'); c.classList.remove('stPop'); void c.offsetWidth; c.classList.add('stPop');
   KID.key = o.key; storyPlay(o.key);
 }
-function storyFact() { const n = KID.facts.length; storyShow({ title: KID.id, text: KID.facts[KID.i], key: KID.id + '-' + (KID.i + 1), n, i: KID.i }); }
+function storyFact() { const n = KID.facts.length; storyShow({ title: KID.id, text: KID.facts[KID.i], key: KID.id + '-' + KID.i, n, i: KID.i }); }
 function storyReady() { return KID.on && performance.now() > (KID.quiet || 0) && !(typeof TOUR !== 'undefined' && TOUR.active) && !document.body.classList.contains('kidstart'); }
 function storyBody(id) {
   if (!storyReady()) return;
@@ -29,13 +29,14 @@ function storyBody(id) {
   if (f) { KID.facts = f; storyFact(); }
   else { const d = BODY[id]; KID.facts = []; storyShow({ title: id, text: id + ' is a moon of ' + (d.parent || 'the Sun') + '. It is about ' + d.info.dia + ' across.', key: '', n: 1, i: 0 }); }
   if ((S.view === 'system' || S.view === 'planet') && CAM.focus !== id) focusBody(id);
+  worldBarSync();
 }
 function storyView(v) {
   if (!storyReady() || (v === 'planet' && performance.now() - KID.bodyT < 1800)) return;
   const t = STORY_VIEWS['view-' + v]; if (!t) return;
   KID.id = null; KID.facts = []; storyShow({ title: STORY_VIEW_TITLE[v] || v, text: t, key: 'view-' + v, n: 1, i: 0 });
 }
-function storyOnView() { if (S.view === KID.view) return; const first = KID.view == null; KID.view = S.view; if (!first) storyView(S.view); }
+function storyOnView() { worldBarSync(); if (S.view === KID.view) return; const first = KID.view == null; KID.view = S.view; if (!first) storyView(S.view); }
 
 // Kids press play and expect motion: leave 'live' mode and pick a speed they can actually see (live 1x looks frozen).
 function kidPlayPrep() {
@@ -49,6 +50,20 @@ function kidDrift(dt) {
   if (!KID.on || (typeof TOUR !== 'undefined' && TOUR.active) || CAM.tween || ptrs.size || LIFE.on || !(S.view === 'system' || S.view === 'planet' || S.view === 'earthmoon')) return;
   if (performance.now() - KID.touch > 4000) CAM.yaw += dt * 0.045;
 }
+// Planet and moon picker: tap any world to fly there, hear what you are looking at, and read facts.
+const WB_PLANETS = ['Sun', 'Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
+function worldBarBuild() {
+  $('wbPlanets').innerHTML = WB_PLANETS.map(id => '<button data-id="' + id + '"><i style="background:' + BODY[id].color + '"></i>' + id + '</button>').join('');
+  const go = e => { const b = e.target.closest('button[data-id]'); if (!b) return; KID.touch = performance.now(); selectBody(b.dataset.id); focusBody(b.dataset.id); };
+  $('wbPlanets').addEventListener('click', go); $('wbMoons').addEventListener('click', go);
+}
+function worldBarSync() {
+  const sel = S.selected, b = sel && BODY[sel], par = b ? (b.parent || sel) : null;
+  $('wbPlanets').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.id === par));
+  const moons = par && MOONS_OF[par] ? MOONS_OF[par].filter(m => STORY_BODIES[m]) : [], key = moons.join() + '|' + sel;
+  if (key === worldBarSync.key) return; worldBarSync.key = key;
+  $('wbMoons').innerHTML = moons.length ? '<span class="wbl">Moons of ' + par + ':</span>' + moons.map(m => '<button data-id="' + m + '"' + (m === sel ? ' class="on"' : '') + '><i style="background:' + BODY[m].color + '"></i>' + m + '</button>').join('') : '';
+}
 function kidStartHide() { document.body.classList.remove('kidstart'); storyStop(); }
 function kidSet(on) {
   KID.on = !!on; try { localStorage.setItem('ca.kid', KID.on ? '1' : '0'); } catch (e) { }
@@ -57,6 +72,7 @@ function kidSet(on) {
   window.dispatchEvent(new Event('resize'));
 }
 function wire_story() {
+  worldBarBuild(); worldBarSync();
   document.body.classList.toggle('kid', KID.on); $('mmKidState').textContent = KID.on ? 'on' : 'off';
   if (NARR.enabled) setTimeout(() => narrationPrefetch('welcome'), 1500); // tour voice ready before the first tap
   for (const id of ['ksTour', 'btnTour']) $(id).addEventListener('pointerenter', () => narrationPrefetch('welcome'), { once: true });

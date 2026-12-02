@@ -329,9 +329,9 @@ function buildBodies() {
   const sat = mk('Saturn', { map: 'saturn', ringShadow: true, amb: 0.014 }, geoHi);
   mk('Uranus', { map: 'uranus', amb: 0.014 }, geoMid);
   mk('Neptune', { map: 'neptune', amb: 0.014 }, geoMid);
-  mk('Pluto', { color: '#b7a590' }, geoLo);
+  mk('Pluto', { map: moonTexKey('Pluto'), amb: 0.01 }, geoLo);
   mk('Moon', { map: 'moon', amb: 0.006, redUmbra: true }, geoMid);
-  for (const id of BODY_DEFS.filter(b => b.parent && b.id !== 'Moon').map(b => b.id)) mk(id, { color: BODY[id].color, amb: 0.012 }, geoLo);
+  for (const id of BODY_DEFS.filter(b => b.parent && b.id !== 'Moon').map(b => b.id)) mk(id, { map: moonTexKey(id), color: BODY[id].color, amb: 0.012 }, ['Io', 'Europa', 'Ganymede', 'Callisto', 'Titan', 'Triton'].includes(id) ? geoMid : geoLo);
   // Earth clouds
   const cm = makeLit({ map: 'earthClouds', clouds: true, amb: 0.01 });
   const clouds = new THREE.Mesh(geoHi, cm); clouds.matrixAutoUpdate = false; clouds.frustumCulled = false; clouds.renderOrder = 3; scene.add(clouds);

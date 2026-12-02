@@ -70,7 +70,16 @@ async def gen(c, force):
         if p.is_file() and not force and cache.get(k) == t:
             continue
         print("generating", k, flush=True)
-        await edge_tts.Communicate(t, c["voice"], rate=c["rate"]).save(str(p))
+        for attempt in range(6):  # the free service sometimes drops a request or rate-limits
+            try:
+                await edge_tts.Communicate(t, c["voice"], rate=c["rate"]).save(str(p))
+                break
+            except Exception as e:
+                if attempt == 5:
+                    raise
+                print(f"  retry {attempt + 1} ({type(e).__name__})", flush=True)
+                await asyncio.sleep(3 * (attempt + 1))
+        await asyncio.sleep(0.4)
         cache[k] = t
         CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
 
