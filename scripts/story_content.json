@@ -110,6 +110,8 @@
   "Venus-3": "Venus is almost the same size as Earth, so it is called Earth's twin. But nobody could live there.",
   "Venus-4": "A day on Venus is longer than its year! It spins very, very slowly.",
   "hint-spin": "Try it! Drag with your finger to spin the world around. Pinch, or scroll, to zoom in and out.",
-  "hint-galaxy": "Try it! Tap play to watch the galaxy turn. Pinch, or scroll, to zoom out and see our neighbours."
+  "hint-galaxy": "Try it! Tap play to watch the galaxy turn. Pinch, or scroll, to zoom out and see our neighbours.",
+  "badge-planets": "Wow! You met the Sun and every planet. You are a super space explorer!",
+  "badge-moons": "Amazing! You visited every moon on the list. Now you know the whole neighbourhood!"
  }
 }

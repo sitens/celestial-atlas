@@ -343,8 +343,9 @@ body.kid #skyBar{gap:8px}body.kid #skyBar .seg button{min-width:44px}
 @media (max-width:600px){body.kid #gScales button{padding:0 8px;font-size:13.5px}body.kid #galBar{padding:4px 6px}body.kid #gScales{gap:2px}}
 
 /* ===== Kid mode: planet and moon picker ===== */
-#worldBar{display:none;position:fixed;z-index:13;top:calc(var(--top) + 8px);left:50%;transform:translateX(-50%);flex-direction:column;gap:6px;max-width:min(96vw,1000px);pointer-events:none}
-#worldBar>div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:2px;justify-content:center}
+#worldBar{display:none;position:fixed;z-index:13;top:calc(var(--top) + 8px);left:50%;transform:translateX(-50%);flex-direction:column;gap:6px;max-width:min(96vw,1120px);pointer-events:none}
+#worldBar>div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:2px}
+#worldBar>div>:first-child{margin-left:auto}#worldBar>div>:last-child{margin-right:auto}   /* centre when it fits, scroll from the left edge when it does not */
 #worldBar>div::-webkit-scrollbar{display:none}
 #worldBar button{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line2);background:rgba(8,12,28,.84);color:#eaf1ff;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;backdrop-filter:blur(8px)}
 #worldBar button i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
@@ -354,4 +355,14 @@ body.kid #skyBar{gap:8px}body.kid #skyBar .seg button{min-width:44px}
 #wbMoons .wbl{align-self:center;color:#b6c4e2;font-size:14px;padding:0 4px;white-space:nowrap;text-shadow:0 0 6px #000}
 body.kid[data-view=system] #worldBar,body.kid[data-view=planet] #worldBar,body.kid[data-view=earthmoon] #worldBar{display:flex}
 body.kid.touring #worldBar,body.kid.kidstart #worldBar,body.kid.life #worldBar{display:none}
-@media (max-width:900px){#worldBar{left:8px;right:64px;transform:none;max-width:none}#worldBar>div{justify-content:flex-start}}
+@media (max-width:900px){#worldBar{left:8px;right:64px;transform:none;max-width:none}#worldBar>div>:first-child{margin-left:0}#worldBar>div>:last-child{margin-right:0}}
+
+/* ===== Kid mode: sticker book ===== */
+#wbCount{flex:0 0 auto;align-self:center;margin-left:4px;padding:6px 12px;border-radius:999px;background:rgba(255,210,122,.16);border:1px solid rgba(255,210,122,.5);color:#ffe3bb;font-size:14px;font-weight:700;white-space:nowrap}
+#worldBar button.seen::after{content:"★";color:#ffd27a;font-size:13px;margin-left:2px}
+#worldBar button.on.seen::after{color:#7a3b00}
+#stickerPop{display:none;position:fixed;z-index:61;left:50%;top:calc(var(--top) + 118px);transform:translateX(-50%);padding:12px 22px;border-radius:18px;background:linear-gradient(180deg,#ffd27a,#ff9f4a);color:#2a1600;font-size:19px;box-shadow:0 12px 40px rgba(0,0,0,.55);text-align:center;pointer-events:none}
+#stickerPop small{display:block;font-size:13px;opacity:.8}
+#stickerPop.on{display:block;animation:stkPop 2.6s ease both}@keyframes stkPop{0%{opacity:0;transform:translateX(-50%) scale(.6) rotate(-6deg)}12%{opacity:1;transform:translateX(-50%) scale(1.08) rotate(2deg)}20%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-14px)}}
+body:not(.kid) #stickerPop,body.touring #stickerPop,body.kidstart #stickerPop{display:none!important}
+@media (prefers-reduced-motion:reduce){#stickerPop.on{animation:none}}

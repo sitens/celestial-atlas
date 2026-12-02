@@ -3,6 +3,8 @@
 // No device (robotic) speech is used here: if a clip is missing the card still shows its caption.
 const KID = { on: true, audio: null, key: '', view: null, id: null, facts: [], i: 0, bodyT: 0, auto: false, autoT: 0, autoTok: 0, shownT: 0, hinted: false };
 try { KID.hinted = sessionStorage.getItem('ca.hinted') === '1'; } catch (e) { }
+KID.seen = new Set(); KID.badges = {};
+try { KID.seen = new Set(JSON.parse(localStorage.getItem('ca.stickers') || '[]')); KID.badges = JSON.parse(localStorage.getItem('ca.badges') || '{}'); } catch (e) { }
 try { const q = new URLSearchParams(location.search).get('kid'), ls = localStorage.getItem('ca.kid'); KID.on = q != null ? q !== '0' : ls !== '0'; } catch (e) { }
 const STORY_VIEW_TITLE = { sky: 'My sky', earthmoon: 'Earth & Moon', planet: 'The Worlds', system: 'The Solar System', galaxy: 'Our Galaxy' };
 
@@ -44,7 +46,7 @@ function storyBody(id) {
   if (f) { KID.facts = f; storyFact(); }
   else { const d = BODY[id]; KID.facts = []; storyShow({ title: id, text: id + ' is a moon of ' + (d.parent || 'the Sun') + '. It is about ' + d.info.dia + ' across.', key: '', n: 1, i: 0 }); }
   if ((S.view === 'system' || S.view === 'planet') && CAM.focus !== id) focusBody(id);
-  worldBarSync();
+  worldBarSync(); kidSticker(id);
 }
 function storyView(v) {
   if (!storyReady() || (v === 'planet' && performance.now() - KID.bodyT < 1800)) return; storyAutoSet(false);
@@ -69,15 +71,17 @@ function kidDrift(dt) {
 const WB_PLANETS = ['Sun', 'Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 function worldBarBuild() {
   $('wbPlanets').innerHTML = WB_PLANETS.map(id => '<button data-id="' + id + '"><i style="background:' + BODY[id].color + '"></i>' + id + '</button>').join('');
+  $('wbPlanets').insertAdjacentHTML('beforeend', '<span id="wbCount" title="Stickers collected"></span>');
   const go = e => { const b = e.target.closest('button[data-id]'); if (!b) return; KID.touch = performance.now(); selectBody(b.dataset.id); focusBody(b.dataset.id); };
   $('wbPlanets').addEventListener('click', go); $('wbMoons').addEventListener('click', go);
 }
 function worldBarSync() {
   const sel = S.selected, b = sel && BODY[sel], par = b ? (b.parent || sel) : null;
   $('wbPlanets').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.id === par));
-  const moons = par && MOONS_OF[par] ? MOONS_OF[par].filter(m => STORY_BODIES[m]) : [], key = moons.join() + '|' + sel;
+  const moons = par && MOONS_OF[par] ? MOONS_OF[par].filter(m => STORY_BODIES[m]) : [], key = moons.join() + '|' + sel + '|' + KID.seen.size;
+  $('wbCount').textContent = '⭐ ' + stickerCount() + '/' + stickerTotal(); $('wbPlanets').querySelectorAll('button').forEach(x => x.classList.toggle('seen', KID.seen.has(x.dataset.id)));
   if (key === worldBarSync.key) return; worldBarSync.key = key;
-  $('wbMoons').innerHTML = moons.length ? '<span class="wbl">Moons of ' + par + ':</span>' + moons.map(m => '<button data-id="' + m + '"' + (m === sel ? ' class="on"' : '') + '><i style="background:' + BODY[m].color + '"></i>' + m + '</button>').join('') : '';
+  $('wbMoons').innerHTML = moons.length ? '<span class="wbl">Moons of ' + par + ':</span>' + moons.map(m => '<button data-id="' + m + '" class="' + (m === sel ? 'on ' : '') + (KID.seen.has(m) ? 'seen' : '') + '"><i style="background:' + BODY[m].color + '"></i>' + m + '</button>').join('') : '';
 }
 // One gentle spoken hint per visit: if nobody has touched anything for a while, say how to spin and zoom.
 function kidHintTick() {
@@ -88,6 +92,18 @@ function kidHintTick() {
   KID.id = null; KID.facts = []; storyShow({ title: 'Try it!', text: STORY_VIEWS[k], key: k, n: 1, i: 0 });
 }
 setInterval(kidHintTick, 2000);
+// Sticker book: every new world visited earns a sticker; meeting all planets (and later all moons) earns a spoken badge.
+function stickerTotal() { return Object.keys(STORY_BODIES).length; }
+function stickerCount() { return [...KID.seen].filter(id => STORY_BODIES[id]).length; }
+function stickerPop(html) { const e = $('stickerPop'); e.innerHTML = html; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); clearTimeout(stickerPop.t); stickerPop.t = setTimeout(() => e.classList.remove('on'), 2600); }
+function kidSticker(id) {
+  if (!STORY_BODIES[id] || KID.seen.has(id)) return;
+  KID.seen.add(id); try { localStorage.setItem('ca.stickers', JSON.stringify([...KID.seen])); } catch (e) { }
+  stickerPop('<b>⭐ New sticker!</b> ' + id + ' <small>' + stickerCount() + ' of ' + stickerTotal() + '</small>'); worldBarSync(true);
+  const done = ids => ids.every(x => KID.seen.has(x)), moons = Object.keys(STORY_BODIES).filter(x => !WB_PLANETS.includes(x));
+  const award = (name, key, title, ids) => { if (KID.badges[name] || !done(ids)) return false; KID.badges[name] = 1; try { localStorage.setItem('ca.badges', JSON.stringify(KID.badges)); } catch (e) { } setTimeout(() => { if (!storyReady()) return; storyAutoSet(false); KID.id = null; KID.facts = []; storyShow({ title, text: STORY_VIEWS[key], key, n: 1, i: 0 }); }, 3200); return true; };
+  if (!award('planets', 'badge-planets', '🏅 Super Explorer!', WB_PLANETS)) award('moons', 'badge-moons', '🏅 Moon Master!', moons);
+}
 function kidStartHide() { document.body.classList.remove('kidstart'); storyStop(); }
 function kidSet(on) {
   KID.on = !!on; try { localStorage.setItem('ca.kid', KID.on ? '1' : '0'); } catch (e) { }
