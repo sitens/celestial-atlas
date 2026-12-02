@@ -108,6 +108,8 @@
   "Venus-1": "Venus is the hottest planet, even hotter than Mercury! Its thick, cloudy air traps heat like a blanket.",
   "Venus-2": "Venus spins backwards compared to most planets. On Venus, the Sun would rise in the west!",
   "Venus-3": "Venus is almost the same size as Earth, so it is called Earth's twin. But nobody could live there.",
-  "Venus-4": "A day on Venus is longer than its year! It spins very, very slowly."
+  "Venus-4": "A day on Venus is longer than its year! It spins very, very slowly.",
+  "hint-spin": "Try it! Drag with your finger to spin the world around. Pinch, or scroll, to zoom in and out.",
+  "hint-galaxy": "Try it! Tap play to watch the galaxy turn. Pinch, or scroll, to zoom out and see our neighbours."
  }
 }

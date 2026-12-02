@@ -1,14 +1,15 @@
 // ===================== 59_story_ui.js — Kid mode: start screen + story card, spoken in the tour's recorded voice =====================
 // Captions come from 59_story_data.js (generated); audio is narration/en/story/<clip>.mp3 (same neural voice as the guided tour).
 // No device (robotic) speech is used here: if a clip is missing the card still shows its caption.
-const KID = { on: true, audio: null, key: '', view: null, id: null, facts: [], i: 0, bodyT: 0 };
+const KID = { on: true, audio: null, key: '', view: null, id: null, facts: [], i: 0, bodyT: 0, auto: false, autoT: 0, autoTok: 0, shownT: 0, hinted: false };
+try { KID.hinted = sessionStorage.getItem('ca.hinted') === '1'; } catch (e) { }
 try { const q = new URLSearchParams(location.search).get('kid'), ls = localStorage.getItem('ca.kid'); KID.on = q != null ? q !== '0' : ls !== '0'; } catch (e) { }
 const STORY_VIEW_TITLE = { sky: 'My sky', earthmoon: 'Earth & Moon', planet: 'The Worlds', system: 'The Solar System', galaxy: 'Our Galaxy' };
 
 function storyStop() { if (KID.audio) { KID.audio.pause(); } }
 function storyPlay(key) {
   storyStop(); if (!key || !NARR.enabled) return;
-  if (!KID.audio) KID.audio = new Audio();
+  if (!KID.audio) { KID.audio = new Audio(); KID.audio.onended = () => storyAdvance(KID.autoTok); }
   KID.audio.src = 'narration/en/story/' + key + '.mp3';
   const p = KID.audio.play(); if (p && p.catch) p.catch(() => { });
 }
@@ -16,15 +17,29 @@ function storyMuteIcon() { const b = $('stMute'); if (b) { b.textContent = NARR.
 function storyShow(o) {
   $('stTitle').textContent = o.title; $('stText').textContent = o.text;
   $('stDots').innerHTML = o.n > 1 ? Array.from({ length: o.n }, (_, k) => '<i' + (k === o.i ? ' class="on"' : '') + '></i>').join('') : '';
-  $('stNext').style.display = o.n > 1 ? '' : 'none'; $('stReplay').style.display = o.key ? '' : 'none';
+  $('stNext').style.display = o.n > 1 ? '' : 'none'; $('stAuto').style.display = o.n > 1 ? '' : 'none'; $('stReplay').style.display = o.key ? '' : 'none';
   document.body.classList.add('story-on'); storyMuteIcon();
   const c = $('story'); c.classList.remove('stPop'); void c.offsetWidth; c.classList.add('stPop');
-  KID.key = o.key; storyPlay(o.key);
+  KID.key = o.key; KID.shownT = performance.now(); storyPlay(o.key); storyArm(o);
+}
+// "Play all": read the preview and every fact in turn, hands-free. Any tap, new world or view change stops it.
+function storyAutoSet(on, start) {
+  KID.auto = !!on; clearTimeout(KID.autoT); KID.autoTok++; $('stAuto').textContent = on ? '■ Stop' : '▶ Play all'; $('stAuto').classList.toggle('pri', !!on);
+  if (on && start) { KID.i = 0; storyFact(); } else if (!on) storyStop();
+}
+function storyArm(o) {
+  clearTimeout(KID.autoT); if (!KID.auto) return;
+  const tok = ++KID.autoTok, words = o.text.split(/\s+/).length;
+  KID.autoT = setTimeout(() => storyAdvance(tok), NARR.enabled ? 5000 + words * 500 : 1500 + words * 330);   // backup if the clip never ends (muted / missing)
+}
+function storyAdvance(tok) {
+  if (!KID.auto || tok !== KID.autoTok) return; clearTimeout(KID.autoT); const t2 = tok;
+  setTimeout(() => { if (!KID.auto || t2 !== KID.autoTok) return; if (KID.i < KID.facts.length - 1) { KID.i++; storyFact(); } else storyAutoSet(false); }, 700);
 }
 function storyFact() { const n = KID.facts.length; storyShow({ title: KID.id, text: KID.facts[KID.i], key: KID.id + '-' + KID.i, n, i: KID.i }); }
 function storyReady() { return KID.on && performance.now() > (KID.quiet || 0) && !(typeof TOUR !== 'undefined' && TOUR.active) && !document.body.classList.contains('kidstart'); }
 function storyBody(id) {
-  if (!storyReady()) return;
+  if (!storyReady()) return; storyAutoSet(false);
   KID.id = id; KID.i = 0; KID.bodyT = performance.now(); const f = STORY_BODIES[id];
   if (f) { KID.facts = f; storyFact(); }
   else { const d = BODY[id]; KID.facts = []; storyShow({ title: id, text: id + ' is a moon of ' + (d.parent || 'the Sun') + '. It is about ' + d.info.dia + ' across.', key: '', n: 1, i: 0 }); }
@@ -32,7 +47,7 @@ function storyBody(id) {
   worldBarSync();
 }
 function storyView(v) {
-  if (!storyReady() || (v === 'planet' && performance.now() - KID.bodyT < 1800)) return;
+  if (!storyReady() || (v === 'planet' && performance.now() - KID.bodyT < 1800)) return; storyAutoSet(false);
   const t = STORY_VIEWS['view-' + v]; if (!t) return;
   KID.id = null; KID.facts = []; storyShow({ title: STORY_VIEW_TITLE[v] || v, text: t, key: 'view-' + v, n: 1, i: 0 });
 }
@@ -64,6 +79,15 @@ function worldBarSync() {
   if (key === worldBarSync.key) return; worldBarSync.key = key;
   $('wbMoons').innerHTML = moons.length ? '<span class="wbl">Moons of ' + par + ':</span>' + moons.map(m => '<button data-id="' + m + '"' + (m === sel ? ' class="on"' : '') + '><i style="background:' + BODY[m].color + '"></i>' + m + '</button>').join('') : '';
 }
+// One gentle spoken hint per visit: if nobody has touched anything for a while, say how to spin and zoom.
+function kidHintTick() {
+  if (KID.hinted || !storyReady() || !['planet', 'system', 'galaxy'].includes(S.view)) return;
+  const now = performance.now(); if (now - KID.shownT < 14000 || now - KID.touch < 14000 || KID.auto || (KID.audio && !KID.audio.paused)) return;
+  KID.hinted = true; try { sessionStorage.setItem('ca.hinted', '1'); } catch (e) { }
+  const k = S.view === 'galaxy' ? 'hint-galaxy' : 'hint-spin';
+  KID.id = null; KID.facts = []; storyShow({ title: 'Try it!', text: STORY_VIEWS[k], key: k, n: 1, i: 0 });
+}
+setInterval(kidHintTick, 2000);
 function kidStartHide() { document.body.classList.remove('kidstart'); storyStop(); }
 function kidSet(on) {
   KID.on = !!on; try { localStorage.setItem('ca.kid', KID.on ? '1' : '0'); } catch (e) { }
@@ -79,10 +103,11 @@ function wire_story() {
   $('ksText').textContent = STORY_VIEWS.start.replace(/^Welcome, space explorer!\s*/, '');
   document.querySelector('.transport').addEventListener('click', e => { if (e.target.closest('#btnPlay')) kidPlayPrep(); }, true);
   $('mmKid').addEventListener('click', () => { kidSet(!KID.on); closePops(); if (KID.on) { KID.view = null; storyOnView(); KID.view = S.view; storyView(S.view); } });
-  $('stClose').addEventListener('click', () => { storyStop(); document.body.classList.remove('story-on'); });
+  $('stAuto').addEventListener('click', () => storyAutoSet(!KID.auto, true));
+  $('stClose').addEventListener('click', () => { storyAutoSet(false); storyStop(); document.body.classList.remove('story-on'); });
   $('stMute').addEventListener('click', () => { narrationSetEnabled(!NARR.enabled); if (!NARR.enabled) storyStop(); storyMuteIcon(); });
-  $('stReplay').addEventListener('click', () => storyPlay(KID.key));
-  $('stNext').addEventListener('click', () => { if (KID.facts.length) { KID.i = (KID.i + 1) % KID.facts.length; storyFact(); } });
+  $('stReplay').addEventListener('click', () => { storyAutoSet(false); storyPlay(KID.key); });
+  $('stNext').addEventListener('click', () => { storyAutoSet(false); if (KID.facts.length) { KID.i = (KID.i + 1) % KID.facts.length; storyFact(); } });
   $('ksHear').addEventListener('click', () => storyPlay('start'));
   $('ksTour').addEventListener('click', () => { kidStartHide(); closePops(); narrationSetEnabled(true); runTour(); });
   $('ksSkip').addEventListener('click', kidStartHide);
