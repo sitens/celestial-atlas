@@ -24,6 +24,16 @@ function narrationChapter(id) {
   const lang = I18N.lang === 'en' ? 'en' : null, pack = lang && NARR.manifest && NARR.manifest.languages[lang];
   return pack && pack.chapters[id] ? pack.chapters[id] : null;
 }
+// Prefetch chapter audio into memory so a tap on Tour starts the voice at once (and the next chapter is ready before it is needed).
+NARR.blobs = {};
+function narrationPrefetch(id) {
+  if (!NARR.blobs[id]) NARR.blobs[id] = narrationManifest().then(() => { const c = narrationChapter(id); return c ? fetch(c.url).then(r => r.ok ? r.blob() : null).then(b => b ? URL.createObjectURL(b) : null) : null; }).catch(() => { delete NARR.blobs[id]; return null; });
+  return NARR.blobs[id];
+}
+function narrationPrefetchNext(id) {
+  const pack = NARR.manifest && NARR.manifest.languages.en; if (!pack) return;
+  const ids = Object.keys(pack.chapters), i = ids.indexOf(id); if (i >= 0 && ids[i + 1]) narrationPrefetch(ids[i + 1]);
+}
 function narrationVoiceOptions() {
   const sel = $('tourVoice'); if (!sel) return;
   const lang = I18N.speech[I18N.lang] || 'en-US', prefix = lang.slice(0, 2).toLowerCase();
@@ -54,7 +64,8 @@ async function narrationPlay(id, text) {
   if (token !== NARR.token) return;
   if (chapter) {
     try {
-      NARR.mode = 'audio'; NARR.audio.src = chapter.url; NARR.audio.preload = 'auto'; NARR.audio.load();
+      const pre = await narrationPrefetch(id); if (token !== NARR.token) return; narrationPrefetchNext(id);
+      NARR.mode = 'audio'; NARR.audio.src = pre || chapter.url; NARR.audio.preload = 'auto'; NARR.audio.load();
       await new Promise((resolve, reject) => {
         const done = () => { cleanup(); resolve(); }, fail = () => { cleanup(); reject(new Error('audio load')); };
         const cleanup = () => { NARR.audio.removeEventListener('canplay', done); NARR.audio.removeEventListener('error', fail); };

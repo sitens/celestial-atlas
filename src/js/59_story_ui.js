@@ -58,6 +58,8 @@ function kidSet(on) {
 }
 function wire_story() {
   document.body.classList.toggle('kid', KID.on); $('mmKidState').textContent = KID.on ? 'on' : 'off';
+  if (NARR.enabled) setTimeout(() => narrationPrefetch('welcome'), 1500); // tour voice ready before the first tap
+  for (const id of ['ksTour', 'btnTour']) $(id).addEventListener('pointerenter', () => narrationPrefetch('welcome'), { once: true });
   $('ksText').textContent = STORY_VIEWS.start.replace(/^Welcome, space explorer!\s*/, '');
   document.querySelector('.transport').addEventListener('click', e => { if (e.target.closest('#btnPlay')) kidPlayPrep(); }, true);
   $('mmKid').addEventListener('click', () => { kidSet(!KID.on); closePops(); if (KID.on) { KID.view = null; storyOnView(); KID.view = S.view; storyView(S.view); } });

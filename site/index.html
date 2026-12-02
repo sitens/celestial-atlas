@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://siten.ai/og/atlas.png">
 <meta name="twitter:title" content="Celestial Atlas — Earth &amp; Solar System, any place, any date">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.10.0","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.10.1","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb454'/%3E%3Ccircle cx='22' cy='11' r='5' fill='%23101830'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -5823,6 +5823,16 @@ function narrationChapter(id) {
   const lang = I18N.lang === 'en' ? 'en' : null, pack = lang && NARR.manifest && NARR.manifest.languages[lang];
   return pack && pack.chapters[id] ? pack.chapters[id] : null;
 }
+// Prefetch chapter audio into memory so a tap on Tour starts the voice at once (and the next chapter is ready before it is needed).
+NARR.blobs = {};
+function narrationPrefetch(id) {
+  if (!NARR.blobs[id]) NARR.blobs[id] = narrationManifest().then(() => { const c = narrationChapter(id); return c ? fetch(c.url).then(r => r.ok ? r.blob() : null).then(b => b ? URL.createObjectURL(b) : null) : null; }).catch(() => { delete NARR.blobs[id]; return null; });
+  return NARR.blobs[id];
+}
+function narrationPrefetchNext(id) {
+  const pack = NARR.manifest && NARR.manifest.languages.en; if (!pack) return;
+  const ids = Object.keys(pack.chapters), i = ids.indexOf(id); if (i >= 0 && ids[i + 1]) narrationPrefetch(ids[i + 1]);
+}
 function narrationVoiceOptions() {
   const sel = $('tourVoice'); if (!sel) return;
   const lang = I18N.speech[I18N.lang] || 'en-US', prefix = lang.slice(0, 2).toLowerCase();
@@ -5853,7 +5863,8 @@ async function narrationPlay(id, text) {
   if (token !== NARR.token) return;
   if (chapter) {
     try {
-      NARR.mode = 'audio'; NARR.audio.src = chapter.url; NARR.audio.preload = 'auto'; NARR.audio.load();
+      const pre = await narrationPrefetch(id); if (token !== NARR.token) return; narrationPrefetchNext(id);
+      NARR.mode = 'audio'; NARR.audio.src = pre || chapter.url; NARR.audio.preload = 'auto'; NARR.audio.load();
       await new Promise((resolve, reject) => {
         const done = () => { cleanup(); resolve(); }, fail = () => { cleanup(); reject(new Error('audio load')); };
         const cleanup = () => { NARR.audio.removeEventListener('canplay', done); NARR.audio.removeEventListener('error', fail); };
@@ -6268,6 +6279,8 @@ function kidSet(on) {
 }
 function wire_story() {
   document.body.classList.toggle('kid', KID.on); $('mmKidState').textContent = KID.on ? 'on' : 'off';
+  if (NARR.enabled) setTimeout(() => narrationPrefetch('welcome'), 1500); // tour voice ready before the first tap
+  for (const id of ['ksTour', 'btnTour']) $(id).addEventListener('pointerenter', () => narrationPrefetch('welcome'), { once: true });
   $('ksText').textContent = STORY_VIEWS.start.replace(/^Welcome, space explorer!\s*/, '');
   document.querySelector('.transport').addEventListener('click', e => { if (e.target.closest('#btnPlay')) kidPlayPrep(); }, true);
   $('mmKid').addEventListener('click', () => { kidSet(!KID.on); closePops(); if (KID.on) { KID.view = null; storyOnView(); KID.view = S.view; storyView(S.view); } });
