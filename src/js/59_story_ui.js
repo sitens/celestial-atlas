@@ -43,6 +43,12 @@ function kidPlayPrep() {
   if (S.live) { S.live = false; S.playing = false; }
   if (S.speed === 1) S.speed = S.view === 'system' ? 86400 : 3600;
 }
+// Cinematic idle: when nobody is touching the screen, the camera slowly circles the scene.
+KID.touch = 0; for (const ev of ['pointerdown', 'wheel', 'keydown', 'touchstart']) document.addEventListener(ev, () => { KID.touch = performance.now(); }, { passive: true, capture: true });
+function kidDrift(dt) {
+  if (!KID.on || (typeof TOUR !== 'undefined' && TOUR.active) || CAM.tween || ptrs.size || LIFE.on || !(S.view === 'system' || S.view === 'planet' || S.view === 'earthmoon')) return;
+  if (performance.now() - KID.touch > 4000) CAM.yaw += dt * 0.045;
+}
 function kidStartHide() { document.body.classList.remove('kidstart'); storyStop(); }
 function kidSet(on) {
   KID.on = !!on; try { localStorage.setItem('ca.kid', KID.on ? '1' : '0'); } catch (e) { }

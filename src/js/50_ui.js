@@ -647,6 +647,10 @@ function renderSkyInfo() {
   } else {
     a = i.sunAlt > 0 ? 'Daytime sky' : i.sunAlt > -6 ? 'Civil twilight' : i.sunAlt > -12 ? 'Nautical twilight' : i.sunAlt > -18 ? 'Astronomical twilight' : 'Night sky';
     b = `${S.loc.name} · Sun ${sgn(i.sunAlt)} · Moon ${sgn(i.moonAlt)} · limiting magnitude ≈ ${Math.min(6.5, Math.max(-4, i.lim)).toFixed(1)}`;
+    if (typeof KID !== 'undefined' && KID.on) {
+      a = i.sunAlt > 0 ? 'It is daytime!' : i.sunAlt > -12 ? 'The Sun is going to sleep' : 'It is night-time!';
+      b = i.sunAlt > 0 ? 'The Sun is up. Never look straight at the Sun!' : i.moonAlt > 0 ? 'The Moon is up. Tap Moon to find it!' : 'The Sun and Moon are hiding below the ground. Tap one and I will look for it.';
+    }
   }
   $('skyA').textContent = a; $('skyB').textContent = b;
 }

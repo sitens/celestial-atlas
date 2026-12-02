@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://siten.ai/og/atlas.png">
 <meta name="twitter:title" content="Celestial Atlas — Earth &amp; Solar System, any place, any date">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.9.0","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.10.0","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb454'/%3E%3Ccircle cx='22' cy='11' r='5' fill='%23101830'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -344,6 +344,23 @@ body.kidstart #kidStart{display:flex;animation:ksIn .8s ease-out}@keyframes ksIn
 }
 @media (max-width:420px){.ksGrid{grid-template-columns:repeat(2,1fr)}.ksGrid button:last-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){#story.stPop,body.kidstart #kidStart,.ksStars,.ksGo,body.kid #btnTour{animation:none}}
+
+/* ===== Kid mode, stage 1: readable labels, four galaxy chips, bigger sky buttons ===== */
+body.kid .lbl{font-size:15px;font-weight:600}
+body.kid .lbl.moon{font-size:13px}
+body.kid .lbl.sky,body.kid .lbl.gal{font-size:13px}
+body.kid .lbl.sky.const,body.kid .lbl.gal.arm,body.kid .lbl.gal.ring{font-size:12px}
+body.kid .lbl.sky.card,body.kid .lbl.gal.sun{font-size:16px}
+body.kid #galInfo{display:none!important}
+body.kid #gScales button{min-height:44px;padding:0 16px;font-size:15px}
+body.kid #gScales button:not([data-s=mw]):not([data-s=sat]):not([data-s=hub]):not([data-s=merge]){display:none}
+body.kid #skyInfo .a{font-size:28px}body.kid #skyInfo .b{font-size:16px}
+body.kid #skyBar{gap:8px}body.kid #skyBar .seg button{min-width:44px}
+@media (max-width:900px){
+  body.kid[data-view=galaxy] #story{bottom:calc(var(--dock) + 70px);max-height:30vh}
+  body.kid[data-view=sky] #story{bottom:calc(var(--dock) + 124px);max-height:26vh}
+}
+@media (max-width:600px){body.kid #gScales button{padding:0 8px;font-size:13.5px}body.kid #galBar{padding:4px 6px}body.kid #gScales{gap:2px}}
 
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
@@ -3293,7 +3310,8 @@ function updateScene(st, origin) {
   }
   // sun glow
   const sg = OB.Sun.glow, sr = OB.Sun.vr; sg[0].position.copy(OB.Sun.pos); sg[1].position.copy(OB.Sun.pos);
-  sg[0].scale.setScalar(sr * 7.5); sg[1].scale.setScalar(sr * 17);
+  const kg = typeof KID !== 'undefined' && KID.on && S.view === 'system' ? 2.4 : 1; // kid mode: make the Sun easy to see from afar
+  sg[0].scale.setScalar(sr * 7.5 * kg); sg[1].scale.setScalar(sr * 17 * kg);
   // orbits
   for (const id of PLANETS.filter(p => p !== 'Earth' || true)) { const o = ensureOrbit(id, st.tms); o.line.visible = S.tg.orbits && !(TOUR.active && TOUR.chapter && TOUR.chapter.noPlanetOrbits); const w = [-origin[0], -origin[1], -origin[2]]; o.line.position.set(w[0], w[1], w[2]); }
   for (const id of Object.keys(BODY)) if (BODY[id].parent) {
@@ -3329,6 +3347,13 @@ function projectToScreen(v, out) {
   out.x = (_p.x * 0.5 + 0.5) * w; out.y = (-_p.y * 0.5 + 0.5) * h; out.z = _p.z; return out;
 }
 const _scr = { x: 0, y: 0, z: 0 }, _v = new THREE.Vector3();
+// Kid mode: when body labels would overlap (inner planets crowd the Sun), keep only the most important one.
+const LBL_RANK = ['Sun', 'Earth', 'Jupiter', 'Saturn', 'Mars', 'Venus', 'Mercury', 'Uranus', 'Neptune', 'Pluto', 'Moon'];
+function declutterLabels() {
+  const ids = Object.keys(OB).filter(id => OB[id].label.style.display === 'block').sort((a, b) => (a === S.selected ? -1 : b === S.selected ? 1 : 0) || ((LBL_RANK.indexOf(a) + 1 || 99) - (LBL_RANK.indexOf(b) + 1 || 99)));
+  const placed = [];
+  for (const id of ids) { const o = OB[id]; if (placed.some(p => Math.abs(p.sx - o.sx) < 95 && Math.abs(p.sy - o.sy) < 22)) OB[id].label.style.display = 'none'; else placed.push(o); }
+}
 function updateLabels() {
   const show = S.tg.labels && S.view !== 'sky';
   const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
@@ -3346,6 +3371,7 @@ function updateLabels() {
     }
     el.style.display = vis ? 'block' : 'none'; el.classList.toggle('sel', id === S.selected);
   }
+  if (typeof KID !== 'undefined' && KID.on) declutterLabels();
   // compass
   const showC = S.view !== 'sky' && OB.Earth.up && OB.Earth.px > 60;
   for (const k of ['N', 'E', 'S', 'W']) {
@@ -5344,6 +5370,10 @@ function renderSkyInfo() {
   } else {
     a = i.sunAlt > 0 ? 'Daytime sky' : i.sunAlt > -6 ? 'Civil twilight' : i.sunAlt > -12 ? 'Nautical twilight' : i.sunAlt > -18 ? 'Astronomical twilight' : 'Night sky';
     b = `${S.loc.name} · Sun ${sgn(i.sunAlt)} · Moon ${sgn(i.moonAlt)} · limiting magnitude ≈ ${Math.min(6.5, Math.max(-4, i.lim)).toFixed(1)}`;
+    if (typeof KID !== 'undefined' && KID.on) {
+      a = i.sunAlt > 0 ? 'It is daytime!' : i.sunAlt > -12 ? 'The Sun is going to sleep' : 'It is night-time!';
+      b = i.sunAlt > 0 ? 'The Sun is up. Never look straight at the Sun!' : i.moonAlt > 0 ? 'The Moon is up. Tap Moon to find it!' : 'The Sun and Moon are hiding below the ground. Tap one and I will look for it.';
+    }
   }
   $('skyA').textContent = a; $('skyB').textContent = b;
 }
@@ -6223,6 +6253,12 @@ function kidPlayPrep() {
   if (S.live) { S.live = false; S.playing = false; }
   if (S.speed === 1) S.speed = S.view === 'system' ? 86400 : 3600;
 }
+// Cinematic idle: when nobody is touching the screen, the camera slowly circles the scene.
+KID.touch = 0; for (const ev of ['pointerdown', 'wheel', 'keydown', 'touchstart']) document.addEventListener(ev, () => { KID.touch = performance.now(); }, { passive: true, capture: true });
+function kidDrift(dt) {
+  if (!KID.on || (typeof TOUR !== 'undefined' && TOUR.active) || CAM.tween || ptrs.size || LIFE.on || !(S.view === 'system' || S.view === 'planet' || S.view === 'earthmoon')) return;
+  if (performance.now() - KID.touch > 4000) CAM.yaw += dt * 0.045;
+}
 function kidStartHide() { document.body.classList.remove('kidstart'); storyStop(); }
 function kidSet(on) {
   KID.on = !!on; try { localStorage.setItem('ca.kid', KID.on ? '1' : '0'); } catch (e) { }
@@ -6517,6 +6553,7 @@ function frame(now) {
   fpsAcc += dt; fpsN++; if (fpsAcc > 0.5) { FPS = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
   const p0 = performance.now();
   tourFrame(dt);
+  kidDrift(dt);
   if (S.live) S.t = Date.now();
   else if (S.playing) {
     S.t += S.dir * S.speed * dt * 1000;

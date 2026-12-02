@@ -324,3 +324,20 @@ body.kidstart #kidStart{display:flex;animation:ksIn .8s ease-out}@keyframes ksIn
 }
 @media (max-width:420px){.ksGrid{grid-template-columns:repeat(2,1fr)}.ksGrid button:last-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){#story.stPop,body.kidstart #kidStart,.ksStars,.ksGo,body.kid #btnTour{animation:none}}
+
+/* ===== Kid mode, stage 1: readable labels, four galaxy chips, bigger sky buttons ===== */
+body.kid .lbl{font-size:15px;font-weight:600}
+body.kid .lbl.moon{font-size:13px}
+body.kid .lbl.sky,body.kid .lbl.gal{font-size:13px}
+body.kid .lbl.sky.const,body.kid .lbl.gal.arm,body.kid .lbl.gal.ring{font-size:12px}
+body.kid .lbl.sky.card,body.kid .lbl.gal.sun{font-size:16px}
+body.kid #galInfo{display:none!important}
+body.kid #gScales button{min-height:44px;padding:0 16px;font-size:15px}
+body.kid #gScales button:not([data-s=mw]):not([data-s=sat]):not([data-s=hub]):not([data-s=merge]){display:none}
+body.kid #skyInfo .a{font-size:28px}body.kid #skyInfo .b{font-size:16px}
+body.kid #skyBar{gap:8px}body.kid #skyBar .seg button{min-width:44px}
+@media (max-width:900px){
+  body.kid[data-view=galaxy] #story{bottom:calc(var(--dock) + 70px);max-height:30vh}
+  body.kid[data-view=sky] #story{bottom:calc(var(--dock) + 124px);max-height:26vh}
+}
+@media (max-width:600px){body.kid #gScales button{padding:0 8px;font-size:13.5px}body.kid #galBar{padding:4px 6px}body.kid #gScales{gap:2px}}

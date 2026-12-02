@@ -268,6 +268,7 @@ function frame(now) {
   fpsAcc += dt; fpsN++; if (fpsAcc > 0.5) { FPS = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
   const p0 = performance.now();
   tourFrame(dt);
+  kidDrift(dt);
   if (S.live) S.t = Date.now();
   else if (S.playing) {
     S.t += S.dir * S.speed * dt * 1000;

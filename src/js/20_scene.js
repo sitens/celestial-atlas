@@ -636,7 +636,8 @@ function updateScene(st, origin) {
   }
   // sun glow
   const sg = OB.Sun.glow, sr = OB.Sun.vr; sg[0].position.copy(OB.Sun.pos); sg[1].position.copy(OB.Sun.pos);
-  sg[0].scale.setScalar(sr * 7.5); sg[1].scale.setScalar(sr * 17);
+  const kg = typeof KID !== 'undefined' && KID.on && S.view === 'system' ? 2.4 : 1; // kid mode: make the Sun easy to see from afar
+  sg[0].scale.setScalar(sr * 7.5 * kg); sg[1].scale.setScalar(sr * 17 * kg);
   // orbits
   for (const id of PLANETS.filter(p => p !== 'Earth' || true)) { const o = ensureOrbit(id, st.tms); o.line.visible = S.tg.orbits && !(TOUR.active && TOUR.chapter && TOUR.chapter.noPlanetOrbits); const w = [-origin[0], -origin[1], -origin[2]]; o.line.position.set(w[0], w[1], w[2]); }
   for (const id of Object.keys(BODY)) if (BODY[id].parent) {
@@ -672,6 +673,13 @@ function projectToScreen(v, out) {
   out.x = (_p.x * 0.5 + 0.5) * w; out.y = (-_p.y * 0.5 + 0.5) * h; out.z = _p.z; return out;
 }
 const _scr = { x: 0, y: 0, z: 0 }, _v = new THREE.Vector3();
+// Kid mode: when body labels would overlap (inner planets crowd the Sun), keep only the most important one.
+const LBL_RANK = ['Sun', 'Earth', 'Jupiter', 'Saturn', 'Mars', 'Venus', 'Mercury', 'Uranus', 'Neptune', 'Pluto', 'Moon'];
+function declutterLabels() {
+  const ids = Object.keys(OB).filter(id => OB[id].label.style.display === 'block').sort((a, b) => (a === S.selected ? -1 : b === S.selected ? 1 : 0) || ((LBL_RANK.indexOf(a) + 1 || 99) - (LBL_RANK.indexOf(b) + 1 || 99)));
+  const placed = [];
+  for (const id of ids) { const o = OB[id]; if (placed.some(p => Math.abs(p.sx - o.sx) < 95 && Math.abs(p.sy - o.sy) < 22)) OB[id].label.style.display = 'none'; else placed.push(o); }
+}
 function updateLabels() {
   const show = S.tg.labels && S.view !== 'sky';
   const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
@@ -689,6 +697,7 @@ function updateLabels() {
     }
     el.style.display = vis ? 'block' : 'none'; el.classList.toggle('sel', id === S.selected);
   }
+  if (typeof KID !== 'undefined' && KID.on) declutterLabels();
   // compass
   const showC = S.view !== 'sky' && OB.Earth.up && OB.Earth.px > 60;
   for (const k of ['N', 'E', 'S', 'W']) {
