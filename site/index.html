@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://siten.ai/og/atlas.png">
 <meta name="twitter:title" content="Celestial Atlas — Earth &amp; Solar System, any place, any date">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.12.0","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Celestial Atlas","url":"https://siten.ai/atlas/","applicationCategory":"EducationalApplication","applicationSubCategory":"Astronomy","operatingSystem":"Any (WebGL2 browser)","browserRequirements":"Requires WebGL2 and JavaScript","inLanguage":["en","es","hi"],"softwareVersion":"1.12.1","description":"Free interactive 3D model of Earth, the solar system, the Milky Way, Andromeda and Laniakea for any date from 1000 to 3000 CE: real planet and moon positions, eclipse shadows, Gaia stars, the Milky Way–Andromeda collision and the life cycle of the Sun.","featureList":["3D solar system with real planet and moon positions for any date 1000-3000 CE","Solar and lunar eclipse simulator with local contact times","Sky view with 2,331 stars from any location","Weather and cloud cover: forecast, ERA5 history, climatology","The Sun's helical path through the Milky Way","3D Milky Way model with spiral arms and the Sun's orbit","140,000 real Gaia stars, the Local Bubble and Gould Belt","Andromeda, Triangulum, the Local Group and Laniakea in 3D","Milky Way-Andromeda collision simulation and final merged galaxy","Life cycle of the Sun from birth to white dwarf","English, Spanish and Hindi narration"],"screenshot":"https://siten.ai/atlas/learn/img/learn.jpg","image":"https://siten.ai/og/atlas.png","author":{"@type":"Person","name":"Siten Sanghvi","url":"https://siten.ai/"},"codeRepository":"https://github.com/sitens/celestial-atlas","sameAs":["https://github.com/sitens/celestial-atlas"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://siten.ai/atlas/learn/","subjectOf":{"@type":"CollectionPage","name":"Celestial Atlas Learn","url":"https://siten.ai/atlas/learn/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb454'/%3E%3Ccircle cx='22' cy='11' r='5' fill='%23101830'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -4676,6 +4676,36 @@ function drawLifeStrip() {
 }
 function lifeHoverText(u) { const s = lifeState(u); return `${tr(s.phase[2])} · ${lifeFmtT(s.t)}`; }
 
+// ===================== 39_galperf.js — adaptive star thinning for weak GPUs in the Galaxy view =====================
+// The Milky Way / Gaia star clouds are huge additive point sprites. When the frame rate stays low even at the lowest render
+// resolution, draw a random subset (1/2, then ~1/4). Stars are shuffled once so a prefix of the buffer is a uniform sample.
+// Recovers automatically when the GPU keeps up again. Called from the adaptive block in 60_main.js.
+const GALQ = { tier: 0, lock: 0 }, GALQ_FRAC = [1, 0.5, 0.28];
+function galQItems() { return [galPoints, FAR.gaia, FAR.gaia100, FAR.ob, FAR.dust].filter(Boolean); }
+function galQShuffle(p) {
+  if (p.userData.shuf) return;
+  const g = p.geometry, n = g.getAttribute('position').count, idx = new Uint32Array(n), R = _prng('galaxy-thin');
+  for (let i = 0; i < n; i++) idx[i] = i;
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+  for (const k in g.attributes) {
+    const a = g.attributes[k], s = a.itemSize, dst = a.array, src = dst.slice();
+    for (let i = 0; i < n; i++) { const j = idx[i] * s; for (let c = 0; c < s; c++) dst[i * s + c] = src[j + c]; }
+    a.needsUpdate = true;
+  }
+  p.userData.shuf = true; p.userData.n = n;
+}
+function galQuality(t) {
+  GALQ.tier = t;
+  for (const p of galQItems()) { if (t > 0) galQShuffle(p); p.geometry.setDrawRange(0, t > 0 ? Math.ceil(p.userData.n * GALQ_FRAC[t]) : Infinity); }
+}
+function galAdapt(now, fps, dpr, dprFloor, dprTarget) {
+  if (GALQ.tier > 0) galQuality(GALQ.tier);                                    // newly built clouds (Gaia loads lazily) get thinned too
+  if (now < GALQ.lock) return;
+  if (fps < 24 && dpr <= dprFloor * 1.05 && GALQ.tier < 2) { galQuality(GALQ.tier + 1); GALQ.lock = now + 8000; }
+  else if (fps > 56 && dpr >= dprTarget * 0.97 && GALQ.tier > 0) { galQuality(GALQ.tier - 1); GALQ.lock = now + 20000; }
+}
+window.__galq = () => GALQ.tier; window.__galqSet = galQuality;   // test hooks
+
 // ===================== 40_weather.js — geocoding + time-aware weather (Open-Meteo) =====================
 const WX_VARS = 'temperature_2m,apparent_temperature,relative_humidity_2m,pressure_msl,precipitation,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m';
 const WMO = {
@@ -6727,11 +6757,13 @@ function frame(now) {
   const p3 = performance.now();
   PROF.state += p1 - p0; PROF.scene += p2 - p1; PROF.ui += p3 - p2; PROF.n++;
   // adaptive resolution: keep interaction smooth on weak GPUs
-  if (!window.__noAdapt && now > 9000 && now - adaptT > 2500 && document.visibilityState === 'visible') {
-    adaptT = now;
+  const gal = S.view === 'galaxy';   // the Galaxy is the heaviest view: start adapting sooner and check more often
+  if (!window.__noAdapt && now > (gal ? 3500 : 9000) && now - adaptT > (gal ? 1200 : 2500) && document.visibilityState === 'visible') {
+    adaptT = now; const dprFloor = S.view === 'galaxy' ? 0.55 : 0.7;   // the Galaxy may go lower: its point clouds are fill-rate bound
     if (FPS < 30 && dprAuto <= 0.74 && S.tg.bloom && POST.ok) { S.tg.bloom = false; const c = document.querySelector('[data-tg="bloom"]'); if (c) c.classList.remove('on'); toast('Bloom switched off to keep the frame rate up.'); }
-    else if (FPS < 30 && dprAuto > 0.7) { dprAuto = Math.max(0.7, dprAuto * 0.82); renderer.setPixelRatio(dprAuto); resize(); }
+    else if (FPS < 30 && dprAuto > dprFloor) { dprAuto = Math.max(dprFloor, dprAuto * 0.82); renderer.setPixelRatio(dprAuto); resize(); }
     else if (FPS > 57 && dprAuto < dprTarget) { dprAuto = Math.min(dprTarget, dprAuto * 1.12); renderer.setPixelRatio(dprAuto); resize(); }
+    if (S.view === 'galaxy') galAdapt(now, FPS, dprAuto, dprFloor, dprTarget);
   }
 }
 window.__parts2 = () => PROF.parts;

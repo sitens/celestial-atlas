@@ -305,11 +305,13 @@ function frame(now) {
   const p3 = performance.now();
   PROF.state += p1 - p0; PROF.scene += p2 - p1; PROF.ui += p3 - p2; PROF.n++;
   // adaptive resolution: keep interaction smooth on weak GPUs
-  if (!window.__noAdapt && now > 9000 && now - adaptT > 2500 && document.visibilityState === 'visible') {
-    adaptT = now;
+  const gal = S.view === 'galaxy';   // the Galaxy is the heaviest view: start adapting sooner and check more often
+  if (!window.__noAdapt && now > (gal ? 3500 : 9000) && now - adaptT > (gal ? 1200 : 2500) && document.visibilityState === 'visible') {
+    adaptT = now; const dprFloor = S.view === 'galaxy' ? 0.55 : 0.7;   // the Galaxy may go lower: its point clouds are fill-rate bound
     if (FPS < 30 && dprAuto <= 0.74 && S.tg.bloom && POST.ok) { S.tg.bloom = false; const c = document.querySelector('[data-tg="bloom"]'); if (c) c.classList.remove('on'); toast('Bloom switched off to keep the frame rate up.'); }
-    else if (FPS < 30 && dprAuto > 0.7) { dprAuto = Math.max(0.7, dprAuto * 0.82); renderer.setPixelRatio(dprAuto); resize(); }
+    else if (FPS < 30 && dprAuto > dprFloor) { dprAuto = Math.max(dprFloor, dprAuto * 0.82); renderer.setPixelRatio(dprAuto); resize(); }
     else if (FPS > 57 && dprAuto < dprTarget) { dprAuto = Math.min(dprTarget, dprAuto * 1.12); renderer.setPixelRatio(dprAuto); resize(); }
+    if (S.view === 'galaxy') galAdapt(now, FPS, dprAuto, dprFloor, dprTarget);
   }
 }
 window.__parts2 = () => PROF.parts;
