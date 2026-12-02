@@ -24,11 +24,12 @@ function narrationChapter(id) {
   const lang = I18N.lang === 'en' ? 'en' : null, pack = lang && NARR.manifest && NARR.manifest.languages[lang];
   return pack && pack.chapters[id] ? pack.chapters[id] : null;
 }
-// Prefetch chapter audio into memory so a tap on Tour starts the voice at once (and the next chapter is ready before it is needed).
-NARR.blobs = {};
+// Warm the HTTP cache with the chapter audio so a tap on Tour starts the voice at once (next chapter too).
+// Never use blob: URLs for audio here: the site's Content-Security-Policy (default-src 'self') blocks them.
+NARR.warm = {};
 function narrationPrefetch(id) {
-  if (!NARR.blobs[id]) NARR.blobs[id] = narrationManifest().then(() => { const c = narrationChapter(id); return c ? fetch(c.url).then(r => r.ok ? r.blob() : null).then(b => b ? URL.createObjectURL(b) : null) : null; }).catch(() => { delete NARR.blobs[id]; return null; });
-  return NARR.blobs[id];
+  if (!NARR.warm[id]) NARR.warm[id] = narrationManifest().then(() => { const c = narrationChapter(id); return c ? fetch(c.url).then(r => r.ok ? r.arrayBuffer() : null).then(() => null) : null; }).catch(() => { delete NARR.warm[id]; return null; });
+  return NARR.warm[id];
 }
 function narrationPrefetchNext(id) {
   const pack = NARR.manifest && NARR.manifest.languages.en; if (!pack) return;
@@ -64,8 +65,8 @@ async function narrationPlay(id, text) {
   if (token !== NARR.token) return;
   if (chapter) {
     try {
-      const pre = await narrationPrefetch(id); if (token !== NARR.token) return; narrationPrefetchNext(id);
-      NARR.mode = 'audio'; NARR.audio.src = pre || chapter.url; NARR.audio.preload = 'auto'; NARR.audio.load();
+      narrationPrefetchNext(id);
+      NARR.mode = 'audio'; NARR.audio.src = chapter.url; NARR.audio.preload = 'auto'; NARR.audio.load();
       await new Promise((resolve, reject) => {
         const done = () => { cleanup(); resolve(); }, fail = () => { cleanup(); reject(new Error('audio load')); };
         const cleanup = () => { NARR.audio.removeEventListener('canplay', done); NARR.audio.removeEventListener('error', fail); };
